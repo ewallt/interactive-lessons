@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Three original roots",
+    "description": "Each number follows its original root. The fixed labels show where each root lands.",
+    "equation": "1 ↦ x　2 ↦ ωx　3 ↦ ω²x",
+    "next": "Apply c⁻¹",
+    "action": null,
+    "label": "Start",
+    "reset": false
+  },
+  {
+    "title": "Reflect across the real axis",
+    "description": "White 1 stays at x. Yellow 2 and red 3 exchange places because c⁻¹ swaps ωx and ω²x.",
+    "equation": "c⁻¹(x) = x",
+    "next": "Apply s₁",
+    "action": "c",
+    "label": "c⁻¹",
+    "reset": false
+  },
+  {
+    "title": "Rotate counterclockwise",
+    "description": "All three markers turn 120°. White 1 reaches ωx and yellow 2 reaches x.",
+    "equation": "s₁(x) = ωx",
+    "next": "Apply c",
+    "action": "s1",
+    "label": "s₁c⁻¹",
+    "reset": false
+  },
+  {
+    "title": "Reflect across the same axis",
+    "description": "Again ωx and ω²x exchange places. White 1 and red 3 now occupy those positions. Yellow 2 stays at x.",
+    "equation": "c(ωx) = ω²x",
+    "next": "Compare with s₂",
+    "action": "c",
+    "label": "cs₁c⁻¹",
+    "reset": false
+  },
+  {
+    "title": "Compare the last two rows",
+    "description": "Starting over, turn clockwise by 120°. Every marker reaches the same position as before. Both permutations send 1 to 3, 3 to 2 and 2 to 1.",
+    "equation": "cs₁c⁻¹ = s₂ = s₁⁻¹",
+    "next": "Start again",
+    "action": "s2",
+    "label": "s₂",
+    "reset": true
+  }
+]

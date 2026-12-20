@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conjugating a Rotation</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header>Galois theory <output id="count">
+</output>
+</header>
+<h1>Conjugating a rotation</h1>
+<div class="mode">
+<button id="study" aria-pressed="true">Guided lesson</button>
+<button id="explore" aria-pressed="false">Explore</button>
+</div>
+<div id="formula">
+<span>c</span>
+<span>s₁</span>
+<span>c⁻¹</span>
+<i id="result">
+</i>
+</div>
+<svg viewBox="0 0 340 280" aria-label="Three numbered roots in the complex plane">
+<path d="M16 140H324M170 10V270" stroke="#475975"/>
+<circle cx="170" cy="140" r="98" fill="#172942" fill-opacity=".45" stroke="#607792" stroke-dasharray="4 5"/>
+<path d="M268 140L121 55.13V224.87Z" fill="#223a52" stroke="#7593af"/>
+<path id="axis" d="M16 140H324" stroke="#76e1c9" stroke-dasharray="6 5" opacity="0"/>
+<text x="301" y="130">x</text>
+<text x="99" y="25">ωx</text>
+<text x="99" y="264">ω²x</text>
+<g class="root" id="white" transform="translate(268 140)">
+<circle r="17"/>
+<text y="6">1</text>
+</g>
+<g class="root" id="yellow" transform="translate(121 55.13)">
+<circle r="17"/>
+<text y="6">2</text>
+</g>
+<g class="root" id="red" transform="translate(121 224.87)">
+<circle r="17"/>
+<text y="6">3</text>
+</g>
+</svg>
+<section aria-live="polite">
+<h2 id="title">Three original roots</h2>
+<p id="desc">Each number follows its original root. The fixed labels show where each root lands.</p>
+<div id="eq">1 ↦ x　2 ↦ ωx　3 ↦ ω²x</div>
+</section>
+<nav id="guided">
+<button id="back">Back</button>
+<button id="again">Replay</button>
+<button id="next">Apply c⁻¹</button>
+</nav>
+<nav hidden id="free">
+<button data-op="c">c</button>
+<button data-op="s1">s₁</button>
+<button data-op="s2">s₂</button>
+<button id="undo">Undo</button>
+<button id="reset">Reset</button>
+</nav>
+<table>
+<caption>Images by original root</caption>
+<thead>
+<tr>
+<th>Operation</th>
+<th>
+<b>1</b>
+</th>
+<th>
+<b>2</b>
+</th>
+<th>
+<b>3</b>
+</th>
+</tr>
+</thead>
+<tbody id="rows">
+</tbody>
+</table>
+<details>
+<summary>Notation</summary>x = ∛2 and ω = e<sup>2πi/3</sup>.<br>s₁ fixes ω and sends x to ωx.<br>Complex conjugation c fixes x and swaps ω and ω². Thus c⁻¹ = c.<br>Curved paths during reflection keep the numbers visible. Only the endpoints represent the permutation.</details>
+</main>
+<script type="module" src="controller.js"></script></html>
