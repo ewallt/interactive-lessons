@@ -2,6 +2,10 @@
 
 Self-paced lessons for studying an idea, experimenting with it, and eventually presenting it on screen. The first lesson asks why conjugating a rotation reverses its direction.
 
+## [Abel–Ruffini proof map](https://ewallt.github.io/interactive-lessons/courses/abel-ruffini/)
+
+Select a step in the 14-step map, follow its dependencies, or use Review to recall the reasoning before revealing it. The [course specification](courses/abel-ruffini/spec.md) includes acceptance checks.
+
 ## Run the first lesson
 
 From the repository root, run `python3 -m http.server 8080 --bind 127.0.0.1` and open [the catalog](http://127.0.0.1:8080/). Select **Conjugating a rotation**. Use HTTP because the browser loads modules and a JSON lesson. No build, package installation, or API key is required.
