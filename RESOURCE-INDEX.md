@@ -8,7 +8,7 @@ Open only the entry relevant to the task. Follow its local guide for details.
 - [Roadmap](docs/roadmap.md) · Experiments and ideas for later.
 - [Build and Publish Protocol](docs/workflows/build-and-publish.md) · AI instructions for placement, building, testing, documentation and deployment.
 - [Animated presentation engine](courses/abel-ruffini/narrated-proof/README.md) · Build from XML with narration and an animated lecturer.
-- [Abel–Ruffini presentation](courses/abel-ruffini/narrated-proof/proof.xml) · 12-step script and proof notes.
+- [Play Abel–Ruffini](https://ewallt.github.io/interactive-lessons/courses/abel-ruffini/narrated-proof/) · [12-step source](courses/abel-ruffini/narrated-proof/proof.xml) and proof notes.
 - [Abel–Ruffini study map](courses/abel-ruffini/spec.md) · 14 steps, dependencies and review.
 - [Interactive lessons](README.md) · Framework, examples and authoring guides.
 - [Divine Judgment](theology/research/divine-judgment/README.md) · Eight studies and reading guide.
