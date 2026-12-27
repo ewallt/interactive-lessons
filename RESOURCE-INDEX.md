@@ -11,6 +11,7 @@ Open only the entry relevant to the task. Follow its local guide for details.
 - [Play Abel–Ruffini](https://ewallt.github.io/interactive-lessons/courses/abel-ruffini/narrated-proof/) · [12-step source](courses/abel-ruffini/narrated-proof/proof.xml) and proof notes.
 - [Abel–Ruffini study map](courses/abel-ruffini/spec.md) · 14 steps, dependencies and review.
 - [Interactive lessons](README.md) · Framework, examples and authoring guides.
+- [Great Controversy framework](theology/great-controversy/framework.md) · Working theological roadmap and overview video plan.
 - [Divine Judgment](theology/research/divine-judgment/README.md) · Eight studies and reading guide.
 
 ## Connected resources
