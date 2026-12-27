@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<proof id="abel-ruffini" version="1.0" xml:lang="en">
+  <title>Why the general quintic cannot be solved by radicals</title>
+  <scope>Steps 1–8 apply to a polynomial over a field F of characteristic zero. Steps 9–12 apply the result to the monic quintic with five algebraically independent coefficients over ℚ.</scope>
+  <notation>
+    <symbol name="K">Splitting field of the polynomial over F.</symbol>
+    <symbol name="L">Top field of the enlarged normal tower.</symbol>
+    <symbol name="G">Gal(L/F), the automorphisms of L fixing F pointwise.</symbol>
+  </notation>
+  <steps>
+    <step id="1">
+      <statement>Assume the polynomial is solvable by radicals.</statement>
+      <comment>Its roots can be expressed using a finite number of arithmetic operations and extractions of roots.</comment>
+    </step>
+    <step id="2">
+      <statement>Construct a radical extension tower.</statement>
+      <comment>Each successive field is obtained by adjoining a radical of an element in the preceding field.</comment>
+      <detail>Choose the tower so its top contains K. Each radical x satisfies xⁿ = a for some a in the preceding field.</detail>
+    </step>
+    <step id="3">
+      <statement>Adjoin the necessary roots of unity.</statement>
+      <comment>Put them at the bottom of the tower. This first extension is abelian because its automorphisms act by commuting power maps.</comment>
+      <detail>Take N to be the least common multiple of the radical exponents. Adjoin a primitive Nth root ζ to F and include it at every higher level. The Galois group embeds in (ℤ/Nℤ)× via σ(ζ) = ζᵏ.</detail>
+    </step>
+    <step id="4">
+      <statement>Take the normal closure of each level.</statement>
+      <comment>Replace each enlarged field by the smallest normal extension of F containing it. The resulting fields remain nested.</comment>
+      <say part="comment">Replace each enlarged field by the smallest normal extension of the base field containing it. The resulting fields remain nested.</say>
+      <detail>Write F = E₀ ⊆ E₁ ⊆ ⋯ ⊆ Eᵣ = L, with E₁ = F(ζ). Take all closures in one algebraic closure of F.</detail>
+    </step>
+    <step id="5">
+      <statement>Show that each successive extension is abelian.</statement>
+      <comment>At each later step, automorphisms fixing the preceding field multiply each conjugate radical by a root of unity. These actions commute.</comment>
+      <detail>For i ≥ 2, Eᵢ is generated over Eᵢ₋₁ by the F-conjugates y of the new radical. Each yⁿ belongs to Eᵢ₋₁. For y ≠ 0, σ(y)/y is an nth root of unity fixed by the entire relative group. Commutation on the generators suffices.</detail>
+    </step>
+    <step id="6">
+      <statement>Obtain abelian quotients by restriction.</statement>
+      <comment>Restricting to the next field gives a surjective homomorphism. Its kernel fixes that field, so the corresponding quotient is abelian.</comment>
+      <detail>Set Hᵢ = Gal(L/Eᵢ). Restriction ρᵢ sends σ in Hᵢ₋₁ to σ restricted to Eᵢ in Gal(Eᵢ/Eᵢ₋₁). Normality makes this well defined. Extension of embeddings and normality of L give surjectivity. Hence Hᵢ₋₁/Hᵢ ≅ Gal(Eᵢ/Eᵢ₋₁).</detail>
+    </step>
+    <step id="7">
+      <statement>Conclude that G is solvable.</statement>
+      <comment>The subgroups fixing successive fields form a chain from G to the identity, each normal in the previous one with abelian quotient.</comment>
+      <detail>G = H₀ ⊇ H₁ ⊇ ⋯ ⊇ Hᵣ = {1}. This is a solvable series.</detail>
+    </step>
+    <step id="8">
+      <statement>Transfer solvability to the polynomial’s Galois group.</statement>
+      <comment>Restriction to the splitting field maps G onto the polynomial’s Galois group. Every quotient of a solvable group is solvable.</comment>
+      <detail>K ⊆ L and K/F is Galois. Restriction gives Gal(K/F) ≅ G/Gal(L/K). The images of the preceding series give a solvable series in the quotient.</detail>
+    </step>
+    <step id="9">
+      <statement>The general quintic has Galois group S₅.</statement>
+      <say part="statement">The general quintic has Galois group S five.</say>
+      <comment>Every permutation of five independent roots preserves their elementary symmetric functions, which determine the coefficients. All 120 permutations therefore occur.</comment>
+      <detail>Take algebraically independent x₁,…,x₅ over ℚ. The coefficients of ∏(X − xᵢ) are signed elementary symmetric functions. They are algebraically independent since ℚ(x₁,…,x₅) is algebraic over their field, which therefore also has transcendence degree five. Each permutation induces a field automorphism, and the roots determine it uniquely.</detail>
+    </step>
+    <step id="10">
+      <statement>A₅ is nonabelian and simple.</statement>
+      <say part="statement">A five is nonabelian and simple.</say>
+      <comment>Some three-cycles fail to commute. The conjugacy class sizes rule out every nontrivial proper normal subgroup.</comment>
+      <detail>For example, (1 2 3) and (3 4 5) do not commute. In A₅ the class sizes are 1, 15, 20, 12, 12. A normal subgroup is a union of classes containing the identity. Only totals 1 and 60 divide 60.</detail>
+    </step>
+    <step id="11">
+      <statement>Therefore S₅ is not solvable.</statement>
+      <say part="statement">Therefore S five is not solvable.</say>
+      <comment>A₅ is simple and nonabelian, so it has no solvable series. Every subgroup of a solvable group would be solvable.</comment>
+      <say part="comment">A five is simple and nonabelian, so it has no solvable series. Every subgroup of a solvable group would be solvable.</say>
+      <detail>The first strict descent in any such series for A₅ would have to go directly to the identity, leaving A₅ itself as a nonabelian quotient. Since A₅ is a subgroup of S₅, the obstruction passes to S₅.</detail>
+    </step>
+    <step id="12">
+      <statement>The general quintic is not solvable by radicals.</statement>
+      <comment>A radical formula would require a solvable Galois group. The general quintic fails that necessary condition, although some individual quintics admit such formulas.</comment>
+    </step>
+  </steps>
+  <presentation transition="unfold" background="#081b35" gold="#efc77b" text="#fff6e2">
+    <silent revealMs="3600" stepMs="12500"/>
+    <narration voice="device-default" language="en-US" rate="1" pauseAfterStatementMs="550" commentAfterRevealMs="1050" pauseAfterCommentMs="1400"/>
+    <avatar gesture="raise-pointer" cue="reveal" durationMs="1300" mouth="animate-while-speaking"/>
+  </presentation>
+</proof>

@@ -1,0 +1,117 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Abel–Ruffini · Unfolding the proof</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 27%,#163458,#081b35 54%,#041124);color:#fff6e2;min-height:100svh;display:grid;place-items:center;font-family:Georgia,serif;--gold:#efc77b}main{width:min(90vw,740px);text-align:center;padding:24px 0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:clamp(19px,4vw,26px);padding-bottom:16px;border-bottom:1px solid #dcb16955}small,label{font:600 11px system-ui;letter-spacing:2px;color:var(--gold)}svg{width:clamp(76px,14svh,128px);margin:3svh auto 1svh;display:block;overflow:visible}article path{stroke-dasharray:500;animation:draw 2s ease both}@keyframes draw{from{stroke-dashoffset:500}}article{cursor:pointer}h1{font:normal clamp(29px,5.9vw,52px)/1.13 Georgia;margin:16px auto 34px;text-wrap:balance;letter-spacing:-.025em;animation:enter .65s both}@keyframes enter{from{opacity:0;transform:translateY(9px)}}aside{width:min(100%,610px);margin:auto;perspective:850px;--line:0;--fold:0}
+aside:before{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,#efc77b 20%,#fff1b6,#efc77b 80%,transparent);transform:scaleX(var(--line))}
+aside:after{content:"";position:absolute;left:50%;top:1px;width:10px;height:10px;background:#ffe4a6;box-shadow:0 0 16px #ffc453;transform:translate(-50%,-50%) rotate(45deg) scale(var(--line))}
+p{margin:0;padding:clamp(18px,3vw,28px) 4%;font:clamp(20px,3.3vw,27px)/1.45 Georgia;text-wrap:balance;color:#ffe6b5;transform-origin:top;transform:rotateX(calc((var(--fold) - 1)*88deg));opacity:var(--fold);background:linear-gradient(#efc77b10,transparent);clip-path:inset(0 0 calc((1 - var(--fold))*100%) 0)}
+section{display:flex;gap:6px;margin:4svh 0 18px}i{flex:1;background:#ffffff22;height:3px}b{display:block;height:100%;background:var(--gold);width:0}button{font:500 15px system-ui;color:inherit;background:none;border:none;padding:12px 6px;cursor:pointer;border-radius:30px;min-height:46px}button:last-child{background:var(--gold);color:#081b35;padding:12px 20px;font-weight:650}button:hover{filter:brightness(1.18)}@media(max-width:400px){button{font-size:14px}footer{gap:3px}button:last-child{padding:10px 14px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+main{padding:12px 0}header{padding-bottom:10px}article svg{width:clamp(43px,8svh,78px);margin:1.4svh auto .5svh}h1{margin:10px auto 22px}p{padding:16px 3% 10px}section{margin:6px 0 10px}
+#prof{height:clamp(105px,20svh,205px);width:auto;margin:0 auto;max-width:90%;stroke-linecap:round;stroke-linejoin:round}
+@media(max-height:690px){h1{font-size:26px}p{font-size:18px}#prof{height:100px}}
+
+[hidden]{display:none!important}
+#settings,#choices{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px auto;max-width:490px}
+select{min-width:0;color:#ffe6b5;background:#102844;border:1px solid #efc77b77;border-radius:10px;padding:8px;font:16px system-ui;height:42px}#voice{flex:1}
+#choices button{border:1px solid #efc77b;padding:10px 13px}
+#choices #talk{background:#efc77b;color:#081b35;font-weight:600}
+#choices #silent{background:none;color:#ffe6b5}
+#msg{color:#ffe6b5;font:14px system-ui}
+#mode{padding:3px;min-height:36px;font-size:14px;color:#efc77b}
+#face.speaking #mouth{animation:say .32s infinite alternate;transform-origin:86px 52px}
+@keyframes say{0%,70%{transform:scaleY(1)}40%,100%{transform:scaleY(2.4)}}
+@media(max-height:840px){#prof{height:14svh}article svg{width:44px}h1{margin:7px auto 14px}section{margin:3px 0}p{padding:12px 2% 6px;line-height:1.32}}
+</style>
+<main><header>Abel–Ruffini <small>GALOIS THEORY</small></header>
+<article aria-live=polite></article>
+<!--AVATAR--><section><!--BARS--></section>
+<div id=choices><button id=talk>▶ Play with narration</button><button id=silent>Silent</button></div>
+<footer hidden><button id=restart>↻ Replay</button><button id=toggle>Pause</button><button id=next>Explain →</button></footer>
+<div id=settings><select id=voice aria-label="English voice"><option value="">Default English voice</option></select><select id=rate aria-label="Speaking speed"><option value=".75">0.75×</option><option value=".9">0.9×</option><option selected value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></div>
+<div id=msg role=status></div><button hidden id=mode></button></main>
+<script>
+const [steps,speech]=/*DATA*/;
+const article=document.querySelector('article'), bars=document.querySelectorAll('b');
+let n,t,paused,last,shown;
+function start(k){n=k;t=0;shown=false;paused=false;last=performance.now();
+article.innerHTML='<svg viewBox="-52 -52 104 104" fill="none" stroke="#efc77b" aria-hidden="true"><circle r="46" opacity=".35"/><circle r="34" opacity=".22"/><path d="'+(n?'M-34 25H34M-24 0H24M-14 -25H14M0 25V-25':'M0 -39L23 32L-37 -12H37L-23 32Z')+'"/><g fill="#efc77b">'+(n?[[0,25],[0,0],[0,-25]]:[[0,-39],[23,32],[-37,-12],[37,-12],[-23,32]]).map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.3"/>').join('')+'</g></svg><label>STEP '+String(n+1).padStart(2,'0')+' / '+steps.length+'</label><h1>'+steps[n][0]+'</h1><aside aria-hidden="true"><p>'+steps[n][1]+'</p></aside>';paint()}
+function paint(){if(t>=3600&&!shown){shown=true;let a=article.querySelector('aside');a.className='show';a.removeAttribute('aria-hidden')}
+if(shown){const a=article.querySelector('aside'), ease=x=>1-(1-Math.min(1,Math.max(0,x)))**3;
+const elapsed=matchMedia('(prefers-reduced-motion:reduce)').matches?2000:t-3600;
+a.style.setProperty('--line',ease(elapsed/850));a.style.setProperty('--fold',ease((elapsed-610)/1200))}
+const lift=matchMedia('(prefers-reduced-motion:reduce)').matches?Number(shown):Math.min(1,Math.max(0,(t-3450)/1300));
+const angle=36*(1-Math.sin(lift*Math.PI/2));
+document.getElementById('arm').setAttribute('transform','rotate('+angle+' 88 71)');
+document.getElementById('face').setAttribute('transform','rotate('+(angle/5-4)+' 74 60)');
+bars.forEach((b,i)=>b.style.width=(i<n?100:i>n?0:t/125)+'%');toggle.hidden=t>=12500;toggle.textContent=paused?'Resume':'Pause';next.textContent=!shown?'Explain →':n===steps.length-1?'Again ↻':'Next step →'}
+
+const synth=window.speechSynthesis, supported=!!(synth&&window.SpeechSynthesisUtterance);
+const [talk,silent,choices,controls,settings,voice,rate,msg,mode,face]=['#talk','#silent','#choices','footer','#settings','#voice','#rate','#msg','#mode','#face'].map(x=>document.querySelector(x));
+let audio=false,active=false,current=null,phase='',deadline=0;
+function voices(){
+ const old=voice.value;
+ voice.length=1;
+ for(const v of synth.getVoices().filter(v=>/^en/i.test(v.lang)))voice.add(new Option(v.name+' · '+v.lang,v.voiceURI));
+ voice.value=old;if(voice.selectedIndex<0)voice.selectedIndex=0
+}
+if(supported){voices();synth.addEventListener('voiceschanged',voices)}
+else {talk.disabled=true;settings.hidden=true;msg.textContent='Speech unavailable here. Try Safari or play silently.'}
+function stop(){
+ const u=current;current=null;face.classList.remove('speaking');
+ if(u){synth.cancel();if(synth.paused)synth.resume()}
+}
+function fail(){
+ stop();audio=false;phase='';mode.textContent='Restart with narration';settings.hidden=true;
+ msg.textContent='Speech unavailable. Continuing silently. Try opening in Safari.'
+}
+function read(part){
+ stop();phase=part?'comment':'step';
+ try{
+ const u=new SpeechSynthesisUtterance(speech[n][part]);current=u;
+ const v=synth.getVoices().find(x=>x.voiceURI===voice.value);
+ if(v)u.voice=v;u.lang=v?v.lang:'en-US';u.rate=Number(rate.value);
+ deadline=8000;
+ u.onstart=()=>{if(current===u){deadline=35000;face.classList.add('speaking')}};
+ u.onerror=()=>{if(current===u)fail()};
+ u.onend=()=>{if(current!==u)return;current=null;face.classList.remove('speaking');phase=part?'finish':'reveal';t=part?11100:3050;last=performance.now()};
+ synth.speak(u)
+ }catch{fail()}
+}
+function begin(k){
+ stop();start(k);phase='';active=true;
+ if(audio)read(0)
+}
+function play(narrate){
+ audio=narrate;choices.hidden=true;controls.hidden=false;settings.hidden=!audio;
+ mode.hidden=!supported;mode.textContent=audio?'Restart silently':'Restart with narration';
+ if(supported)msg.textContent='';
+ begin(0)
+}
+function tick(now){
+ const dt=Math.max(0,now-last);last=now;
+ if(active&&!paused&&!document.hidden){
+ if(current&&(deadline-=dt)<=0)fail();
+ let cap=audio&&phase==='step'?3000:audio&&phase==='comment'?10800:12500;
+ t=Math.min(cap,t+dt);
+ if(audio&&phase==='reveal'&&t>=4650)read(1);
+ if(t>=12500&&n<steps.length-1)begin(n+1);
+ else{paint();if(t>=12500)active=false}
+ }
+ requestAnimationFrame(tick)
+}
+talk.onclick=()=>play(true);silent.onclick=()=>play(false);mode.onclick=()=>play(!audio);
+restart.onclick=()=>begin(0);
+toggle.onclick=()=>{
+ paused=!paused;last=performance.now();
+ if(current){if(paused)synth.pause();else synth.resume()}
+ face.classList.toggle('speaking',!!current&&!paused);paint()
+};
+next.onclick=()=>{
+ if(!shown){stop();paused=false;last=performance.now();t=3600;phase='reveal';paint()}
+ else begin((n+1)%steps.length)
+};
+article.onclick=()=>{if(active&&!shown)next.click()};
+for(const input of [voice,rate])input.onchange=()=>{if(active&&audio&&current){paused=false;read(phase==='comment'?1:0)}};
+document.onvisibilitychange=()=>{last=performance.now();if(document.hidden&&active&&!paused)toggle.onclick()};
+start(0);requestAnimationFrame(tick)
+</script></html>
