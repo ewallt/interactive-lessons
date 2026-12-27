@@ -93,15 +93,18 @@ if(!Array.from(rate.options).some(o=>Number(o.value)===voiceCfg.rate))
 rate.value=Array.from(rate.options).find(o=>Number(o.value)===voiceCfg.rate).value;
 function voices(){
  const old=voice.value;
+ const available=synth.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));
+ if(!available.length)return;
  voice.length=1;
- const language=voiceCfg.language.toLowerCase().split('-')[0];
- const available=synth.getVoices().filter(v=>v.lang.toLowerCase().split('-')[0]===language);
  for(const v of available)voice.add(new Option(v.name+' · '+v.lang,v.voiceURI));
- const choice=available.find(v=>v.name===voiceCfg.voice&&v.lang===voiceCfg.language)||available.find(v=>v.name===voiceCfg.voice);
- if(prefer&&choice){voice.value=choice.voiceURI;return}
- voice.value=old;if(voice.selectedIndex<0)voice.selectedIndex=0
+ const matches=available.filter(v=>/\bdaniel\b/i.test(v.name+' '+v.voiceURI));
+ const choice=matches.find(v=>v.name==='Daniel'&&/^en[-_]gb$/i.test(v.lang))||matches[0];
+ voice.value=prefer&&choice?choice.voiceURI:old;
+ if(voice.selectedIndex<0)voice.selectedIndex=0;
 }
-if(supported){voices();synth.addEventListener('voiceschanged',voices)}
+if(supported){voices();synth.addEventListener('voiceschanged',voices);
+ for(const delay of [300,1200,3000])setTimeout(()=>{if(prefer)voices()},delay);
+ window.addEventListener('pageshow',()=>{if(prefer)voices()})}
 else {talk.disabled=true;settings.hidden=true;msg.textContent='Speech unavailable here. Try Safari or play silently.'}
 function stop(){
  const u=current;current=null;face.classList.remove('speaking');
@@ -115,6 +118,7 @@ function read(part){
  stop();phase=part?'comment':'step';
  try{
  const u=new SpeechSynthesisUtterance(speech[n][part]);current=u;
+ if(prefer)voices();
  const v=synth.getVoices().find(x=>x.voiceURI===voice.value);
  if(v)u.voice=v;u.lang=v?v.lang:voiceCfg.language;u.rate=Number(rate.value);
  deadline=8000;
