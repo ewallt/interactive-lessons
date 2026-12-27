@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Abel–Ruffini · Unfolding the proof</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title><!--TITLE--></title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 27%,#163458,#081b35 54%,#041124);color:#fff6e2;min-height:100svh;display:grid;place-items:center;font-family:Georgia,serif;--gold:#efc77b}main{width:min(90vw,740px);text-align:center;padding:24px 0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:clamp(19px,4vw,26px);padding-bottom:16px;border-bottom:1px solid #dcb16955}small,label{font:600 11px system-ui;letter-spacing:2px;color:var(--gold)}svg{width:clamp(76px,14svh,128px);margin:3svh auto 1svh;display:block;overflow:visible}article path{stroke-dasharray:500;animation:draw 2s ease both}@keyframes draw{from{stroke-dashoffset:500}}article{cursor:pointer}h1{font:normal clamp(29px,5.9vw,52px)/1.13 Georgia;margin:16px auto 34px;text-wrap:balance;letter-spacing:-.025em;animation:enter .65s both}@keyframes enter{from{opacity:0;transform:translateY(9px)}}aside{width:min(100%,610px);margin:auto;perspective:850px;--line:0;--fold:0}
 aside:before{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,#efc77b 20%,#fff1b6,#efc77b 80%,transparent);transform:scaleX(var(--line))}
@@ -21,37 +21,55 @@ select{min-width:0;color:#ffe6b5;background:#102844;border:1px solid #efc77b77;b
 #face.speaking #mouth{animation:say .32s infinite alternate;transform-origin:86px 52px}
 @keyframes say{0%,70%{transform:scaleY(1)}40%,100%{transform:scaleY(2.4)}}
 @media(max-height:840px){#prof{height:14svh}article svg{width:44px}h1{margin:7px auto 14px}section{margin:3px 0}p{padding:12px 2% 6px;line-height:1.32}}
+body.flat aside:before,body.flat aside:after{display:none}
+body.flat p{clip-path:none;transform:none;background:none}
+body.no-avatar #prof{display:none}
+body.still #face.speaking #mouth{animation:none}
 </style>
-<main><header>Abel–Ruffini <small>GALOIS THEORY</small></header>
+<main><header><!--HEADING--> <small><!--SUBJECT--></small></header>
 <article aria-live=polite></article>
 <!--AVATAR--><section><!--BARS--></section>
 <div id=choices><button id=talk>▶ Play with narration</button><button id=silent>Silent</button></div>
 <footer hidden><button id=restart>↻ Replay</button><button id=toggle>Pause</button><button id=next>Explain →</button></footer>
-<div id=settings><select id=voice aria-label="English voice"><option value="">Default English voice</option></select><select id=rate aria-label="Speaking speed"><option value=".75">0.75×</option><option value=".9">0.9×</option><option selected value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></div>
+<div id=settings><select id=voice aria-label="Narration voice"><option value="">Device default</option></select><select id=rate aria-label="Speaking speed"><option value=".75">0.75×</option><option value=".9">0.9×</option><option selected value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></div>
 <div id=msg role=status></div><button hidden id=mode></button></main>
 <script>
-const [steps,speech]=/*DATA*/;
+const [steps,speech,cfg,timing]=/*DATA*/;
+const {narration:voiceCfg,avatar}=cfg;
+document.body.classList.toggle('flat',cfg.transition!=='unfold');
+document.body.classList.toggle('no-avatar',avatar.visible==='no');
+document.body.classList.toggle('still',avatar.mouth==='still');
+let reveal,end,wait=0;
 const article=document.querySelector('article'), bars=document.querySelectorAll('b');
 let n,t,paused,last,shown;
-function start(k){n=k;t=0;shown=false;paused=false;last=performance.now();
+function start(k){n=k;[reveal,end]=timing[n];t=0;shown=false;paused=false;last=performance.now();
 article.innerHTML='<svg viewBox="-52 -52 104 104" fill="none" stroke="#efc77b" aria-hidden="true"><circle r="46" opacity=".35"/><circle r="34" opacity=".22"/><path d="'+(n?'M-34 25H34M-24 0H24M-14 -25H14M0 25V-25':'M0 -39L23 32L-37 -12H37L-23 32Z')+'"/><g fill="#efc77b">'+(n?[[0,25],[0,0],[0,-25]]:[[0,-39],[23,32],[-37,-12],[37,-12],[-23,32]]).map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.3"/>').join('')+'</g></svg><label>STEP '+String(n+1).padStart(2,'0')+' / '+steps.length+'</label><h1>'+steps[n][0]+'</h1><aside aria-hidden="true"><p>'+steps[n][1]+'</p></aside>';paint()}
-function paint(){if(t>=3600&&!shown){shown=true;let a=article.querySelector('aside');a.className='show';a.removeAttribute('aria-hidden')}
+function paint(){if(t>=reveal&&wait<=0&&!shown&&(!audio||!active||phase!=='step')){shown=true;let a=article.querySelector('aside');a.className='show';a.removeAttribute('aria-hidden')}
 if(shown){const a=article.querySelector('aside'), ease=x=>1-(1-Math.min(1,Math.max(0,x)))**3;
-const elapsed=matchMedia('(prefers-reduced-motion:reduce)').matches?2000:t-3600;
-a.style.setProperty('--line',ease(elapsed/850));a.style.setProperty('--fold',ease((elapsed-610)/1200))}
-const lift=matchMedia('(prefers-reduced-motion:reduce)').matches?Number(shown):Math.min(1,Math.max(0,(t-3450)/1300));
+const elapsed=matchMedia('(prefers-reduced-motion:reduce)').matches?Infinity:t-reveal;
+a.style.setProperty('--line',ease(elapsed/cfg.lineMs));a.style.setProperty('--fold',cfg.transition==='instant'?1:ease((elapsed-(cfg.transition==='fade'?0:cfg.foldDelayMs))/cfg.foldMs))}
+const cue=avatar.cue==='step'?0:reveal;
+const lift=avatar.gesture==='none'?0:matchMedia('(prefers-reduced-motion:reduce)').matches?Number(t>=cue):Math.min(1,Math.max(0,(t-cue+avatar.leadMs)/avatar.durationMs));
 const angle=36*(1-Math.sin(lift*Math.PI/2));
 document.getElementById('arm').setAttribute('transform','rotate('+angle+' 88 71)');
 document.getElementById('face').setAttribute('transform','rotate('+(angle/5-4)+' 74 60)');
-bars.forEach((b,i)=>b.style.width=(i<n?100:i>n?0:t/125)+'%');toggle.hidden=t>=12500;toggle.textContent=paused?'Resume':'Pause';next.textContent=!shown?'Explain →':n===steps.length-1?'Again ↻':'Next step →'}
+bars.forEach((b,i)=>b.style.width=(i<n?100:i>n?0:100*t/end)+'%');toggle.hidden=t>=end;toggle.textContent=paused?'Resume':'Pause';next.textContent=!shown?'Explain →':n===steps.length-1?'Again ↻':'Next step →'}
 
 const synth=window.speechSynthesis, supported=!!(synth&&window.SpeechSynthesisUtterance);
 const [talk,silent,choices,controls,settings,voice,rate,msg,mode,face]=['#talk','#silent','#choices','footer','#settings','#voice','#rate','#msg','#mode','#face'].map(x=>document.querySelector(x));
 let audio=false,active=false,current=null,phase='',deadline=0;
+let prefer=true;
+if(!Array.from(rate.options).some(o=>Number(o.value)===voiceCfg.rate))
+ rate.add(new Option(voiceCfg.rate+'×',String(voiceCfg.rate)));
+rate.value=Array.from(rate.options).find(o=>Number(o.value)===voiceCfg.rate).value;
 function voices(){
  const old=voice.value;
  voice.length=1;
- for(const v of synth.getVoices().filter(v=>/^en/i.test(v.lang)))voice.add(new Option(v.name+' · '+v.lang,v.voiceURI));
+ const language=voiceCfg.language.toLowerCase().split('-')[0];
+ const available=synth.getVoices().filter(v=>v.lang.toLowerCase().split('-')[0]===language);
+ for(const v of available)voice.add(new Option(v.name+' · '+v.lang,v.voiceURI));
+ const choice=available.find(v=>v.name===voiceCfg.voice&&v.lang===voiceCfg.language)||available.find(v=>v.name===voiceCfg.voice);
+ if(prefer&&choice){voice.value=choice.voiceURI;return}
  voice.value=old;if(voice.selectedIndex<0)voice.selectedIndex=0
 }
 if(supported){voices();synth.addEventListener('voiceschanged',voices)}
@@ -61,7 +79,7 @@ function stop(){
  if(u){synth.cancel();if(synth.paused)synth.resume()}
 }
 function fail(){
- stop();audio=false;phase='';mode.textContent='Restart with narration';settings.hidden=true;
+ stop();audio=false;wait=0;phase='';mode.textContent='Restart with narration';settings.hidden=true;
  msg.textContent='Speech unavailable. Continuing silently. Try opening in Safari.'
 }
 function read(part){
@@ -69,16 +87,17 @@ function read(part){
  try{
  const u=new SpeechSynthesisUtterance(speech[n][part]);current=u;
  const v=synth.getVoices().find(x=>x.voiceURI===voice.value);
- if(v)u.voice=v;u.lang=v?v.lang:'en-US';u.rate=Number(rate.value);
+ if(v)u.voice=v;u.lang=v?v.lang:voiceCfg.language;u.rate=Number(rate.value);
  deadline=8000;
  u.onstart=()=>{if(current===u){deadline=35000;face.classList.add('speaking')}};
  u.onerror=()=>{if(current===u)fail()};
- u.onend=()=>{if(current!==u)return;current=null;face.classList.remove('speaking');phase=part?'finish':'reveal';t=part?11100:3050;last=performance.now()};
+ u.onend=()=>{if(current!==u)return;current=null;face.classList.remove('speaking');phase=part?'finish':'reveal';wait=part?voiceCfg.pauseAfterCommentMs:voiceCfg.pauseAfterStatementMs;
+ t=part?Math.max(t,end-Math.min(wait,end-t)):Math.max(0,reveal-wait);last=performance.now()};
  synth.speak(u)
  }catch{fail()}
 }
 function begin(k){
- stop();start(k);phase='';active=true;
+ stop();active=true;phase=audio?'step':'';wait=0;start(k);
  if(audio)read(0)
 }
 function play(narrate){
@@ -91,11 +110,22 @@ function tick(now){
  const dt=Math.max(0,now-last);last=now;
  if(active&&!paused&&!document.hidden){
  if(current&&(deadline-=dt)<=0)fail();
- let cap=audio&&phase==='step'?3000:audio&&phase==='comment'?10800:12500;
- t=Math.min(cap,t+dt);
- if(audio&&phase==='reveal'&&t>=4650)read(1);
- if(t>=12500&&n<steps.length-1)begin(n+1);
- else{paint();if(t>=12500)active=false}
+ if(!audio)t=Math.min(end,t+dt);
+ else if(phase==='step')t=Math.min(Math.max(0,reveal-voiceCfg.pauseAfterStatementMs-1),t+dt);
+ else if(phase==='finish'){
+   wait=Math.max(0,wait-dt);t=wait?Math.min(end-0.01,t+dt):end;
+ }else{
+   let elapsed=dt;
+   if(wait>0){const used=Math.min(wait,dt);wait-=used;elapsed-=used;t=Math.max(0,reveal-wait)}
+   const cue=reveal+voiceCfg.commentAfterRevealMs;
+   if(!wait){
+     const hold=Math.max(cue,end-voiceCfg.pauseAfterCommentMs-300);
+     t=Math.min(end-0.01,hold,t+elapsed);
+     if(phase==='reveal'&&t>=cue)read(1);
+   }
+ }
+ if(t>=end&&n<steps.length-1)begin(n+1);
+ else{paint();if(t>=end)active=false}
  }
  requestAnimationFrame(tick)
 }
@@ -107,11 +137,11 @@ toggle.onclick=()=>{
  face.classList.toggle('speaking',!!current&&!paused);paint()
 };
 next.onclick=()=>{
- if(!shown){stop();paused=false;last=performance.now();t=3600;phase='reveal';paint()}
+ if(!shown){stop();paused=false;last=performance.now();t=reveal;wait=0;phase='reveal';paint()}
  else begin((n+1)%steps.length)
 };
 article.onclick=()=>{if(active&&!shown)next.click()};
-for(const input of [voice,rate])input.onchange=()=>{if(active&&audio&&current){paused=false;read(phase==='comment'?1:0)}};
+for(const input of [voice,rate])input.onchange=()=>{if(input===voice)prefer=false;if(active&&audio&&current){paused=false;read(phase==='comment'?1:0)}};
 document.onvisibilitychange=()=>{last=performance.now();if(document.hidden&&active&&!paused)toggle.onclick()};
 start(0);requestAnimationFrame(tick)
 </script></html>

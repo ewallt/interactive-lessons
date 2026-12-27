@@ -72,9 +72,9 @@
       <comment>A radical formula would require a solvable Galois group. The general quintic fails that necessary condition, although some individual quintics admit such formulas.</comment>
     </step>
   </steps>
-  <presentation transition="unfold" background="#081b35" gold="#efc77b" text="#fff6e2">
+  <presentation heading="Abel–Ruffini" subject="GALOIS THEORY" transition="unfold" background="#081b35" gold="#efc77b" text="#fff6e2">
     <silent revealMs="3600" stepMs="12500"/>
     <narration voice="device-default" language="en-US" rate="1" pauseAfterStatementMs="550" commentAfterRevealMs="1050" pauseAfterCommentMs="1400"/>
-    <avatar gesture="raise-pointer" cue="reveal" durationMs="1300" mouth="animate-while-speaking"/>
+    <avatar leadMs="150" gesture="raise-pointer" cue="reveal" durationMs="1300" mouth="animate-while-speaking"/>
   </presentation>
 </proof>
