@@ -3,6 +3,9 @@ import re, json, html, xml.etree.ElementTree as ET
 base=Path(__file__).resolve().parent
 root=ET.parse(base/'presentation.xml').getroot()
 cfg=json.loads('''{"heading":"Behold Your God","subject":"How evil arose and how it is defeated","transition":"unfold","background":"#081b35","gold":"#efc77b","text":"#fff6e2","commentColor":"#ffe6b5","lineMs":850,"foldDelayMs":610,"foldMs":1200,"silent":{"revealMs":3800,"stepMs":17800},"narration":{"voice":"Daniel","language":"en-GB","rate":1,"pauseAfterStatementMs":550,"commentAfterRevealMs":1050,"pauseAfterCommentMs":1400},"avatar":{"gesture":"raise-pointer","cue":"reveal","durationMs":1300,"leadMs":0,"mouth":"animate-while-speaking","visible":"yes"}}''')
+cfg['playback']=root.get('playback','silent')
+if cfg['playback'] not in ('silent','choice'):
+    raise ValueError('playback must be silent or choice')
 cfg['narration'].update(voice=root.attrib['voice'], language=root.attrib['language'], commentaryVoice=root.attrib['commentaryVoice'], commentaryLanguage=root.attrib['commentaryLanguage'])
 def narration(scene,part,value):
     custom=scene.findtext(f"say[@part='{part}']")
