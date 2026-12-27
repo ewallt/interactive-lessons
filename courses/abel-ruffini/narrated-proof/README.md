@@ -1,5 +1,7 @@
 # Animated presentations
 
+[Play the 12-step presentation](https://ewallt.github.io/interactive-lessons/courses/abel-ruffini/narrated-proof/)
+
 [The complete 12-step Abel–Ruffini proof](proof.xml) is independent of the existing 14-step study map. [example.xml](example.xml) is a short, reusable example with different settings.
 
 ## Make a presentation
@@ -11,7 +13,7 @@ python3 build.py
 python3 build.py example.xml -o restriction.html
 ```
 
-The first command builds presentation.html from proof.xml. The second builds a different lesson with the same engine. Open the resulting HTML in a browser. It contains the artwork, lesson and player. Choose narrated or silent playback. The browser supplies speech. No hosted demo is required.
+The first command builds index.html from proof.xml. The second builds a different lesson with the same engine. Open the resulting HTML in a browser. It contains the artwork, lesson and player. Choose narrated or silent playback. The browser supplies speech. Commit the regenerated index.html alongside any source changes to update GitHub Pages.
 
 ## Guide for an author or AI
 
