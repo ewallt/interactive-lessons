@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<proof id="abel-ruffini" version="1.0" xml:lang="en">
+  <title>Why the general quintic cannot be solved by radicals</title>
+  <scope>Steps 1–8 apply to a polynomial over a field F of characteristic zero. Steps 9–12 apply the result to the monic quintic with five algebraically independent coefficients over ℚ.</scope>
+  <notation>
+    <symbol name="K">Splitting field of the polynomial over F.</symbol>
+    <symbol name="L">Top field of the enlarged normal tower.</symbol>
+    <symbol name="G">Gal(L/F), the automorphisms of L fixing F pointwise.</symbol>
+  </notation>
+  <steps>
+    <step id="1">
+      <statement>Assume the polynomial is solvable by radicals.</statement>
+      <comment>Its roots can be expressed using a finite number of arithmetic operations and extractions of roots.</comment>
+    </step>
+    <step id="2">
+      <statement>Construct a radical extension tower.</statement>
+      <comment>Each successive field is obtained by adjoining a radical of an element in the preceding field.</comment>
+      <detail>Choose the tower so its top contains K. Each radical x satisfies xⁿ = a for some a in the preceding field.</detail>
+    </step>
+  </steps>
+  <presentation heading="Abel–Ruffini" subject="GALOIS THEORY" transition="unfold" background="#081b35" gold="#efc77b" text="#fff6e2">
+    <silent revealMs="3600" stepMs="12500"/>
+    <narration voice="device-default" language="en-US" rate="1" pauseAfterStatementMs="550" commentAfterRevealMs="1050" pauseAfterCommentMs="1400"/>
+    <avatar leadMs="150" gesture="raise-pointer" cue="reveal" durationMs="1300" mouth="animate-while-speaking"/>
+  </presentation>
+</proof>
