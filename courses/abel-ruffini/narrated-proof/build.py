@@ -109,6 +109,6 @@ def build(source, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source",type=Path,nargs="?",default=BASE/"proof.xml")
-    parser.add_argument("-o","--output",type=Path,default=BASE/"presentation.html")
+    parser.add_argument("-o","--output",type=Path,default=BASE/"index.html")
     args = parser.parse_args()
     build(args.source,args.output)
