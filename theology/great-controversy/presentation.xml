@@ -1,4 +1,5 @@
-<presentation title="Behold Your God" voice="Daniel" language="en-GB">
+<presentation title="Behold Your God" voice="Daniel" language="en-GB" commentaryVoice="Moira" commentaryLanguage="en-IE">
+  <pronunciations><word written="1888" spoken="eighteen eighty-eight"/><word written="bringeth" spoken="brings"/></pronunciations>
   <section title="In the beginning">
     <scene id="1"><point>Before there was evil, there was love.</point><comment>“For thou lovedst me before the foundation of the world.” Jesus prayed that this same love might be in us.</comment><references>John 17:24, 26</references></scene>
     <scene id="2"><point>What would it take to share that happiness?</point><comment>“God desires from all His creatures the service of love—service that springs from an appreciation of His character.”</comment><references>PP 34</references></scene>
@@ -11,7 +12,7 @@
   </section>
   <section title="Why let the controversy continue?">
     <scene id="7"><point>Why didn’t God destroy Lucifer immediately?</point><comment>“Had he been immediately blotted from existence, they would have served God from fear rather than from love.”</comment><references>GC 498–499</references></scene>
-    <scene id="8"><point>The universe needed to see where each course would lead.</point><comment>That would take time. Yet if evil were given free rein, what would be left of the world in which the demonstration was to take place?</comment><references>Job 1:9–12 · Revelation 7:1–3 · GC 36–37</references></scene>
+    <scene id="8"><point>The universe needed to see where each course would go.</point><comment>That would take time. Yet if evil were given free rein, what would be left of the world in which the demonstration was to take place?</comment><references>Job 1:9–12 · Revelation 7:1–3 · GC 36–37</references></scene>
   </section>
   <section title="The great misunderstanding">
     <scene id="9"><point>We underestimate the destructive power of sin.</point><comment>“And sin, when it is finished, bringeth forth death.” What keeps it from running its full course today?</comment><references>James 1:15 · DA 764</references></scene>
@@ -19,7 +20,7 @@
     <scene id="11"><point>We can blame God for the very destruction He has been holding back.</point><comment>John saw “four angels standing on the four corners of the earth, holding the four winds of the earth.” Imagine seeing only the moment they let go.</comment><references>Revelation 7:1 · GC 36–37</references></scene>
   </section>
   <section title="Behold your God">
-    <scene id="12"><point>Philip had watched Jesus feed the hungry and wash His disciples’ feet. What more did he want?</point><comment>“Lord, shew us the Father, and it sufficeth us.”</comment><references>John 14:8</references></scene>
+    <scene id="12"><point>Philip had watched Jesus feed the hungry and wash His disciples’ feet. What more did he want?</point><comment>“Lord, shew us the Father, and it sufficeth us.”</comment><say part="comment">Lord, show us the Father, and that will satisfy us.</say><references>John 14:8</references></scene>
     <scene id="13"><point>“He that hath seen me hath seen the Father.”</point><comment>Think of the village that refused Jesus hospitality. His disciples wanted to call down fire. Jesus rebuked them and went on to another village. That, too, was a glimpse of the Father.</comment><references>John 14:9 (KJV) · Luke 9:51–56 · DA 487–488</references></scene>
   </section>
   <section title="The cross">
@@ -33,7 +34,7 @@
     <scene id="19"><point>What did the Father risk?</point><comment>“He permitted Him to meet life’s peril in common with every human soul,” even “at the risk of failure and eternal loss.”</comment><references>DA 49</references></scene>
     <scene id="20"><point>What will we remember when we stand with Christ?</point><comment>We will remember that Jesus “for us took the risk of failure and eternal loss.”</comment><references>DA 131</references></scene>
     <scene id="21"><point>“Remember that Christ risked all.”</point><comment>“He staked even his own eternal existence upon the issue of the conflict. Heaven itself was imperiled for our redemption.”</comment><references>GCB, Dec. 1, 1895, ¶23</references></scene>
-    <scene id="22"><point>What does a genuine risk imply?</point><comment>If Christ could have failed, then at least this part of the future was open. What does the Father’s willingness to take that risk tell us about His love?</comment><references>Our reading of DA 49, 131 · John 3:16</references></scene>
+    <scene id="22"><point>What does a genuine risk imply?</point><comment>If Christ could have failed, then the outcome was not settled beforehand. What does the Father’s willingness to take that risk tell us about His love?</comment><references>Our reading of DA 49, 131 · John 3:16</references></scene>
     <scene id="23"><point>How does God treat His enemies?</point><comment>Jesus said, “Love your enemies,” and gave this reason, “That ye may be the children of your Father which is in heaven.” What does that tell us about the Father?</comment><references>Matthew 5:44–45</references></scene>
     <scene id="24"><point>How far does love for enemies go?</point><comment>“Who, when he was reviled, reviled not again; when he suffered, he threatened not.” At Calvary we see a God willing to suffer violence rather than inflict it on His enemies.</comment><references>1 Peter 2:23 · Matthew 5:44–45</references></scene>
     <scene id="25"><point>How does Ellen White explain the final death of the wicked?</point><comment>“This is not an act of arbitrary power on the part of God.” At the cross, Jesus felt the anguish of separation from the very Source of life.</comment><references>DA 764, 753</references></scene>
@@ -54,7 +55,7 @@
   </section>
   <section title="Recovering and advancing the light">
     <scene id="34"><point>Where might the light of 1888 have led?</point><comment>“The old truths are all essential; new truth is not independent of the old, but an unfolding of it.”</comment><references>COL 127 · John 16:12</references></scene>
-    <scene id="35"><point>What can we graft onto the recovered message of 1888?</point><comment>Consider two insights in particular. An open future brings the risk of love into focus. Divine nonviolence shows how love meets hostility. Both invite us to look again at Calvary.</comment><references>1 Thessalonians 5:19–21 · DA 22, 49, 131</references></scene>
+    <scene id="35"><point>What can we graft onto the recovered message of 1888?</point><comment>Consider two insights in particular. If the outcome was not settled beforehand, we can appreciate what God risked for us. Divine nonviolence shows how love meets hostility. Both invite us to look again at Calvary.</comment><references>1 Thessalonians 5:19–21 · DA 22, 49, 131</references></scene>
     <scene id="36"><point>How do these insights deepen righteousness by faith?</point><comment>If faith works by love, then anything that helps us see God’s love more clearly bears directly on the power of the gospel to change us.</comment><references>Galatians 5:6 · 2 Corinthians 3:18 · DA 22</references></scene>
   </section>
   <section title="What is Christ waiting for?">
