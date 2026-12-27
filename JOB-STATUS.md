@@ -5,4 +5,4 @@
 | ID | Job | Status | Protocol |
 |---|---|---|---|
 | J001 | [Publish 12-step Abel–Ruffini presentation](courses/abel-ruffini/narrated-proof/proof.xml) | [Completed](https://ewallt.github.io/interactive-lessons/courses/abel-ruffini/narrated-proof/) | [Build and Publish](docs/workflows/build-and-publish.md) |
-| J002 | [Behold Your God overview](theology/great-controversy/framework.md) | In progress | [Build and Publish](docs/workflows/build-and-publish.md) |
+| J002 | [Behold Your God overview](theology/great-controversy/presentation.xml) | [Completed](https://ewallt.github.io/interactive-lessons/theology/great-controversy/) | [Build and Publish](docs/workflows/build-and-publish.md) |
