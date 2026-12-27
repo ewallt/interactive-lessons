@@ -4,6 +4,7 @@ Open only the entry relevant to the task. Follow its local guide for details.
 
 ## GitHub
 
+- [Build and Publish Protocol](docs/workflows/build-and-publish.md) · AI instructions for placement, building, testing, documentation and deployment.
 - [Animated presentation engine](courses/abel-ruffini/narrated-proof/README.md) · Build from XML with narration and an animated lecturer.
 - [Abel–Ruffini presentation](courses/abel-ruffini/narrated-proof/proof.xml) · 12-step script and proof notes.
 - [Abel–Ruffini study map](courses/abel-ruffini/spec.md) · 14 steps, dependencies and review.
