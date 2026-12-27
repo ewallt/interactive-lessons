@@ -14,7 +14,8 @@ with TemporaryDirectory() as temp:
     s=p.read_text()
     s=s[:s.index("article.innerHTML='<svg")]+"""article.innerHTML='<label>SCENE """+s[s.index("'+String(n+1).padStart"):]
     s=s.replace("steps[n][1]+'</p>", """steps[n][1]+'<span class="refs">'+steps[n][2]+'</span></p>""")
-    s=s.replace('</style>',"""header{flex-direction:column;gap:6px;font-size:24px}
+    s=s.replace('</style>',"""#mode{background:#efc77b;color:#081b35;padding:9px 18px;font-weight:650}
+header{flex-direction:column;gap:6px;font-size:24px}
 header small{text-transform:uppercase;text-align:center;letter-spacing:1.5px}
 article{margin-top:4svh}h1{font-size:clamp(27px,5vw,44px)}
 .refs{display:block;font:14px/1.5 system-ui;color:var(--gold);margin-top:16px}
