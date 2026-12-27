@@ -1,0 +1,191 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Behold Your God · How evil arose and how it is defeated</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 27%,#163458,#081b35 54%,#041124);color:#fff6e2;min-height:100svh;display:grid;place-items:center;font-family:Georgia,serif;--gold:#efc77b}main{width:min(90vw,740px);text-align:center;padding:24px 0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:clamp(19px,4vw,26px);padding-bottom:16px;border-bottom:1px solid #dcb16955}small,label{font:600 11px system-ui;letter-spacing:2px;color:var(--gold)}svg{width:clamp(76px,14svh,128px);margin:3svh auto 1svh;display:block;overflow:visible}article path{stroke-dasharray:500;animation:draw 2s ease both}@keyframes draw{from{stroke-dashoffset:500}}article{cursor:pointer}h1{font:normal clamp(29px,5.9vw,52px)/1.13 Georgia;margin:16px auto 34px;text-wrap:balance;letter-spacing:-.025em;animation:enter .65s both}@keyframes enter{from{opacity:0;transform:translateY(9px)}}aside{width:min(100%,610px);margin:auto;perspective:850px;--line:0;--fold:0}
+aside:before{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,#efc77b 20%,#fff1b6,#efc77b 80%,transparent);transform:scaleX(var(--line))}
+aside:after{content:"";position:absolute;left:50%;top:1px;width:10px;height:10px;background:#ffe4a6;box-shadow:0 0 16px #ffc453;transform:translate(-50%,-50%) rotate(45deg) scale(var(--line))}
+p{margin:0;padding:clamp(18px,3vw,28px) 4%;font:clamp(20px,3.3vw,27px)/1.45 Georgia;text-wrap:balance;color:#ffe6b5;transform-origin:top;transform:rotateX(calc((var(--fold) - 1)*88deg));opacity:var(--fold);background:linear-gradient(#efc77b10,transparent);clip-path:inset(0 0 calc((1 - var(--fold))*100%) 0)}
+section{display:flex;gap:6px;margin:4svh 0 18px}i{flex:1;background:#ffffff22;height:3px}b{display:block;height:100%;background:var(--gold);width:0}button{font:500 15px system-ui;color:inherit;background:none;border:none;padding:12px 6px;cursor:pointer;border-radius:30px;min-height:46px}button:last-child{background:var(--gold);color:#081b35;padding:12px 20px;font-weight:650}button:hover{filter:brightness(1.18)}@media(max-width:400px){button{font-size:14px}footer{gap:3px}button:last-child{padding:10px 14px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+main{padding:12px 0}header{padding-bottom:10px}article svg{width:clamp(43px,8svh,78px);margin:1.4svh auto .5svh}h1{margin:10px auto 22px}p{padding:16px 3% 10px}section{margin:6px 0 10px}
+#prof{height:clamp(105px,20svh,205px);width:auto;margin:0 auto;max-width:90%;stroke-linecap:round;stroke-linejoin:round}
+@media(max-height:690px){h1{font-size:26px}p{font-size:18px}#prof{height:100px}}
+
+[hidden]{display:none!important}
+#settings,#choices{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px auto;max-width:490px}
+select{min-width:0;color:#ffe6b5;background:#102844;border:1px solid #efc77b77;border-radius:10px;padding:8px;font:16px system-ui;height:42px}#voice{flex:1}
+#choices button{border:1px solid #efc77b;padding:10px 13px}
+#choices #talk{background:#efc77b;color:#081b35;font-weight:600}
+#choices #silent{background:none;color:#ffe6b5}
+#msg{color:#ffe6b5;font:14px system-ui}
+#mode{padding:3px;min-height:36px;font-size:14px;color:#efc77b}
+#face.speaking #mouth{animation:say .32s infinite alternate;transform-origin:86px 52px}
+@keyframes say{0%,70%{transform:scaleY(1)}40%,100%{transform:scaleY(2.4)}}
+@media(max-height:840px){#prof{height:14svh}article svg{width:44px}h1{margin:7px auto 14px}section{margin:3px 0}p{padding:12px 2% 6px;line-height:1.32}}
+body.flat aside:before,body.flat aside:after{display:none}
+body.flat p{clip-path:none;transform:none;background:none}
+body.no-avatar #prof{display:none}
+body.still #face.speaking #mouth{animation:none}
+#mode{background:#efc77b;color:#081b35;padding:9px 18px;font-weight:650}
+header{flex-direction:column;gap:6px;font-size:24px}
+header small{text-transform:uppercase;text-align:center;letter-spacing:1.5px}
+article{margin-top:4svh}h1{font-size:clamp(27px,5vw,44px)}
+.refs{display:block;font:14px/1.5 system-ui;color:var(--gold);margin-top:16px}
+@media(max-width:500px){main{padding:12px 0}p{font-size:19px}article{margin-top:18px}#prof{height:12svh}}
+#chapters{width:min(100%,420px);text-align:center;color:var(--gold)}
+section{gap:2px}#first{color:var(--gold);font-size:14px}
+h1{font-size:clamp(24px,4.3vw,39px)}p{font-size:clamp(18px,2.7vw,24px)}#prof{height:min(11svh,105px)}
+@media(max-width:480px){article{margin-top:10px}header{padding-bottom:8px}#prof{height:70px;margin:6px auto}h1{font-size:23px}.refs{margin-top:8px;font-size:13px}footer button{padding:8px}#choices{gap:4px}}
+</style>
+<main><header>Behold Your God <select id="chapters" aria-label="Choose section"></select></header>
+<article aria-live=polite></article>
+<svg xmlns="http://www.w3.org/2000/svg" id="prof" aria-hidden="true" viewBox="0 0 240 170">
+<ellipse cx="76" cy="162" rx="59" ry="5" fill="#020e22"/>
+<g stroke="#edc57d" stroke-width="2" fill="#122f50">
+<path d="M58 107L51 153H67L76 119L85 153H101L91 106Z"/>
+<path fill="#060f20" d="M51 152Q44 153 42 160H68V152ZM85 152V160H112Q111 154 100 152Z"/>
+<path fill="#28517b" d="M63 62Q38 62 35 91Q35 98 51 109L59 99L49 90L57 76"/>
+<path fill="#28517b" d="M58 63Q74 56 88 63L96 111Q75 116 51 111L53 78Z"/>
+<path fill="#173657" d="M52 105Q75 109 95 105L96 113Q73 117 51 113Z"/>
+<path fill="#163554" d="M61 56Q72 52 86 56L87 65Q77 75 60 65Z"/>
+<path stroke="#aecad9" stroke-width="1.3" fill="none" d="M64 66Q76 80 87 66"/>
+<g id="face">
+<path fill="#453344" d="M55 26Q43 42 49 57L55 54Q53 60 63 62L74 43Z"/>
+<path fill="#efb783" d="M56 35Q56 14 78 15Q97 16 97 37L100 42L96 44Q95 61 82 62Q61 61 56 35Z"/>
+<path fill="#453344" d="M61 49Q44 44 48 30L44 32Q45 22 55 17Q64 5 79 10Q93 8 102 24Q91 27 81 19Q76 27 64 31L63 40Q55 32 55 41Q55 46 61 46Z"/>
+<path stroke="#be8962" stroke-width="1.5" fill="none" d="M55 27Q66 25 74 16M51 31Q51 36 53 38"/>
+<g stroke="#10243c" fill="none"><circle cx="78" cy="36" r="8"/><circle cx="96" cy="34" r="7"/><path d="M86 35H89M70 36L60 34"/><path id="mouth" fill="#10243c" d="M81 52Q87 56 91 50"/></g>
+<g fill="#10243c" stroke="none"><circle cx="81" cy="34" r="2"/><circle cx="98" cy="32" r="2"/></g>
+</g>
+<g id="arm"><path fill="#28517b" d="M86 63Q91 59 95 66L108 80L125 67L132 76L108 96Q104 98 87 79"/>
+<path d="M127 77L213 12" stroke-width="3"/>
+<circle cx="213" cy="12" r="4" fill="#ffedb1"/><circle cx="213" cy="12" r="9" opacity=".2" fill="#ffda75" stroke="none"/>
+<circle cx="131" cy="71" r="7" fill="#efb783"/></g></g></svg>
+
+<section>__BARS__</section>
+<div id=choices><button id=talk>▶ Play with narration</button><button id=silent>Silent</button></div>
+<footer hidden><button id=restart>← Back</button><button id=toggle>Pause</button><button id=next>Explain →</button></footer>
+<div id=settings><select id=voice aria-label="Narration voice"><option value="">Device default</option></select><select id=rate aria-label="Speaking speed"><option value=".75">0.75×</option><option value=".9">0.9×</option><option selected value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></div>
+<div id=msg role=status></div><button id=first>Replay from start</button> <button hidden id=mode></button></main>
+<script>
+const [steps,speech,cfg,timing]=__DATA__;
+const {narration:voiceCfg,avatar}=cfg;
+document.body.classList.toggle('flat',cfg.transition!=='unfold');
+document.body.classList.toggle('no-avatar',avatar.visible==='no');
+document.body.classList.toggle('still',avatar.mouth==='still');
+let reveal,end,wait=0;
+const article=document.querySelector('article'), bars=document.querySelectorAll('b');
+let n,t,paused,last,shown;
+const restart=document.querySelector("#restart"),toggle=document.querySelector("#toggle"),next=document.querySelector("#next");
+const chapters=document.querySelector('#chapters');
+steps.forEach((x,i)=>{if(!i||steps[i-1][3]!==x[3])chapters.add(new Option(x[3],String(i)))});
+function start(k){n=k;chapters.selectedIndex=Array.from(chapters.options).findIndex(o=>o.text===steps[n][3]);[reveal,end]=timing[n];t=0;shown=false;paused=false;last=performance.now();
+article.innerHTML='<label>SCENE '+String(n+1).padStart(2,'0')+' / '+steps.length+'</label><h1>'+steps[n][0]+'</h1><aside aria-hidden="true"><p>'+steps[n][1]+'<span class="refs">'+steps[n][2]+'</span></p></aside>';paint()}
+function paint(){if(t>=reveal&&wait<=0&&!shown&&(!audio||!active||phase!=='step')){shown=true;let a=article.querySelector('aside');a.className='show';a.removeAttribute('aria-hidden')}
+if(shown){const a=article.querySelector('aside'), ease=x=>1-(1-Math.min(1,Math.max(0,x)))**3;
+const elapsed=matchMedia('(prefers-reduced-motion:reduce)').matches?Infinity:t-reveal;
+a.style.setProperty('--line',ease(elapsed/cfg.lineMs));a.style.setProperty('--fold',cfg.transition==='instant'?1:ease((elapsed-(cfg.transition==='fade'?0:cfg.foldDelayMs))/cfg.foldMs))}
+const cue=avatar.cue==='step'?0:reveal;
+const lift=avatar.gesture==='none'?0:matchMedia('(prefers-reduced-motion:reduce)').matches?Number(t>=cue):Math.min(1,Math.max(0,(t-cue+avatar.leadMs)/avatar.durationMs));
+const angle=36*(1-Math.sin(lift*Math.PI/2));
+document.getElementById('arm').setAttribute('transform','rotate('+angle+' 88 71)');
+document.getElementById('face').setAttribute('transform','rotate('+(angle/5-4)+' 74 60)');
+bars.forEach((b,i)=>b.style.width=(i<n?100:i>n?0:100*t/end)+'%');toggle.hidden=t>=end;toggle.textContent=paused?'Resume':'Pause';next.textContent=!shown?'Explain →':n===steps.length-1?'Again ↻':'Next →'}
+
+const synth=window.speechSynthesis, supported=!!(synth&&window.SpeechSynthesisUtterance);
+const [talk,silent,choices,controls,settings,voice,rate,msg,mode,face]=['#talk','#silent','#choices','footer','#settings','#voice','#rate','#msg','#mode','#face'].map(x=>document.querySelector(x));
+let audio=false,active=false,current=null,phase='',deadline=0;
+let prefer=true;
+if(!Array.from(rate.options).some(o=>Number(o.value)===voiceCfg.rate))
+ rate.add(new Option(voiceCfg.rate+'×',String(voiceCfg.rate)));
+rate.value=Array.from(rate.options).find(o=>Number(o.value)===voiceCfg.rate).value;
+function voices(){
+ const old=voice.value;
+ const available=synth.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));
+ if(!available.length)return;
+ voice.length=1;
+ for(const v of available)voice.add(new Option(v.name+' · '+v.lang,v.voiceURI));
+ const matches=available.filter(v=>/\bdaniel\b/i.test(v.name+' '+v.voiceURI));
+ const choice=matches.find(v=>v.name==='Daniel'&&/^en[-_]gb$/i.test(v.lang))||matches[0];
+ voice.value=prefer&&choice?choice.voiceURI:old;
+ if(voice.selectedIndex<0)voice.selectedIndex=0;
+}
+if(supported){voices();synth.addEventListener('voiceschanged',voices);
+ for(const delay of [300,1200,3000])setTimeout(()=>{if(prefer)voices()},delay);
+ window.addEventListener('pageshow',()=>{if(prefer)voices()})}
+else {talk.disabled=true;settings.hidden=true;msg.textContent='Speech unavailable here. Try Safari or play silently.'}
+function stop(){
+ const u=current;current=null;face.classList.remove('speaking');
+ if(u){synth.cancel();if(synth.paused)synth.resume()}
+}
+function fail(){
+ stop();audio=false;wait=0;phase='';mode.textContent='Restart with narration';settings.hidden=true;
+ msg.textContent='Speech unavailable. Continuing silently. Try opening in Safari.'
+}
+function read(part){
+ stop();phase=part?'comment':'step';
+ try{
+ const u=new SpeechSynthesisUtterance(speech[n][part]);current=u;
+ if(prefer)voices();
+ const v=synth.getVoices().find(x=>x.voiceURI===voice.value);
+ if(v)u.voice=v;u.lang=v?v.lang:voiceCfg.language;u.rate=Number(rate.value);
+ deadline=8000;
+ u.onstart=()=>{if(current===u){deadline=70000;face.classList.add('speaking')}};
+ u.onerror=()=>{if(current===u)fail()};
+ u.onend=()=>{if(current!==u)return;current=null;face.classList.remove('speaking');phase=part?'finish':'reveal';wait=part?voiceCfg.pauseAfterCommentMs:voiceCfg.pauseAfterStatementMs;
+ t=part?Math.max(t,end-Math.min(wait,end-t)):Math.max(0,reveal-wait);last=performance.now()};
+ synth.speak(u)
+ }catch{fail()}
+}
+function begin(k){
+ stop();if(supported&&synth.paused)synth.resume();active=true;phase=audio?'step':'';wait=0;start(k);
+ if(audio)read(0)
+}
+function play(narrate){
+ audio=narrate;choices.hidden=true;controls.hidden=false;settings.hidden=!audio;
+ mode.hidden=!supported;mode.textContent=audio?'Restart silently':'Restart with narration';
+ if(supported)msg.textContent='';
+ begin(n)
+}
+function tick(now){
+ const dt=Math.max(0,now-last);last=now;
+ if(active&&!paused&&!document.hidden){
+ if(current&&(deadline-=dt)<=0)fail();
+ if(!audio)t=Math.min(end,t+dt);
+ else if(phase==='step')t=Math.min(Math.max(0,reveal-voiceCfg.pauseAfterStatementMs-1),t+dt);
+ else if(phase==='finish'){
+   wait=Math.max(0,wait-dt);t=wait?Math.min(end-0.01,t+dt):end;
+ }else{
+   let elapsed=dt;
+   if(wait>0){const used=Math.min(wait,dt);wait-=used;elapsed-=used;t=Math.max(0,reveal-wait)}
+   const cue=reveal+voiceCfg.commentAfterRevealMs;
+   if(!wait){
+     const hold=Math.max(cue,end-voiceCfg.pauseAfterCommentMs-300);
+     t=Math.min(end-0.01,hold,t+elapsed);
+     if(phase==='reveal'&&t>=cue)read(1);
+   }
+ }
+ if(t>=end&&n<steps.length-1)begin(n+1);
+ else{paint();if(t>=end)active=false}
+ }
+ requestAnimationFrame(tick)
+}
+talk.onclick=()=>play(true);silent.onclick=()=>play(false);mode.onclick=()=>play(!audio);
+function jump(i){if(supported&&synth.paused)synth.resume();if(choices.hidden)begin(i);else start(i)}
+chapters.onchange=()=>jump(Number(chapters.value));
+restart.onclick=()=>jump(Math.max(0,n-1));
+document.querySelector('#first').onclick=()=>jump(0);
+toggle.onclick=()=>{
+ paused=!paused;last=performance.now();
+ if(current){if(paused)synth.pause();else synth.resume()}
+ face.classList.toggle('speaking',!!current&&!paused);paint()
+};
+next.onclick=()=>{
+ if(!shown){stop();if(supported&&synth.paused)synth.resume();paused=false;last=performance.now();t=reveal;wait=0;phase='reveal';paint()}
+ else begin((n+1)%steps.length)
+};
+article.onclick=()=>{if(active&&!shown)next.click()};
+for(const input of [voice,rate])input.onchange=()=>{if(input===voice)prefer=false;if(active&&audio&&current){paused=false;read(phase==='comment'?1:0)}};
+document.onvisibilitychange=()=>{last=performance.now();if(document.hidden&&active&&!paused)toggle.onclick()};
+start(0);requestAnimationFrame(tick)
+</script></html>
+
