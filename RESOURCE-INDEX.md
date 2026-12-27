@@ -4,6 +4,8 @@ Open only the entry relevant to the task. Follow its local guide for details.
 
 ## GitHub
 
+- [Job Status](JOB-STATUS.md) · Current and completed jobs.
+- [Roadmap](docs/roadmap.md) · Experiments and ideas for later.
 - [Build and Publish Protocol](docs/workflows/build-and-publish.md) · AI instructions for placement, building, testing, documentation and deployment.
 - [Animated presentation engine](courses/abel-ruffini/narrated-proof/README.md) · Build from XML with narration and an animated lecturer.
 - [Abel–Ruffini presentation](courses/abel-ruffini/narrated-proof/proof.xml) · 12-step script and proof notes.
