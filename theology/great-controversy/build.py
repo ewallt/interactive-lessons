@@ -5,7 +5,7 @@ root=ET.parse(base/'presentation.xml').getroot()
 cfg=json.loads('''{"heading":"Behold Your God","subject":"How evil arose and how it is defeated","transition":"unfold","background":"#081b35","gold":"#efc77b","text":"#fff6e2","commentColor":"#ffe6b5","lineMs":850,"foldDelayMs":610,"foldMs":1200,"silent":{"revealMs":3800,"stepMs":17800},"narration":{"voice":"Daniel","language":"en-GB","rate":1,"pauseAfterStatementMs":550,"commentAfterRevealMs":1050,"pauseAfterCommentMs":1400},"avatar":{"gesture":"raise-pointer","cue":"reveal","durationMs":1300,"leadMs":0,"mouth":"animate-while-speaking","visible":"yes"}}''')
 cfg['narration'].update(voice=root.attrib['voice'], language=root.attrib['language'])
 display,spoken,timing=[],[],[]
-story=['# Behold Your God','*How evil arose and how it is defeated*','Working theological interpretation. Scripture quotations use the KJV. Notes identify passages for study, including interpretive applications.']
+story=['# Behold Your God','*How evil arose and how it is defeated*','Working theological interpretation. Scripture quotations use the KJV. Excerpts use sentence capitalization and punctuation for narration. Notes identify passages for study, including interpretive applications.']
 notes=[]
 for i,section in enumerate(root,1):
     heading=str(i)+'. '+section.attrib['title']
@@ -19,11 +19,10 @@ for i,section in enumerate(root,1):
         timing.append([reveal,reveal+max(10500,3300+len(comment.split())*420)])
         story.append(point+' '+comment+'[^'+str(len(display))+']')
         notes.append('[^'+str(len(display))+']: '+refs)
-assert len(root)==14 and len(display)==41
+assert len(root)==14 and len(display)==44
 story+=['## Reading notes','The Lucifer reading of Isaiah 14 and Ezekiel 28 follows Adventist typology. The contrast between angelic and human perspectives is a synthesis. The argument from risk to an open future, the extension of enemy love to all divine action, the interrupted development of 1888 and the relationship between the heart and the close of intercession are theological proposals for review.','PP = Patriarchs and Prophets · SC = Steps to Christ · DA = The Desire of Ages · GC = The Great Controversy · GCB = General Conference Bulletin · TM = Testimonies to Ministers and Gospel Workers · 1SM = Selected Messages, book 1 · COL = Christ’s Object Lessons · EW = Early Writings.']+notes
 (base/'storyline.md').write_text('\n\n'.join(story)+'\n',encoding='utf8')
 data=json.dumps([display,spoken,cfg,timing],ensure_ascii=False).replace('<',r'\u003c')
 source=(base/'player.template.html').read_text(encoding='utf8')
 (base/'index.html').write_text(source.replace('__DATA__',data).replace('__BARS__','<i><b></b></i>'*len(display)),encoding='utf8')
 print(len(display),sum(len(x.split()) for pair in spoken for x in pair),sum(x[1] for x in timing))
-
