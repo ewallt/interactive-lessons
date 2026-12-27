@@ -2,7 +2,7 @@
 
 *How evil arose and how it is defeated*
 
-Working theological interpretation. Scripture quotations use the KJV. Excerpts use sentence capitalization and punctuation for narration. Notes identify passages for study, including interpretive applications.
+Working theological interpretation. Scripture quotations use the KJV. The audio modernizes two expressions in James 1:15 and John 14:8. The displayed quotations retain the KJV wording. Notes identify passages for study, including interpretive applications.
 
 ## 1. In the beginning
 
@@ -24,7 +24,7 @@ When Adam heard the voice of his Creator, why did he hide? “I heard thy voice 
 
 Why didn’t God destroy Lucifer immediately? “Had he been immediately blotted from existence, they would have served God from fear rather than from love.”[^7]
 
-The universe needed to see where each course would lead. That would take time. Yet if evil were given free rein, what would be left of the world in which the demonstration was to take place?[^8]
+The universe needed to see where each course would go. That would take time. Yet if evil were given free rein, what would be left of the world in which the demonstration was to take place?[^8]
 
 ## 4. The great misunderstanding
 
@@ -60,7 +60,7 @@ What will we remember when we stand with Christ? We will remember that Jesus “
 
 “Remember that Christ risked all.” “He staked even his own eternal existence upon the issue of the conflict. Heaven itself was imperiled for our redemption.”[^21]
 
-What does a genuine risk imply? If Christ could have failed, then at least this part of the future was open. What does the Father’s willingness to take that risk tell us about His love?[^22]
+What does a genuine risk imply? If Christ could have failed, then the outcome was not settled beforehand. What does the Father’s willingness to take that risk tell us about His love?[^22]
 
 How does God treat His enemies? Jesus said, “Love your enemies,” and gave this reason, “That ye may be the children of your Father which is in heaven.” What does that tell us about the Father?[^23]
 
@@ -94,7 +94,7 @@ What was lost when the message met resistance? “The light that is to lighten t
 
 Where might the light of 1888 have led? “The old truths are all essential; new truth is not independent of the old, but an unfolding of it.”[^34]
 
-What can we graft onto the recovered message of 1888? Consider two insights in particular. An open future brings the risk of love into focus. Divine nonviolence shows how love meets hostility. Both invite us to look again at Calvary.[^35]
+What can we graft onto the recovered message of 1888? Consider two insights in particular. If the outcome was not settled beforehand, we can appreciate what God risked for us. Divine nonviolence shows how love meets hostility. Both invite us to look again at Calvary.[^35]
 
 How do these insights deepen righteousness by faith? If faith works by love, then anything that helps us see God’s love more clearly bears directly on the power of the gospel to change us.[^36]
 
@@ -122,7 +122,7 @@ The controversy began with a lie about God. It ends with the truth about Him. Th
 
 ## Reading notes
 
-The Lucifer reading of Isaiah 14 and Ezekiel 28 follows Adventist typology. The contrast between angelic and human perspectives is a synthesis. The argument from risk to an open future, the extension of enemy love to all divine action, the interrupted development of 1888 and the relationship between the heart and the close of intercession are theological proposals for review.
+The Lucifer reading of Isaiah 14 and Ezekiel 28 follows Adventist typology. The contrast between angelic and human perspectives is a synthesis. The argument from risk to an outcome that was not settled beforehand, the extension of enemy love to all divine action, the interrupted development of 1888 and the relationship between the heart and the close of intercession are theological proposals for review.
 
 PP = Patriarchs and Prophets · SC = Steps to Christ · DA = The Desire of Ages · GC = The Great Controversy · GCB = General Conference Bulletin · TM = Testimonies to Ministers and Gospel Workers · 1SM = Selected Messages, book 1 · COL = Christ’s Object Lessons · EW = Early Writings.
 
