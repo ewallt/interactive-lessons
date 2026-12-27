@@ -13,6 +13,7 @@
     </step>
   </steps>
   <presentation heading="Behold Your God" subject="The Great Misunderstanding">
+    <narration voice="Daniel" language="en-GB"/>
     <silent revealMs="3800" stepMs="17800"/>
   </presentation>
 </proof>
