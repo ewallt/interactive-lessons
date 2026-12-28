@@ -2,6 +2,31 @@
 
 When Tom asks for the In-Chat Animated Presentation Engine, an “in-chat video” or “in chat video” of something, produce a short MP4 in the current conversation. Use whatever subject, notation, audience and purpose the request establishes. This is a media format and carries no teaching or conversation protocol. Explicit preferences override these defaults.
 
+## Quick start
+
+Reuse [render.py](../../tools/in-chat-video/render.py) for each new clip. Fetch tools/in-chat-video/render.py as UTF-8 and the music below as base64 in parallel, skipping assets already in scratch. Strip whitespace from base64 before decoding to loop.mp3. Use Python 3.9+, Pillow, FFmpeg with libx264 and AAC, and Playfair Display and Lato or DejaVu fonts. Write scenes.json locally, then run:
+
+```sh
+python render.py scenes.json Topic.mp4
+ffprobe -v error -show_entries stream=codec_name,duration Topic.mp4
+ffmpeg -i Topic.mp4 -af volumedetect -f null -
+```
+
+Use a fresh output name. Add --silent for silence. Music gain, looping and fade are built in. Skip the separate mux below when using this script.
+
+```json
+{
+  "series": "REVELATION", "seconds": 7,
+  "scenes": [
+    {"title":"Four winds","visual":"held","body":"Four angels hold back the winds.","source":"Revelation 7:1"},
+    {"title":"The winds let loose","visual":"release","body":"What happens when the angels let go?","seconds":6},
+    {"title":"The sequence","steps":["Restraint","Release","Consequences"],"body":"Notice what was already present."}
+  ]
+}
+```
+
+Use 1–4 short steps for progressive reveals or set visual to bowls, held, release, free or restore. For other illustrations add a branch to draw in the scratch copy. Keep the rendering pipeline intact. Titles wrap to two lines and body text to four. Use | for deliberate breaks. Override seconds per scene as needed. Keep scene data and outputs in scratch until delivery. Check the result as described below.
+
 ## Design for the phone
 
 - Aim for 30–60 seconds, with as many scenes as the idea needs. Give dense formulas more reading time. Use portrait 9:16, typically 720 × 1280.
