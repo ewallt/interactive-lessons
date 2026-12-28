@@ -1,0 +1,36 @@
+<lesson title="GALOIS THEORY    /    LESSON 1">
+<scene>
+<point>How much does one equation tell us?</point>
+<comment>Let x = ∛2. Then x³ = 2.</comment>
+<comment>Multiplying by x gives x⁴ = 2x.|Once more gives x⁵ = 2x².</comment>
+<comment>Does every polynomial relation over ℚ follow from x³ = 2?</comment>
+</scene>
+<scene>
+<point>Why start with a cubic?</point>
+<comment>The polynomial m(t) = t³ − 2 has no rational root. A reducible cubic over ℚ would have a linear factor, hence a rational root.</comment>
+<comment>So m is irreducible over ℚ.|It’s the minimal polynomial of x.</comment>
+</scene>
+<scene>
+<point>Take any polynomial p over ℚ with p(x) = 0.</point>
+<comment>Divide p by m.</comment>
+<comment>p(t) = q(t)m(t) + r(t)</comment>
+<comment>The remainder r is zero or has degree less than three.</comment>
+</scene>
+<scene>
+<point>Substitute x for t.</point>
+<comment>p(x) = q(x)m(x) + r(x)</comment>
+<comment>Both p(x) and m(x) vanish.|So 0 = q(x) · 0 + r(x).</comment>
+<comment>That leaves r(x) = 0.</comment>
+</scene>
+<scene>
+<point>Could r be nonzero?</point>
+<comment>If so, we’d have a nonzero polynomial over ℚ of degree less than three with x as a root. That contradicts the minimality of m.</comment>
+<comment>So r is the zero polynomial.|Every such p is a multiple of m.</comment>
+</scene>
+<scene>
+<point>What if we choose another root?</point>
+<comment>Suppose y³ = 2. Then m(y) = 0.</comment>
+<comment>p(y) = q(y)m(y) = 0</comment>
+<comment>Every polynomial relation over ℚ satisfied by x also holds for y.</comment>
+</scene>
+</lesson>
