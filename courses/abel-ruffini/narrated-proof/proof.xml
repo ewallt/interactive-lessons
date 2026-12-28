@@ -72,6 +72,204 @@
       <comment>A radical formula would require a solvable Galois group. The general quintic fails that necessary condition, although some individual quintics admit such formulas.</comment>
     </step>
   </steps>
+  <film>
+    <scene step="1" seconds="9" title="Why the general quintic resists radicals">
+      <line>Radical formula</line>
+      <line>↓ requires</line>
+      <line>Solvable Galois group</line>
+      <caption>A formula built from arithmetic and roots puts a strong constraint on the symmetries of a polynomial.</caption>
+    </scene>
+    <scene step="1" seconds="8" title="The general quintic fails that test">
+      <line>General quintic</line>
+      <line>↓</line>
+      <line>S₅  •  not solvable</line>
+      <caption>We’ll prove both claims. Together they rule out a radical formula for the general quintic.</caption>
+    </scene>
+    <scene step="1" seconds="11" title="Suppose a formula exists">
+      <line>F   →   arithmetic and roots</line>
+      <line>↓</line>
+      <line>All roots of f</line>
+      <caption>Start with any polynomial f over a field F of characteristic zero. Call its splitting field K, the smallest field containing F and all the roots.</caption>
+    </scene>
+    <scene step="2" seconds="10" title="One radical adds one level">
+      <line>F(x)</line>
+      <line>↑   xⁿ = a</line>
+      <line>F   ∋   a</line>
+      <caption>Arithmetic stays inside a field. Extracting an nth root of a can take us outside it, into the larger field F(x).</caption>
+    </scene>
+    <scene step="2" seconds="11" title="Stack the extractions">
+      <line>T   ⊇   K</line>
+      <line>⋮</line>
+      <line>F(x)
+↑
+F</line>
+      <caption>Read upward from F. Each radical uses only quantities already available. The top field T contains all the roots and may contain more.</caption>
+    </scene>
+    <scene step="3" seconds="12" title="Include all possible root choices">
+      <line>x,   ζₙx,   …,   ζₙⁿ⁻¹x</line>
+      <line>↑   nth roots of a</line>
+      <line>xⁿ = a</line>
+      <caption>Here ζₙ is a primitive nth root of unity. Adjoin the roots of unity for every extraction at the bottom, so every later level contains them.</caption>
+    </scene>
+    <scene step="3" seconds="13" title="The first symmetries commute">
+      <line>ζ   ↦   ζᵏ   ↦   ζᵏᵐ</line>
+      <line>km = mk</line>
+      <line>ζ   ↦   ζᵐ   ↦   ζᵐᵏ</line>
+      <caption>Take N to be the least common multiple of the exponents and ζ a primitive Nth root of unity. Every symmetry of F(ζ) over F acts by a power on ζ.</caption>
+    </scene>
+    <scene step="4" seconds="12" title="Include every conjugate">
+      <line>F(x)   →   F(x, x′, …)</line>
+      <line>↓</line>
+      <line>Normal closure over F</line>
+      <caption>At every enlarged level, include every image under embeddings fixing F. Nested fields stay nested because each image of a smaller field lies in the corresponding image of the larger one.</caption>
+    </scene>
+    <scene step="4" seconds="10" title="The enlarged tower of fields">
+      <line>@1</line>
+      <caption>Call the new top L. It still contains K. Write Eᵢ for level i. Every level is normal over F, so each symmetry of L fixing F preserves every level as a set.</caption>
+    </scene>
+    <scene step="5" seconds="13" title="Zoom in on one radical step">
+      <line>M(y, y′, …)</line>
+      <line>↑   yⁿ ∈ M</line>
+      <line>M   contains   ζₙ</line>
+      <caption>Let M be the preceding normal level. Each conjugate y of the new radical has its nth power in M because M contains every conjugate of the original nth power.</caption>
+    </scene>
+    <scene step="5" seconds="12" title="What can a symmetry change?">
+      <line>σ(y)ⁿ = σ(yⁿ) = yⁿ</line>
+      <line>↓</line>
+      <line>σ(y) = ζₙʲ y</line>
+      <caption>A symmetry fixing M must send y to another nth root of the same element. It fixes the multiplier ζₙʲ because that multiplier lies in M.</caption>
+    </scene>
+    <scene step="5" seconds="12" title="Either order gives the same result">
+      <line>y   →   ζₙʲ y   →   ζₙʲ⁺ᵏ y</line>
+      <line>j + k = k + j</line>
+      <line>y   →   ζₙᵏ y   →   ζₙᵏ⁺ʲ y</line>
+      <caption>This works for every conjugate generator. The two compositions agree on the whole field. Each successive Galois group is therefore abelian.</caption>
+    </scene>
+    <scene step="6" seconds="10" title="Now read the tower in reverse">
+      <line>@2</line>
+      <caption>Start with G = Gal(L/F), all symmetries of L fixing F pointwise. Move up the tower and require more elements to stay fixed.</caption>
+    </scene>
+    <scene step="6" seconds="11" title="More fixed elements, fewer symmetries">
+      <line>@3</line>
+      <caption>Write Hᵢ = Gal(L/Eᵢ). A symmetry fixing Eᵢ also fixes everything below it. At the top, only the identity fixes all of L.</caption>
+    </scene>
+    <scene step="6" seconds="12" title="Focus on two adjacent levels">
+      <line>@4</line>
+      <caption>Choose adjacent fields B ⊆ M. Write U = Gal(L/B) and H = Gal(L/M). We want to connect the step from B to M with the drop from U to H.</caption>
+    </scene>
+    <scene step="6" seconds="12" title="Restrict the field of view">
+      <line>U   →   Gal(M/B)</line>
+      <line>ρ</line>
+      <line>σ   ↦   σ restricted to M</line>
+      <caption>Since M is normal over F, every σ in U maps M onto itself. Restriction remembers only what σ does inside M.</caption>
+    </scene>
+    <scene step="6" seconds="10" title="Restriction respects composition">
+      <line>ρ(στ)(a) = σ(τ(a))</line>
+      <line>a ∈ M</line>
+      <line>= ρ(σ)ρ(τ)(a)</line>
+      <caption>Since τ(a) stays in M, we can restrict before composing or afterward. Thus ρ is a homomorphism.</caption>
+    </scene>
+    <scene step="6" seconds="12" title="Which symmetries disappear?">
+      <line>ρ(σ) = identity on M</line>
+      <line>⇕</line>
+      <line>σ ∈ H   =   ker ρ</line>
+      <caption>Exactly the symmetries fixing M pointwise become invisible. As the kernel of a homomorphism, H is normal in U.</caption>
+    </scene>
+    <scene step="6" seconds="12" title="Every symmetry downstairs lifts">
+      <line>L   →   L</line>
+      <line>↑ extends</line>
+      <line>M   →   M</line>
+      <caption>Every B-automorphism of M extends to an embedding of L into an algebraic closure. Normality of L over B makes its image L. So ρ is onto.</caption>
+    </scene>
+    <scene step="6" seconds="13" title="The quotient captures one step">
+      <line>U / H   ≅   Gal(M/B)</line>
+      <line>↓</line>
+      <line>The quotient is abelian</line>
+      <caption>Two symmetries have the same restriction precisely when they differ by an element of H. The first isomorphism theorem identifies the quotient with the abelian group we just built.</caption>
+    </scene>
+    <scene step="7" seconds="13" title="Repeat at every level">
+      <line>@5</line>
+      <caption>Each Hᵢ is normal in Hᵢ₋₁ and each quotient Hᵢ₋₁/Hᵢ is abelian. A chain like this from G to the identity is exactly what solvability means.</caption>
+    </scene>
+    <scene step="8" seconds="12" title="Return to the splitting field">
+      <line>L   ⊇   K   ⊇   F</line>
+      <line>restrict to K</line>
+      <line>G   ↠   Gal(K/F)</line>
+      <caption>The tower may contain extra radicals. Since K is a splitting field, restriction again gives a surjective homomorphism. A quotient of a solvable group is solvable.</caption>
+    </scene>
+    <scene step="8" seconds="9" title="The necessary condition is proved">
+      <line>Radical formula</line>
+      <line>↓ requires</line>
+      <line>Solvable Galois group</line>
+      <caption>We can now rule out a formula by finding a Galois group that is not solvable.</caption>
+    </scene>
+    <scene step="9" seconds="13" title="Build the general quintic">
+      <line>f(X) = ∏ (X − xᵢ)</line>
+      <line>i = 1, …, 5</line>
+      <line>x₁   x₂   x₃   x₄   x₅</line>
+      <caption>Start with five algebraically independent roots over ℚ. Use the field generated over ℚ by the five coefficients as our new base field.</caption>
+    </scene>
+    <scene step="9" seconds="14" title="Why are the coefficients general?">
+      <line>Five independent roots</line>
+      <line>algebraic over</line>
+      <line>the coefficient field</line>
+      <caption>Each root satisfies f. An algebraic extension preserves transcendence degree, so the coefficient field also has transcendence degree five. Its five generators must be algebraically independent.</caption>
+    </scene>
+    <scene step="9" seconds="12" title="Any permutation works">
+      <line>x₁   x₂   x₃   x₄   x₅</line>
+      <line>⇄   same product</line>
+      <line>x₂   x₁   x₃   x₄   x₅</line>
+      <caption>Independence lets us permute the roots freely. Reordering the factors leaves every coefficient fixed. Conversely, a symmetry is determined by its permutation of the roots.</caption>
+    </scene>
+    <scene step="9" seconds="8" title="All 120 symmetries occur">
+      <line>5 × 4 × 3 × 2 × 1</line>
+      <line>↓</line>
+      <line>Gal(K/F) ≅ S₅</line>
+      <caption>Can we descend from S₅ to the identity through normal subgroups with abelian quotients?</caption>
+    </scene>
+    <scene step="10" seconds="11" title="The first descent works">
+      <line>S₅   ▹   A₅</line>
+      <line>quotient</line>
+      <line>C₂   ✓</line>
+      <caption>The sign map separates even and odd permutations. Its kernel A₅ consists of the 60 even permutations. The quotient has order two and is abelian.</caption>
+    </scene>
+    <scene step="10" seconds="11" title="Inside A₅, order matters">
+      <line>(123)(345)   sends   3 → 4</line>
+      <line>≠</line>
+      <line>(345)(123)   sends   3 → 1</line>
+      <caption>Apply the rightmost cycle first. Both cycles are even, yet reversing their order changes the image of 3. So A₅ is nonabelian.</caption>
+    </scene>
+    <scene step="10" seconds="15" title="Can we split A₅ further?">
+      <line>1     15     20     12     12</line>
+      <line>conjugacy class sizes</line>
+      <line>(1 + selected sizes) ∣ 60</line>
+      <caption>A normal subgroup contains the identity and whole conjugacy classes. Using the standard class sizes of A₅, its order must be one of these sums and must divide 60.</caption>
+    </scene>
+    <scene step="10" seconds="14" title="Only the endpoints divide 60">
+      <line>1   13   16   21   25   28   33   36</line>
+      <line>37   40   45   48   60</line>
+      <line>{1}   or   A₅</line>
+      <caption>These are all distinct sums including the identity. Only 1 and 60 divide 60. Thus A₅ is simple. It has no proper nontrivial normal subgroup.</caption>
+    </scene>
+    <scene step="11" seconds="12" title="The descent stops here">
+      <line>S₅   ▹   A₅   ▹   {1}</line>
+      <line>✓ C₂            ✕ A₅</line>
+      <line>A₅ / {1}   ≅   A₅</line>
+      <caption>The only strict normal descent from A₅ leaves a nonabelian quotient. So A₅ itself is not solvable.</caption>
+    </scene>
+    <scene step="11" seconds="11" title="No other route can work">
+      <line>S₅ solvable</line>
+      <line>would force</line>
+      <line>A₅ solvable   ✕</line>
+      <caption>Every subgroup of a solvable group is solvable. Intersecting a solvable series with the subgroup gives a series whose quotients embed in the original abelian quotients.</caption>
+    </scene>
+    <scene step="12" seconds="10" title="No general formula by radicals">
+      <line>Radicals require solvability</line>
+      <line>S₅ is not solvable</line>
+      <line>The general quintic fails the test</line>
+      <caption>This rules out a radical formula for arbitrary quintic coefficients. Individual quintics can still be solvable by radicals.</caption>
+    </scene>
+  </film>
   <presentation heading="Abel–Ruffini" subject="GALOIS THEORY" transition="unfold" background="#081b35" gold="#efc77b" text="#fff6e2">
     <silent revealMs="3600" stepMs="12500"/>
     <narration voice="device-default" language="en-US" rate="1" pauseAfterStatementMs="550" commentAfterRevealMs="1050" pauseAfterCommentMs="1400"/>

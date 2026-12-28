@@ -4,7 +4,13 @@
 
 [The complete 12-step Abel–Ruffini proof](proof.xml) is independent of the existing 14-step study map. [example.xml](example.xml) is a short, reusable example with different settings.
 
-## Make a presentation
+## Silent proof
+
+Run `python3 build.py` here to regenerate `index.html` from the 34 timed scenes in the `film` section of `proof.xml` and `film.template.html`. The twelve steps above the film are the mathematical notes. Lines @1–@5 select stages of the tower diagram. Playback takes 6:30 at 1×. Manual navigation pauses playback. No audio or lecturer is loaded.
+
+Check with `python3 build.py -o check.html && cmp check.html index.html && rm check.html`. Open index.html, jump to Restriction, advance to reveal the subgroup chain and test pause and replay. Publish the generated page alongside the source at the existing URL above.
+
+## Make a presentation with the original optional narration player
 
 Copy example.xml to a new filename. Edit only that XML file. From this directory, use Python 3.9 or newer with no packages.
 

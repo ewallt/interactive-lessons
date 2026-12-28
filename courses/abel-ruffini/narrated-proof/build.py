@@ -48,6 +48,17 @@ def build(source, output):
     steps = root.findall("steps/step")
     if not title or not steps or len(root.findall("presentation")) > 1:
         raise ValueError("Provide a title, steps and at most one presentation")
+    film = root.findall("film/scene")
+    if film:
+        data = [[int(x.attrib["step"]), int(x.attrib["seconds"]), x.attrib["title"],
+                 [line.text for line in x.findall("line")], x.findtext("caption")] for x in film]
+        assert sorted(set(x[0] for x in data)) == [int(step.attrib["id"]) for step in steps]
+        template = BASE / "film.template.html"
+        if output.suffix.lower() != ".html" or output.resolve() == template.resolve():
+            raise ValueError("Choose a separate HTML output")
+        payload = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
+        output.write_text(template.read_text(encoding="utf-8").replace("/*FILM*/", payload), encoding="utf-8")
+        return
     cfg = settings(root.find("presentation"), DEFAULTS)
     silent, speech, avatar = (cfg[k] for k in ("silent","narration","avatar"))
     for field, allowed in [

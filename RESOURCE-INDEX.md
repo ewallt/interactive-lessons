@@ -7,8 +7,8 @@ Open only the entry relevant to the task. Follow its local guide for details.
 - [Job Status](JOB-STATUS.md) · Current and completed jobs.
 - [Roadmap](docs/roadmap.md) · Experiments and ideas for later.
 - [Build and Publish Protocol](docs/workflows/build-and-publish.md) · AI instructions for placement, building, testing, documentation and deployment.
-- [Animated presentation engine](courses/abel-ruffini/narrated-proof/README.md) · Build from XML with narration and an animated lecturer.
-- [Play Abel–Ruffini](https://ewallt.github.io/interactive-lessons/courses/abel-ruffini/narrated-proof/) · [12-step source](courses/abel-ruffini/narrated-proof/proof.xml) and proof notes.
+- [Animated presentation engine](courses/abel-ruffini/narrated-proof/README.md) · Silent proof player and optional narration template.
+- [Play Abel–Ruffini](https://ewallt.github.io/interactive-lessons/courses/abel-ruffini/narrated-proof/) · 34 silent scenes · [12-step source](courses/abel-ruffini/narrated-proof/proof.xml) and proof notes.
 - [Abel–Ruffini study map](courses/abel-ruffini/spec.md) · 14 steps, dependencies and review.
 - [Interactive lessons](README.md) · Framework, examples and authoring guides.
 - [Play Behold Your God](https://ewallt.github.io/interactive-lessons/theology/great-controversy/) · [Storyline and source](theology/great-controversy/README.md) · 14 sections.

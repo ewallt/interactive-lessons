@@ -1,169 +1,137 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Why the general quintic cannot be solved by radicals</title>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abel–Ruffini · Why the general quintic resists radicals</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 27%,#163458,#081b35 54%,#041124);color:#fff6e2;min-height:100svh;display:grid;place-items:center;font-family:Georgia,serif;--gold:#efc77b}main{width:min(90vw,740px);text-align:center;padding:24px 0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:clamp(19px,4vw,26px);padding-bottom:16px;border-bottom:1px solid #dcb16955}small,label{font:600 11px system-ui;letter-spacing:2px;color:var(--gold)}svg{width:clamp(76px,14svh,128px);margin:3svh auto 1svh;display:block;overflow:visible}article path{stroke-dasharray:500;animation:draw 2s ease both}@keyframes draw{from{stroke-dashoffset:500}}article{cursor:pointer}h1{font:normal clamp(29px,5.9vw,52px)/1.13 Georgia;margin:16px auto 34px;text-wrap:balance;letter-spacing:-.025em;animation:enter .65s both}@keyframes enter{from{opacity:0;transform:translateY(9px)}}aside{width:min(100%,610px);margin:auto;perspective:850px;--line:0;--fold:0}
-aside:before{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,#efc77b 20%,#fff1b6,#efc77b 80%,transparent);transform:scaleX(var(--line))}
-aside:after{content:"";position:absolute;left:50%;top:1px;width:10px;height:10px;background:#ffe4a6;box-shadow:0 0 16px #ffc453;transform:translate(-50%,-50%) rotate(45deg) scale(var(--line))}
-p{margin:0;padding:clamp(18px,3vw,28px) 4%;font:clamp(20px,3.3vw,27px)/1.45 Georgia;text-wrap:balance;color:#ffe6b5;transform-origin:top;transform:rotateX(calc((var(--fold) - 1)*88deg));opacity:var(--fold);background:linear-gradient(#efc77b10,transparent);clip-path:inset(0 0 calc((1 - var(--fold))*100%) 0)}
-section{display:flex;gap:6px;margin:4svh 0 18px}i{flex:1;background:#ffffff22;height:3px}b{display:block;height:100%;background:var(--gold);width:0}button{font:500 15px system-ui;color:inherit;background:none;border:none;padding:12px 6px;cursor:pointer;border-radius:30px;min-height:46px}button:last-child{background:var(--gold);color:#081b35;padding:12px 20px;font-weight:650}button:hover{filter:brightness(1.18)}@media(max-width:400px){button{font-size:14px}footer{gap:3px}button:last-child{padding:10px 14px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#143657,#06162c 72%);color:#fffaeb;font:16px Georgia,serif;--gold:#ffcf82;--blue:#80e3de}
+main{min-height:100svh;width:min(94%,930px);margin:auto;display:flex;flex-direction:column;padding:2vh 0}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header,small,button,select,nav{font:600 13px system-ui;letter-spacing:.04em}
+header{color:var(--gold);border-bottom:1px solid #ffffff30;padding:0 0 12px}
+select,button{background:#102c47;color:inherit;border:1px solid #ffffff40;border-radius:24px;padding:0 14px;height:44px;cursor:pointer}
+button:hover,select:hover{border-color:var(--gold)}
+button:disabled{opacity:.35}
+#play{background:var(--gold);color:#071c32;width:110px}
+article{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:16px 0}
+small{color:var(--gold);text-transform:uppercase;letter-spacing:.14em}
+h1{font-size:clamp(26px,4.5vw,46px);font-weight:400;margin:12px 0;text-wrap:balance}
+#board{display:grid;align-content:center;gap:12px;min-height:clamp(200px,34svh,350px);background:radial-gradient(ellipse,#1a446666,transparent 70%);font-size:clamp(19px,5vw,43px)}
+#board>div{white-space:pre-wrap}
+#board>div:first-child,.field{color:var(--gold)}
+#board>div:nth-child(2){font-size:.76em;color:#d0d9e8}
+#board>div:last-child,.group{color:var(--blue)}
+#board.long{font-size:clamp(15px,4.1vw,35px)}
+p{margin:12px auto 0;max-width:680px;font:clamp(17px,2.45vw,23px)/1.46 system-ui;color:#e1e9f3;text-wrap:pretty}
+table{table-layout:fixed;width:min(100%,560px);margin:auto;border-collapse:collapse;font-size:.82em}
+td{width:39%;padding:2px 0;transition:opacity .6s}
+td:nth-child(2){width:22%;font:14px system-ui;color:white}
+tr:nth-child(even){font-size:.7em}
+tr:nth-child(odd){border-bottom:1px solid #ffffff22}
+.hide{opacity:0}
+nav{gap:3px;margin:8px 0}
+nav button{padding:0;flex:1;height:24px;border:none;border-radius:0;background:linear-gradient(#45617d,#45617d) center/100% 5px no-repeat}
+nav .past{background-image:linear-gradient(var(--blue),var(--blue))}
+nav .now{background-image:linear-gradient(var(--gold),var(--gold));background-size:100% 10px}
+progress{width:100%;height:4px;accent-color:var(--gold)}
+#count{font:14px system-ui;color:#d1e0ea}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}}
+@media(prefers-reduced-motion:no-preference){
+#board>div,h1,p{animation:enter .55s backwards}
+#board>div:nth-child(2){animation-delay:.45s}
+#board>div:nth-child(3){animation-delay:.9s}
+p{animation-delay:1.1s}}
+@media(max-width:520px){
+main{padding:10px 0}button,select{padding:0 10px;font-size:12px}#play{width:85px}
+#board{min-height:200px}table{font-size:1.05em}
+article{padding:10px 0}p{font-size:16px}small{font-size:11px}}
+@media(max-height:700px){#board{min-height:155px;gap:6px}h1{margin:6px 0}p{margin-top:5px}nav{margin:3px 0}}
 
-main{padding:12px 0}header{padding-bottom:10px}article svg{width:clamp(43px,8svh,78px);margin:1.4svh auto .5svh}h1{margin:10px auto 22px}p{padding:16px 3% 10px}section{margin:6px 0 10px}
-#prof{height:clamp(105px,20svh,205px);width:auto;margin:0 auto;max-width:90%;stroke-linecap:round;stroke-linejoin:round}
-@media(max-height:690px){h1{font-size:26px}p{font-size:18px}#prof{height:100px}}
 
-[hidden]{display:none!important}
-#settings,#choices{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px auto;max-width:490px}
-select{min-width:0;color:#ffe6b5;background:#102844;border:1px solid #efc77b77;border-radius:10px;padding:8px;font:16px system-ui;height:42px}#voice{flex:1}
-#choices button{border:1px solid #efc77b;padding:10px 13px}
-#choices #talk{background:#efc77b;color:#081b35;font-weight:600}
-#choices #silent{background:none;color:#ffe6b5}
-#msg{color:#ffe6b5;font:14px system-ui}
-#mode{padding:3px;min-height:36px;font-size:14px;color:#efc77b}
-#face.speaking #mouth{animation:say .32s infinite alternate;transform-origin:86px 52px}
-@keyframes say{0%,70%{transform:scaleY(1)}40%,100%{transform:scaleY(2.4)}}
-@media(max-height:840px){#prof{height:14svh}article svg{width:44px}h1{margin:7px auto 14px}section{margin:3px 0}p{padding:12px 2% 6px;line-height:1.32}}
-body.flat aside:before,body.flat aside:after{display:none}
-body.flat p{clip-path:none;transform:none;background:none}
-body.no-avatar #prof{display:none}
-body.still #face.speaking #mouth{animation:none}
+
+#board:not([data-stage]){overflow-wrap:anywhere}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:no-preference){
+[data-stage="1"] .field,[data-stage="3"] .group,[data-stage="2"] tr:last-child .group{animation:rise .45s backwards;animation-delay:var(--lag)}
+}
+[data-stage="4"] tr:nth-child(3),[data-stage="4"] tr:nth-child(5),[data-stage="5"] tr:nth-child(4){background:#ffffff10}
+[data-stage="1"] table{transform:none}
+[data-stage="1"] td:not(:first-child){display:none}
+[data-stage="1"] td:first-child{width:100%}
 </style>
-<main><header>Abel–Ruffini <small>GALOIS THEORY</small></header>
-<article aria-live=polite></article>
-<svg xmlns="http://www.w3.org/2000/svg" id="prof" aria-hidden="true" viewBox="0 0 240 170">
-<ellipse cx="76" cy="162" rx="59" ry="5" fill="#020e22"/>
-<g stroke="#edc57d" stroke-width="2" fill="#122f50">
-<path d="M58 107L51 153H67L76 119L85 153H101L91 106Z"/>
-<path fill="#060f20" d="M51 152Q44 153 42 160H68V152ZM85 152V160H112Q111 154 100 152Z"/>
-<path fill="#28517b" d="M63 62Q38 62 35 91Q35 98 51 109L59 99L49 90L57 76"/>
-<path fill="#28517b" d="M58 63Q74 56 88 63L96 111Q75 116 51 111L53 78Z"/>
-<path fill="#173657" d="M52 105Q75 109 95 105L96 113Q73 117 51 113Z"/>
-<path fill="#163554" d="M61 56Q72 52 86 56L87 65Q77 75 60 65Z"/>
-<path stroke="#aecad9" stroke-width="1.3" fill="none" d="M64 66Q76 80 87 66"/>
-<g id="face">
-<path fill="#453344" d="M55 26Q43 42 49 57L55 54Q53 60 63 62L74 43Z"/>
-<path fill="#efb783" d="M56 35Q56 14 78 15Q97 16 97 37L100 42L96 44Q95 61 82 62Q61 61 56 35Z"/>
-<path fill="#453344" d="M61 49Q44 44 48 30L44 32Q45 22 55 17Q64 5 79 10Q93 8 102 24Q91 27 81 19Q76 27 64 31L63 40Q55 32 55 41Q55 46 61 46Z"/>
-<path stroke="#be8962" stroke-width="1.5" fill="none" d="M55 27Q66 25 74 16M51 31Q51 36 53 38"/>
-<g stroke="#10243c" fill="none"><circle cx="78" cy="36" r="8"/><circle cx="96" cy="34" r="7"/><path d="M86 35H89M70 36L60 34"/><path id="mouth" fill="#10243c" d="M81 52Q87 56 91 50"/></g>
-<g fill="#10243c" stroke="none"><circle cx="81" cy="34" r="2"/><circle cx="98" cy="32" r="2"/></g>
-</g>
-<g id="arm"><path fill="#28517b" d="M86 63Q91 59 95 66L108 80L125 67L132 76L108 96Q104 98 87 79"/>
-<path d="M127 77L213 12" stroke-width="3"/>
-<circle cx="213" cy="12" r="4" fill="#ffedb1"/><circle cx="213" cy="12" r="9" opacity=".2" fill="#ffda75" stroke="none"/>
-<circle cx="131" cy="71" r="7" fill="#efb783"/></g></g></svg>
-<section><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></section>
-<div id=choices><button id=talk>▶ Play with narration</button><button id=silent>Silent</button></div>
-<footer hidden><button id=restart>↻ Replay</button><button id=toggle>Pause</button><button id=next>Explain →</button></footer>
-<div id=settings><select id=voice aria-label="Narration voice"><option value="">Device default</option></select><select id=rate aria-label="Speaking speed"><option value=".75">0.75×</option><option value=".9">0.9×</option><option selected value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></div>
-<div id=msg role=status></div><button hidden id=mode></button></main>
+<main>
+<header>ABEL–RUFFINI<select id="jump" aria-label="Jump to proof step"></select></header>
+<article aria-live="polite"><small></small><h1></h1><section id="board"></section><p></p></article>
+<progress max="1" value="0" aria-label="Scene time"></progress>
+<nav aria-label="Scenes"></nav>
+<footer><button id="prev" aria-label="Previous scene">←</button><button id="play">▶ Play</button><button id="next" aria-label="Next scene">→</button><span id="count"></span><select id="speed" aria-label="Playback speed"><option>0.5×</option><option>0.75×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select></footer>
+</main>
 <script>
-const [steps,speech,cfg,timing]=[[["Assume the polynomial is solvable by radicals.", "Its roots can be expressed using a finite number of arithmetic operations and extractions of roots."], ["Construct a radical extension tower.", "Each successive field is obtained by adjoining a radical of an element in the preceding field."], ["Adjoin the necessary roots of unity.", "Put them at the bottom of the tower. This first extension is abelian because its automorphisms act by commuting power maps."], ["Take the normal closure of each level.", "Replace each enlarged field by the smallest normal extension of F containing it. The resulting fields remain nested."], ["Show that each successive extension is abelian.", "At each later step, automorphisms fixing the preceding field multiply each conjugate radical by a root of unity. These actions commute."], ["Obtain abelian quotients by restriction.", "Restricting to the next field gives a surjective homomorphism. Its kernel fixes that field, so the corresponding quotient is abelian."], ["Conclude that G is solvable.", "The subgroups fixing successive fields form a chain from G to the identity, each normal in the previous one with abelian quotient."], ["Transfer solvability to the polynomial’s Galois group.", "Restriction to the splitting field maps G onto the polynomial’s Galois group. Every quotient of a solvable group is solvable."], ["The general quintic has Galois group S₅.", "Every permutation of five independent roots preserves their elementary symmetric functions, which determine the coefficients. All 120 permutations therefore occur."], ["A₅ is nonabelian and simple.", "Some three-cycles fail to commute. The conjugacy class sizes rule out every nontrivial proper normal subgroup."], ["Therefore S₅ is not solvable.", "A₅ is simple and nonabelian, so it has no solvable series. Every subgroup of a solvable group would be solvable."], ["The general quintic is not solvable by radicals.", "A radical formula would require a solvable Galois group. The general quintic fails that necessary condition, although some individual quintics admit such formulas."]], [["Assume the polynomial is solvable by radicals.", "Its roots can be expressed using a finite number of arithmetic operations and extractions of roots."], ["Construct a radical extension tower.", "Each successive field is obtained by adjoining a radical of an element in the preceding field."], ["Adjoin the necessary roots of unity.", "Put them at the bottom of the tower. This first extension is abelian because its automorphisms act by commuting power maps."], ["Take the normal closure of each level.", "Replace each enlarged field by the smallest normal extension of the base field containing it. The resulting fields remain nested."], ["Show that each successive extension is abelian.", "At each later step, automorphisms fixing the preceding field multiply each conjugate radical by a root of unity. These actions commute."], ["Obtain abelian quotients by restriction.", "Restricting to the next field gives a surjective homomorphism. Its kernel fixes that field, so the corresponding quotient is abelian."], ["Conclude that G is solvable.", "The subgroups fixing successive fields form a chain from G to the identity, each normal in the previous one with abelian quotient."], ["Transfer solvability to the polynomial’s Galois group.", "Restriction to the splitting field maps G onto the polynomial’s Galois group. Every quotient of a solvable group is solvable."], ["The general quintic has Galois group S five.", "Every permutation of five independent roots preserves their elementary symmetric functions, which determine the coefficients. All 120 permutations therefore occur."], ["A five is nonabelian and simple.", "Some three-cycles fail to commute. The conjugacy class sizes rule out every nontrivial proper normal subgroup."], ["Therefore S five is not solvable.", "A five is simple and nonabelian, so it has no solvable series. Every subgroup of a solvable group would be solvable."], ["The general quintic is not solvable by radicals.", "A radical formula would require a solvable Galois group. The general quintic fails that necessary condition, although some individual quintics admit such formulas."]], {"heading": "Abel–Ruffini", "subject": "GALOIS THEORY", "transition": "unfold", "background": "#081b35", "gold": "#efc77b", "text": "#fff6e2", "commentColor": "#ffe6b5", "lineMs": 850, "foldDelayMs": 610, "foldMs": 1200, "silent": {"revealMs": 3600, "stepMs": 12500}, "narration": {"voice": "device-default", "language": "en-US", "rate": 1.0, "pauseAfterStatementMs": 550, "commentAfterRevealMs": 1050, "pauseAfterCommentMs": 1400}, "avatar": {"gesture": "raise-pointer", "cue": "reveal", "durationMs": 1300, "leadMs": 150, "mouth": "animate-while-speaking", "visible": "yes"}}, [[3600, 12500], [3600, 12500], [3600, 12500], [3600, 12500], [3600, 12500], [3600, 12500], [3600, 12500], [3600, 12500], [3600, 12500], [3600, 12500], [3600, 12500], [3600, 12500]]];
-const {narration:voiceCfg,avatar}=cfg;
-document.body.classList.toggle('flat',cfg.transition!=='unfold');
-document.body.classList.toggle('no-avatar',avatar.visible==='no');
-document.body.classList.toggle('still',avatar.mouth==='still');
-let reveal,end,wait=0;
-const article=document.querySelector('article'), bars=document.querySelectorAll('b');
-let n,t,paused,last,shown;
-function start(k){n=k;[reveal,end]=timing[n];t=0;shown=false;paused=false;last=performance.now();
-article.innerHTML='<svg viewBox="-52 -52 104 104" fill="none" stroke="#efc77b" aria-hidden="true"><circle r="46" opacity=".35"/><circle r="34" opacity=".22"/><path d="'+(n?'M-34 25H34M-24 0H24M-14 -25H14M0 25V-25':'M0 -39L23 32L-37 -12H37L-23 32Z')+'"/><g fill="#efc77b">'+(n?[[0,25],[0,0],[0,-25]]:[[0,-39],[23,32],[-37,-12],[37,-12],[-23,32]]).map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.3"/>').join('')+'</g></svg><label>STEP '+String(n+1).padStart(2,'0')+' / '+steps.length+'</label><h1>'+steps[n][0]+'</h1><aside aria-hidden="true"><p>'+steps[n][1]+'</p></aside>';paint()}
-function paint(){if(t>=reveal&&wait<=0&&!shown&&(!audio||!active||phase!=='step')){shown=true;let a=article.querySelector('aside');a.className='show';a.removeAttribute('aria-hidden')}
-if(shown){const a=article.querySelector('aside'), ease=x=>1-(1-Math.min(1,Math.max(0,x)))**3;
-const elapsed=matchMedia('(prefers-reduced-motion:reduce)').matches?Infinity:t-reveal;
-a.style.setProperty('--line',ease(elapsed/cfg.lineMs));a.style.setProperty('--fold',cfg.transition==='instant'?1:ease((elapsed-(cfg.transition==='fade'?0:cfg.foldDelayMs))/cfg.foldMs))}
-const cue=avatar.cue==='step'?0:reveal;
-const lift=avatar.gesture==='none'?0:matchMedia('(prefers-reduced-motion:reduce)').matches?Number(t>=cue):Math.min(1,Math.max(0,(t-cue+avatar.leadMs)/avatar.durationMs));
-const angle=36*(1-Math.sin(lift*Math.PI/2));
-document.getElementById('arm').setAttribute('transform','rotate('+angle+' 88 71)');
-document.getElementById('face').setAttribute('transform','rotate('+(angle/5-4)+' 74 60)');
-bars.forEach((b,i)=>b.style.width=(i<n?100:i>n?0:100*t/end)+'%');toggle.hidden=t>=end;toggle.textContent=paused?'Resume':'Pause';next.textContent=!shown?'Explain →':n===steps.length-1?'Again ↻':'Next step →'}
-
-const synth=window.speechSynthesis, supported=!!(synth&&window.SpeechSynthesisUtterance);
-const [talk,silent,choices,controls,settings,voice,rate,msg,mode,face]=['#talk','#silent','#choices','footer','#settings','#voice','#rate','#msg','#mode','#face'].map(x=>document.querySelector(x));
-let audio=false,active=false,current=null,phase='',deadline=0;
-let prefer=true;
-if(!Array.from(rate.options).some(o=>Number(o.value)===voiceCfg.rate))
- rate.add(new Option(voiceCfg.rate+'×',String(voiceCfg.rate)));
-rate.value=Array.from(rate.options).find(o=>Number(o.value)===voiceCfg.rate).value;
-function voices(){
- const old=voice.value;
- voice.length=1;
- const language=voiceCfg.language.toLowerCase().split('-')[0];
- const available=synth.getVoices().filter(v=>v.lang.toLowerCase().split('-')[0]===language);
- for(const v of available)voice.add(new Option(v.name+' · '+v.lang,v.voiceURI));
- const choice=available.find(v=>v.name===voiceCfg.voice&&v.lang===voiceCfg.language)||available.find(v=>v.name===voiceCfg.voice);
- if(prefer&&choice){voice.value=choice.voiceURI;return}
- voice.value=old;if(voice.selectedIndex<0)voice.selectedIndex=0
-}
-if(supported){voices();synth.addEventListener('voiceschanged',voices)}
-else {talk.disabled=true;settings.hidden=true;msg.textContent='Speech unavailable here. Try Safari or play silently.'}
-function stop(){
- const u=current;current=null;face.classList.remove('speaking');
- if(u){synth.cancel();if(synth.paused)synth.resume()}
-}
-function fail(){
- stop();audio=false;wait=0;phase='';mode.textContent='Restart with narration';settings.hidden=true;
- msg.textContent='Speech unavailable. Continuing silently. Try opening in Safari.'
-}
-function read(part){
- stop();phase=part?'comment':'step';
- try{
- const u=new SpeechSynthesisUtterance(speech[n][part]);current=u;
- const v=synth.getVoices().find(x=>x.voiceURI===voice.value);
- if(v)u.voice=v;u.lang=v?v.lang:voiceCfg.language;u.rate=Number(rate.value);
- deadline=8000;
- u.onstart=()=>{if(current===u){deadline=35000;face.classList.add('speaking')}};
- u.onerror=()=>{if(current===u)fail()};
- u.onend=()=>{if(current!==u)return;current=null;face.classList.remove('speaking');phase=part?'finish':'reveal';wait=part?voiceCfg.pauseAfterCommentMs:voiceCfg.pauseAfterStatementMs;
- t=part?Math.max(t,end-Math.min(wait,end-t)):Math.max(0,reveal-wait);last=performance.now()};
- synth.speak(u)
- }catch{fail()}
-}
-function begin(k){
- stop();active=true;phase=audio?'step':'';wait=0;start(k);
- if(audio)read(0)
-}
-function play(narrate){
- audio=narrate;choices.hidden=true;controls.hidden=false;settings.hidden=!audio;
- mode.hidden=!supported;mode.textContent=audio?'Restart silently':'Restart with narration';
- if(supported)msg.textContent='';
- begin(0)
-}
-function tick(now){
- const dt=Math.max(0,now-last);last=now;
- if(active&&!paused&&!document.hidden){
- if(current&&(deadline-=dt)<=0)fail();
- if(!audio)t=Math.min(end,t+dt);
- else if(phase==='step')t=Math.min(Math.max(0,reveal-voiceCfg.pauseAfterStatementMs-1),t+dt);
- else if(phase==='finish'){
-   wait=Math.max(0,wait-dt);t=wait?Math.min(end-0.01,t+dt):end;
- }else{
-   let elapsed=dt;
-   if(wait>0){const used=Math.min(wait,dt);wait-=used;elapsed-=used;t=Math.max(0,reveal-wait)}
-   const cue=reveal+voiceCfg.commentAfterRevealMs;
-   if(!wait){
-     const hold=Math.max(cue,end-voiceCfg.pauseAfterCommentMs-300);
-     t=Math.min(end-0.01,hold,t+elapsed);
-     if(phase==='reveal'&&t>=cue)read(1);
-   }
+const film=[[1, 9, "Why the general quintic resists radicals", ["Radical formula", "↓ requires", "Solvable Galois group"], "A formula built from arithmetic and roots puts a strong constraint on the symmetries of a polynomial."], [1, 8, "The general quintic fails that test", ["General quintic", "↓", "S₅  •  not solvable"], "We’ll prove both claims. Together they rule out a radical formula for the general quintic."], [1, 11, "Suppose a formula exists", ["F   →   arithmetic and roots", "↓", "All roots of f"], "Start with any polynomial f over a field F of characteristic zero. Call its splitting field K, the smallest field containing F and all the roots."], [2, 10, "One radical adds one level", ["F(x)", "↑   xⁿ = a", "F   ∋   a"], "Arithmetic stays inside a field. Extracting an nth root of a can take us outside it, into the larger field F(x)."], [2, 11, "Stack the extractions", ["T   ⊇   K", "⋮", "F(x)\n↑\nF"], "Read upward from F. Each radical uses only quantities already available. The top field T contains all the roots and may contain more."], [3, 12, "Include all possible root choices", ["x,   ζₙx,   …,   ζₙⁿ⁻¹x", "↑   nth roots of a", "xⁿ = a"], "Here ζₙ is a primitive nth root of unity. Adjoin the roots of unity for every extraction at the bottom, so every later level contains them."], [3, 13, "The first symmetries commute", ["ζ   ↦   ζᵏ   ↦   ζᵏᵐ", "km = mk", "ζ   ↦   ζᵐ   ↦   ζᵐᵏ"], "Take N to be the least common multiple of the exponents and ζ a primitive Nth root of unity. Every symmetry of F(ζ) over F acts by a power on ζ."], [4, 12, "Include every conjugate", ["F(x)   →   F(x, x′, …)", "↓", "Normal closure over F"], "At every enlarged level, include every image under embeddings fixing F. Nested fields stay nested because each image of a smaller field lies in the corresponding image of the larger one."], [4, 10, "The enlarged tower of fields", ["@1"], "Call the new top L. It still contains K. Write Eᵢ for level i. Every level is normal over F, so each symmetry of L fixing F preserves every level as a set."], [5, 13, "Zoom in on one radical step", ["M(y, y′, …)", "↑   yⁿ ∈ M", "M   contains   ζₙ"], "Let M be the preceding normal level. Each conjugate y of the new radical has its nth power in M because M contains every conjugate of the original nth power."], [5, 12, "What can a symmetry change?", ["σ(y)ⁿ = σ(yⁿ) = yⁿ", "↓", "σ(y) = ζₙʲ y"], "A symmetry fixing M must send y to another nth root of the same element. It fixes the multiplier ζₙʲ because that multiplier lies in M."], [5, 12, "Either order gives the same result", ["y   →   ζₙʲ y   →   ζₙʲ⁺ᵏ y", "j + k = k + j", "y   →   ζₙᵏ y   →   ζₙᵏ⁺ʲ y"], "This works for every conjugate generator. The two compositions agree on the whole field. Each successive Galois group is therefore abelian."], [6, 10, "Now read the tower in reverse", ["@2"], "Start with G = Gal(L/F), all symmetries of L fixing F pointwise. Move up the tower and require more elements to stay fixed."], [6, 11, "More fixed elements, fewer symmetries", ["@3"], "Write Hᵢ = Gal(L/Eᵢ). A symmetry fixing Eᵢ also fixes everything below it. At the top, only the identity fixes all of L."], [6, 12, "Focus on two adjacent levels", ["@4"], "Choose adjacent fields B ⊆ M. Write U = Gal(L/B) and H = Gal(L/M). We want to connect the step from B to M with the drop from U to H."], [6, 12, "Restrict the field of view", ["U   →   Gal(M/B)", "ρ", "σ   ↦   σ restricted to M"], "Since M is normal over F, every σ in U maps M onto itself. Restriction remembers only what σ does inside M."], [6, 10, "Restriction respects composition", ["ρ(στ)(a) = σ(τ(a))", "a ∈ M", "= ρ(σ)ρ(τ)(a)"], "Since τ(a) stays in M, we can restrict before composing or afterward. Thus ρ is a homomorphism."], [6, 12, "Which symmetries disappear?", ["ρ(σ) = identity on M", "⇕", "σ ∈ H   =   ker ρ"], "Exactly the symmetries fixing M pointwise become invisible. As the kernel of a homomorphism, H is normal in U."], [6, 12, "Every symmetry downstairs lifts", ["L   →   L", "↑ extends", "M   →   M"], "Every B-automorphism of M extends to an embedding of L into an algebraic closure. Normality of L over B makes its image L. So ρ is onto."], [6, 13, "The quotient captures one step", ["U / H   ≅   Gal(M/B)", "↓", "The quotient is abelian"], "Two symmetries have the same restriction precisely when they differ by an element of H. The first isomorphism theorem identifies the quotient with the abelian group we just built."], [7, 13, "Repeat at every level", ["@5"], "Each Hᵢ is normal in Hᵢ₋₁ and each quotient Hᵢ₋₁/Hᵢ is abelian. A chain like this from G to the identity is exactly what solvability means."], [8, 12, "Return to the splitting field", ["L   ⊇   K   ⊇   F", "restrict to K", "G   ↠   Gal(K/F)"], "The tower may contain extra radicals. Since K is a splitting field, restriction again gives a surjective homomorphism. A quotient of a solvable group is solvable."], [8, 9, "The necessary condition is proved", ["Radical formula", "↓ requires", "Solvable Galois group"], "We can now rule out a formula by finding a Galois group that is not solvable."], [9, 13, "Build the general quintic", ["f(X) = ∏ (X − xᵢ)", "i = 1, …, 5", "x₁   x₂   x₃   x₄   x₅"], "Start with five algebraically independent roots over ℚ. Use the field generated over ℚ by the five coefficients as our new base field."], [9, 14, "Why are the coefficients general?", ["Five independent roots", "algebraic over", "the coefficient field"], "Each root satisfies f. An algebraic extension preserves transcendence degree, so the coefficient field also has transcendence degree five. Its five generators must be algebraically independent."], [9, 12, "Any permutation works", ["x₁   x₂   x₃   x₄   x₅", "⇄   same product", "x₂   x₁   x₃   x₄   x₅"], "Independence lets us permute the roots freely. Reordering the factors leaves every coefficient fixed. Conversely, a symmetry is determined by its permutation of the roots."], [9, 8, "All 120 symmetries occur", ["5 × 4 × 3 × 2 × 1", "↓", "Gal(K/F) ≅ S₅"], "Can we descend from S₅ to the identity through normal subgroups with abelian quotients?"], [10, 11, "The first descent works", ["S₅   ▹   A₅", "quotient", "C₂   ✓"], "The sign map separates even and odd permutations. Its kernel A₅ consists of the 60 even permutations. The quotient has order two and is abelian."], [10, 11, "Inside A₅, order matters", ["(123)(345)   sends   3 → 4", "≠", "(345)(123)   sends   3 → 1"], "Apply the rightmost cycle first. Both cycles are even, yet reversing their order changes the image of 3. So A₅ is nonabelian."], [10, 15, "Can we split A₅ further?", ["1     15     20     12     12", "conjugacy class sizes", "(1 + selected sizes) ∣ 60"], "A normal subgroup contains the identity and whole conjugacy classes. Using the standard class sizes of A₅, its order must be one of these sums and must divide 60."], [10, 14, "Only the endpoints divide 60", ["1   13   16   21   25   28   33   36", "37   40   45   48   60", "{1}   or   A₅"], "These are all distinct sums including the identity. Only 1 and 60 divide 60. Thus A₅ is simple. It has no proper nontrivial normal subgroup."], [11, 12, "The descent stops here", ["S₅   ▹   A₅   ▹   {1}", "✓ C₂            ✕ A₅", "A₅ / {1}   ≅   A₅"], "The only strict normal descent from A₅ leaves a nonabelian quotient. So A₅ itself is not solvable."], [11, 11, "No other route can work", ["S₅ solvable", "would force", "A₅ solvable   ✕"], "Every subgroup of a solvable group is solvable. Intersecting a solvable series with the subgroup gives a series whose quotients embed in the original abelian quotients."], [12, 10, "No general formula by radicals", ["Radicals require solvability", "S₅ is not solvable", "The general quintic fails the test"], "This rules out a radical formula for arbitrary quintic coefficients. Individual quintics can still be solvable by radicals."]];
+const q=s=>document.querySelector(s), board=q('#board'),play=q('#play'),jump=q('#jump');
+const labels=['Radical formulas','Field tower','Roots of unity','Normal closures','Commutativity','Restriction','Solvable series','Splitting field','General quintic','Simplicity of A₅','Obstruction','Conclusion'];
+labels.forEach((label,i)=>jump.add(new Option((i+1)+' · '+label,i+1)));
+let i=0,elapsed=0,running=false,last=0;
+film.forEach((scene,j)=>{
+ const b=document.createElement('button');
+ b.title=(j+1)+' · '+scene[2];b.setAttribute('aria-label',b.title);
+ b.onclick=()=>seek(j);q('nav').append(b)
+});
+function tower(stage){
+ board.dataset.stage=stage;
+ const rows=stage===4?
+ [['L','','{1}'],['↑','','↓'],['M','','H'],['↑','one step','↓'],['B','','U'],['↑','','↓'],['F','','G']]:
+ [['L','','{1}'],['⋮','','⋮'],['Eᵢ','','Hᵢ'],['↑',stage===5?'abelian':'','↓'],['Eᵢ₋₁','','Hᵢ₋₁'],['⋮','','⋮'],['F','','G']];
+ if(!board.querySelector('table')){
+  board.replaceChildren(document.createElement('table'));
+  rows.forEach(row=>row.forEach((v,k)=>{if(!k)board.firstChild.insertRow();board.firstChild.rows[board.firstChild.rows.length-1].insertCell()}))
  }
- if(t>=end&&n<steps.length-1)begin(n+1);
- else{paint();if(t>=end)active=false}
- }
- requestAnimationFrame(tick)
+ rows.forEach((row,r)=>row.forEach((v,k)=>{
+  const cell=board.firstChild.rows[r].cells[k];
+  cell.style.setProperty('--lag',(6-r)*.21+'s');
+  cell.textContent=v;
+  cell.className=k===0?'field':k===1?'':stage===1||stage===2&&r<6?'hide':'group';
+  if(stage===5&&r===2)cell.style.fontWeight='bold';else cell.style.fontWeight=''
+ }))
 }
-talk.onclick=()=>play(true);silent.onclick=()=>play(false);mode.onclick=()=>play(!audio);
-restart.onclick=()=>begin(0);
-toggle.onclick=()=>{
- paused=!paused;last=performance.now();
- if(current){if(paused)synth.pause();else synth.resume()}
- face.classList.toggle('speaking',!!current&&!paused);paint()
+function show(){
+ const [step,seconds,title,lines,caption]=film[i];
+ jump.value=step;
+ q('small').textContent='Step '+step+' / 12   ·   '+labels[step-1];
+ for(const [tag,value] of [['h1',title],['p',caption]]){
+  const node=document.createElement(tag);node.textContent=value;q(tag).replaceWith(node)
+ }
+ board.className=lines.some(x=>x.length>26)?'long':'';
+ if(lines[0].startsWith('@'))tower(+lines[0][1]);
+ else {delete board.dataset.stage;board.replaceChildren(...lines.map(x=>{let d=document.createElement('div');d.textContent=x;return d}));}
+ q('#count').textContent=(i+1)+' / '+film.length;
+ q('#prev').disabled=!i;q('#next').disabled=i===film.length-1;
+ Array.from(q('nav').children).forEach((b,j)=>b.className=j<i?'past':j===i?'now':'');
+ q('progress').value=0;elapsed=0;last=performance.now()
+}
+function run(on){
+ running=on;last=performance.now();
+ play.textContent=on?'Ⅱ Pause':elapsed>=film[i][1]?'↻ Replay':'▶ Play'
+}
+function seek(j){i=Math.min(film.length-1,Math.max(0,j));show();run(false)}
+function tick(t){
+ if(running){
+  elapsed+=Math.max(0,t-last)/1000*parseFloat(q('#speed').value);
+  q('progress').value=elapsed/film[i][1];
+  if(elapsed>=film[i][1]){
+   if(i+1<film.length){i++;show()}else run(false)
+  }
+ }
+ last=t;requestAnimationFrame(tick)
+}
+play.onclick=()=>{if(elapsed>=film[i][1])seek(0);run(!running)};
+q('#prev').onclick=()=>seek(i-1);q('#next').onclick=()=>seek(i+1);
+jump.onchange=()=>seek(film.findIndex(x=>x[0]===+jump.value));
+document.onvisibilitychange=()=>{if(document.hidden)run(false)};
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return;
+ if(e.key==='ArrowRight')seek(i+1);
+ if(e.key==='ArrowLeft')seek(i-1);
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();play.click()}
 };
-next.onclick=()=>{
- if(!shown){stop();paused=false;last=performance.now();t=reveal;wait=0;phase='reveal';paint()}
- else begin((n+1)%steps.length)
-};
-article.onclick=()=>{if(active&&!shown)next.click()};
-for(const input of [voice,rate])input.onchange=()=>{if(input===voice)prefer=false;if(active&&audio&&current){paused=false;read(phase==='comment'?1:0)}};
-document.onvisibilitychange=()=>{last=performance.now();if(document.hidden&&active&&!paused)toggle.onclick()};
-start(0);requestAnimationFrame(tick)
+show();requestAnimationFrame(tick)
 </script></html>
