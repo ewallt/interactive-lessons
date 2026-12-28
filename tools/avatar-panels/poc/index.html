@@ -16,7 +16,28 @@ button:disabled{opacity:.45}#play{color:#081b35;background:#80e3de}
 footer{margin-top:17px;color:#b7cada;font-size:23px}
 #probe{width:580px;visibility:hidden;position:absolute}
 @media(prefers-reduced-motion:reduce){#arm{animation:none}}
+/* Whiteboard changes paint only. Keep the probe and all box metrics shared. */
+.whiteboard body{background:#dce6e7;color:#172f49}
+.whiteboard main{background:radial-gradient(circle,#dce7ec 1px,transparent 1.6px) center/32px 32px,#fff;box-shadow:inset 0 0 0 6px #acbdc5,inset 0 0 24px #27476418}
+.whiteboard header,.whiteboard footer{color:#09665e}
+.whiteboard h1{color:#1348a4;position:relative}
+.whiteboard h1:after{content:"";position:absolute;bottom:4px;left:22%;width:56%;height:10px;background:#10a18e;transform:rotate(-1deg);clip-path:polygon(0 40%,20% 5%,96% 10%,100% 65%,58% 80%,1% 100%)}
+.whiteboard article{position:relative;box-shadow:none;background:transparent;--ink:#1760bb}
+.whiteboard article:nth-child(2){--ink:#00826d}
+.whiteboard article:nth-child(3){--ink:#c54c32}
+.whiteboard article:before{content:"";position:absolute;left:0;top:12%;height:76%;width:9px;background:var(--ink);border-radius:60% 20% 40% 15%;transform:rotate(1deg)}
+.whiteboard article+article:after{content:"";position:absolute;inset:-8px 24px auto;height:2px;background:#ccdde4}
+.whiteboard button{color:#13478d;background:#f3f8ff;box-shadow:inset 0 0 0 3px #3266a6}
+.whiteboard #play{background:#09695e;color:white;box-shadow:none}
+.whiteboard #prof>g{stroke:#254362}
+.whiteboard #prof>ellipse{fill:#cad7e0}
+.whiteboard #arm circle[cx="213"]{fill:#ce4638}
+.whiteboard #arm path[stroke-width="3"]{stroke:#16499b}
 </style>
+<script>
+if(new URLSearchParams(location.search).get('theme')==='whiteboard')
+ document.documentElement.classList.add('whiteboard');
+</script>
 <div style="position:relative;overflow:hidden" id="box"><main>
 <header></header><h1></h1><section aria-live="polite"></section>
 <nav><svg xmlns="http://www.w3.org/2000/svg" id="prof" aria-hidden="true" viewBox="0 0 240 170">
