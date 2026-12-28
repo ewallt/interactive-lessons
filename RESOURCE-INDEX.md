@@ -7,6 +7,7 @@ Open only the entry relevant to the task. Follow its local guide for details.
 - [Job Status](JOB-STATUS.md) · Current and completed jobs.
 - [Roadmap](docs/roadmap.md) · Experiments and ideas for later.
 - [Build and Publish Protocol](docs/workflows/build-and-publish.md) · AI instructions for placement, building, testing, documentation and deployment.
+- [Avatar Panels](tools/avatar-panels/README.md) · [Player](https://ewallt.github.io/interactive-lessons/tools/avatar-panels/poc/) · Point and comments · Add one XML file per lesson.
 - [In-Chat Animated Presentation Engine](docs/workflows/in-chat-video.md) · “In chat video” · [Renderer](tools/in-chat-video/render.py) · JSON scenes to portrait MP4 · Library delivery.
 - [Animated presentation engine](courses/abel-ruffini/narrated-proof/README.md) · Silent proof player and optional narration template.
 - [Play Abel–Ruffini](https://ewallt.github.io/interactive-lessons/courses/abel-ruffini/narrated-proof/) · 34 silent scenes · [12-step source](courses/abel-ruffini/narrated-proof/proof.xml) and proof notes.
