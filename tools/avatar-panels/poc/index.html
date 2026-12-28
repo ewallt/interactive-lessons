@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Galois Theory · One equation</title>
+<title>Avatar Panels</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#041125;color:#fffbef;font-family:system-ui,sans-serif;display:grid;place-items:center;height:100vh;height:100svh}
 main{width:720px;height:1280px;background:#081b35;transform-origin:top left;position:absolute;top:0;left:0;padding:0 40px;text-align:center}
@@ -96,43 +96,7 @@ scheme.addEventListener('change',paint);
 
 <button id="back">Back</button><button id="play">Pause</button><button id="next">Next</button></nav>
 <footer></footer><p id="probe"></p></main></div>
-<script id="data" type="application/xml"><lesson title="GALOIS THEORY    /    LESSON 1">
-<scene>
-<point>How much does one equation tell us?</point>
-<comment>Let x = ∛2. Then x³ = 2.</comment>
-<comment>Multiplying by x gives x⁴ = 2x.|Once more gives x⁵ = 2x².</comment>
-<comment>Does every polynomial relation over ℚ follow from x³ = 2?</comment>
-</scene>
-<scene>
-<point>Why start with a cubic?</point>
-<comment>The polynomial m(t) = t³ − 2 has no rational root. A reducible cubic over ℚ would have a linear factor, hence a rational root.</comment>
-<comment>So m is irreducible over ℚ.|It’s the minimal polynomial of x.</comment>
-</scene>
-<scene>
-<point>Take any polynomial p over ℚ with p(x) = 0.</point>
-<comment>Divide p by m.</comment>
-<comment>p(t) = q(t)m(t) + r(t)</comment>
-<comment>The remainder r is zero or has degree less than three.</comment>
-</scene>
-<scene>
-<point>Substitute x for t.</point>
-<comment>p(x) = q(x)m(x) + r(x)</comment>
-<comment>Both p(x) and m(x) vanish.|So 0 = q(x) · 0 + r(x).</comment>
-<comment>That leaves r(x) = 0.</comment>
-</scene>
-<scene>
-<point>Could r be nonzero?</point>
-<comment>If so, we’d have a nonzero polynomial over ℚ of degree less than three with x as a root. That contradicts the minimality of m.</comment>
-<comment>So r is the zero polynomial.|Every such p is a multiple of m.</comment>
-</scene>
-<scene>
-<point>What if we choose another root?</point>
-<comment>Suppose y³ = 2. Then m(y) = 0.</comment>
-<comment>p(y) = q(y)m(y) = 0</comment>
-<comment>Every polynomial relation over ℚ satisfied by x also holds for y.</comment>
-</scene>
-</lesson>
-</script>
+
 <script>
 const $=s=>document.querySelector(s), box=$('#box'), main=$('main'), probe=$('#probe');
 const menu=$('#settings');
@@ -159,7 +123,22 @@ function fit(){
  main.style.transform='scale('+scale+')';
 }
 fit();addEventListener('resize',fit);
-const lesson=new DOMParser().parseFromString($('#data').textContent,'application/xml').documentElement;
+async function start(){
+const id=new URLSearchParams(location.search).get('lesson')??'galois-01';
+if(!/^[a-z0-9][a-z0-9-]{0,79}$/.test(id))throw Error('Invalid lesson name.');
+const response=await fetch('./lessons/'+id+'.xml');
+if(!response.ok)throw Error('Lesson unavailable: '+id);
+const doc=new DOMParser().parseFromString(await response.text(),'application/xml');
+const lesson=doc.documentElement;
+if(doc.querySelector('parsererror')||lesson.tagName!=='lesson'||!lesson.getAttribute('title')?.trim()||!lesson.children.length)
+ throw Error('Check the lesson XML and title.');
+for(const scene of lesson.children){
+ const [point,...comments]=scene.children;
+ if(scene.tagName!=='scene'||point?.tagName!=='point'||!point.textContent.trim()||!comments.length||
+ comments.some(c=>c.tagName!=='comment'||!c.textContent.trim()))
+ throw Error('Each scene needs a point followed by comments.');
+}
+document.title=lesson.getAttribute('title')+' · '+lesson.querySelector('point').textContent;
 $('header').textContent=lesson.getAttribute('title');
 const frames=[];
 for(const scene of lesson.children){
@@ -199,4 +178,15 @@ $('#play').onclick=()=>{if(i===frames.length-1)i=0;playing=!playing;show()};
 $('#back').onclick=()=>{i--;playing=false;show()};
 $('#next').onclick=()=>{i++;playing=false;show()};
 show();
+}
+const controls=document.querySelectorAll('nav button');
+controls.forEach(b=>b.disabled=true);
+$('footer').textContent='Loading lesson…';
+start().then(()=>{$('#play').disabled=false}).catch(error=>{
+ $('h1').textContent='Could not open lesson';
+ $('footer').textContent=error.message;
+ const link=document.createElement('a');
+ link.href='?lesson=galois-01';link.style.color='inherit';link.textContent='Open the sample lesson';
+ $('section').replaceChildren(link);link.style.fontSize='32px';
+});
 </script></html>
