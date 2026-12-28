@@ -6,7 +6,7 @@
 
 ## Silent proof
 
-Run `python3 build.py` here to regenerate `index.html` from the 34 timed scenes in the `film` section of `proof.xml` and `film.template.html`. The twelve steps above the film are the mathematical notes. Lines @1–@5 select stages of the tower diagram. Playback takes 6:30 at 1×. Manual navigation pauses playback. No audio or lecturer is loaded.
+Run `python3 build.py` here to regenerate `index.html` from the 34 timed scenes in the `film` section of `proof.xml` and `film.template.html`. The twelve steps above the film are the mathematical notes. Lines @1–@5 select stages of the tower diagram. Playback takes 6:30 at 1×. Manual navigation pauses playback. Music defaults to off. Toggle ♫ to enable the optional original piano and strings loop. Publish music.mp3 alongside index.html. The loop follows play and pause at its own tempo. There is no narration.
 
 Check with `python3 build.py -o check.html && cmp check.html index.html && rm check.html`. Open index.html, jump to Restriction, advance to reveal the subgroup chain and test pause and replay. Publish the generated page alongside the source at the existing URL above.
 

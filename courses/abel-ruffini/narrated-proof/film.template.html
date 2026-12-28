@@ -57,14 +57,17 @@ article{padding:10px 0}p{font-size:16px}small{font-size:11px}}
 [data-stage="1"] table{transform:none}
 [data-stage="1"] td:not(:first-child){display:none}
 [data-stage="1"] td:first-child{width:100%}
+@media(max-width:520px){header{font-size:11px}header select{max-width:43%}#music{padding:0 8px}}
+#music[aria-pressed=true]{background:var(--gold);color:#071c32}
 </style>
 <main>
-<header>ABEL–RUFFINI<select id="jump" aria-label="Jump to proof step"></select></header>
+<header><span>ABEL–RUFFINI</span><button id="music" aria-pressed="false">♫ Off</button><select id="jump" aria-label="Jump to proof step"></select></header>
 <article aria-live="polite"><small></small><h1></h1><section id="board"></section><p></p></article>
 <progress max="1" value="0" aria-label="Scene time"></progress>
 <nav aria-label="Scenes"></nav>
 <footer><button id="prev" aria-label="Previous scene">←</button><button id="play">▶ Play</button><button id="next" aria-label="Next scene">→</button><span id="count"></span><select id="speed" aria-label="Playback speed"><option>0.5×</option><option>0.75×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select></footer>
 </main>
+<audio loop preload="none" src="music.mp3"></audio>
 <script>
 const film=/*FILM*/;
 const q=s=>document.querySelector(s), board=q('#board'),play=q('#play'),jump=q('#jump');
@@ -108,8 +111,22 @@ function show(){
  Array.from(q('nav').children).forEach((b,j)=>b.className=j<i?'past':j===i?'now':'');
  q('progress').value=0;elapsed=0;last=performance.now()
 }
+const track=q('audio'), music=q('#music');
+function syncMusic(){
+ if(!running||music.ariaPressed!=='true'){track.pause();return}
+ track.play().catch(error=>{
+  if(error.name==='AbortError')return;
+  music.ariaPressed='false';music.textContent='♫ Retry'
+ })
+}
+music.onclick=()=>{
+ music.ariaPressed=String(music.ariaPressed!=='true');
+ music.textContent=music.ariaPressed==='true'?'♫ On':'♫ Off';
+ syncMusic()
+};
+music.setAttribute('aria-label','Background music');
 function run(on){
- running=on;last=performance.now();
+ running=on;syncMusic();last=performance.now();
  play.textContent=on?'Ⅱ Pause':elapsed>=film[i][1]?'↻ Replay':'▶ Play'
 }
 function seek(j){i=Math.min(film.length-1,Math.max(0,j));show();run(false)}
