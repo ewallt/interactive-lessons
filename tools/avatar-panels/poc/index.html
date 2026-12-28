@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galois Theory · One equation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#041125;color:#fffbef;font-family:system-ui,sans-serif;display:grid;place-items:center;height:100vh;height:100svh}
+main{width:720px;height:1280px;background:#081b35;transform-origin:top left;position:absolute;top:0;left:0;padding:0 40px;text-align:center}
+header{color:#80e3de;letter-spacing:4px;font-size:23px;padding-top:47px;font-weight:650}
+h1{height:212px;margin:4px 0 16px;display:grid;align-items:center;font-size:46px;line-height:1.17;color:#ffcf82}
+section{display:grid;grid-template-rows:repeat(3,193px);gap:14px}
+article{background:#102c4c;text-align:left;border-radius:20px;padding:0 30px;box-shadow:inset 5px 0 #80e3de;display:grid;align-items:center}
+p{margin:0;white-space:pre-line;font-size:35px;line-height:46px;overflow-wrap:anywhere}
+svg{width:228px;margin:20px auto 0;display:block;overflow:visible}
+#arm{transform-origin:90px 70px;animation:nod 3s ease-in-out infinite alternate}
+@keyframes nod{to{transform:rotate(10deg)}}
+nav{display:flex;justify-content:center;gap:18px;margin-top:14px}button{font:600 29px system-ui;color:#fffbef;background:#163758;border:0;border-radius:40px;padding:18px 34px;min-width:160px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45}#play{color:#081b35;background:#80e3de}
+footer{margin-top:17px;color:#b7cada;font-size:23px}
+#probe{width:580px;visibility:hidden;position:absolute}
+@media(prefers-reduced-motion:reduce){#arm{animation:none}}
+</style>
+<div style="position:relative;overflow:hidden" id="box"><main>
+<header></header><h1></h1><section aria-live="polite"></section>
+<svg xmlns="http://www.w3.org/2000/svg" id="prof" aria-hidden="true" viewBox="0 0 240 170">
+<ellipse cx="76" cy="162" rx="59" ry="5" fill="#020e22"/>
+<g stroke="#edc57d" stroke-width="2" fill="#122f50">
+<path d="M58 107L51 153H67L76 119L85 153H101L91 106Z"/>
+<path fill="#060f20" d="M51 152Q44 153 42 160H68V152ZM85 152V160H112Q111 154 100 152Z"/>
+<path fill="#28517b" d="M63 62Q38 62 35 91Q35 98 51 109L59 99L49 90L57 76"/>
+<path fill="#28517b" d="M58 63Q74 56 88 63L96 111Q75 116 51 111L53 78Z"/>
+<path fill="#173657" d="M52 105Q75 109 95 105L96 113Q73 117 51 113Z"/>
+<path fill="#163554" d="M61 56Q72 52 86 56L87 65Q77 75 60 65Z"/>
+<path stroke="#aecad9" stroke-width="1.3" fill="none" d="M64 66Q76 80 87 66"/>
+<g id="face">
+<path fill="#f5f5ec" d="M55 26Q43 42 49 57L55 54Q53 60 63 62L74 43Z"/>
+<path fill="#efb783" d="M56 35Q56 14 78 15Q97 16 97 37L100 42L96 44Q95 61 82 62Q61 61 56 35Z"/>
+<path fill="#f5f5ec" d="M61 49Q44 44 48 30L44 32Q45 22 55 17Q64 5 79 10Q93 8 102 24Q91 27 81 19Q76 27 64 31L63 40Q55 32 55 41Q55 46 61 46Z"/>
+<path stroke="#be8962" stroke-width="1.5" fill="none" d="M55 27Q66 25 74 16M51 31Q51 36 53 38"/>
+<path fill="#fffaf0" stroke="none" d="M79 49 Q86 42 94 48 L96 51 Q87 48 77 53Z"/><g stroke="#10243c" fill="none"><circle cx="78" cy="36" r="8"/><circle cx="96" cy="34" r="7"/><path d="M86 35H89M70 36L60 34"/><path id="mouth" fill="#10243c" d="M81 52Q87 56 91 50"/></g>
+<g fill="#10243c" stroke="none"><circle cx="81" cy="34" r="2"/><circle cx="98" cy="32" r="2"/></g>
+</g>
+<g id="arm"><path fill="#28517b" d="M86 63Q91 59 95 66L108 80L125 67L132 76L108 96Q104 98 87 79"/>
+<path d="M127 77L213 12" stroke-width="3"/>
+<circle cx="213" cy="12" r="4" fill="#ffedb1"/><circle cx="213" cy="12" r="9" opacity=".2" fill="#ffda75" stroke="none"/>
+<circle cx="131" cy="71" r="7" fill="#efb783"/></g></g></svg>
+
+<nav><button id="back">Back</button><button id="play">Pause</button><button id="next">Next</button></nav>
+<footer></footer><p id="probe"></p></main></div>
+<script id="data" type="application/xml"><lesson title="GALOIS THEORY    /    LESSON 1">
+<scene>
+<point>How much does one equation tell us?</point>
+<comment>Let x = ∛2. Then x³ = 2.</comment>
+<comment>Multiplying by x gives x⁴ = 2x.|Once more gives x⁵ = 2x².</comment>
+<comment>Does every polynomial relation over ℚ follow from x³ = 2?</comment>
+</scene>
+<scene>
+<point>Why start with a cubic?</point>
+<comment>The polynomial m(t) = t³ − 2 has no rational root. A reducible cubic over ℚ would have a linear factor, hence a rational root.</comment>
+<comment>So m is irreducible over ℚ.|It’s the minimal polynomial of x.</comment>
+</scene>
+<scene>
+<point>Take any polynomial p over ℚ with p(x) = 0.</point>
+<comment>Divide p by m.</comment>
+<comment>p(t) = q(t)m(t) + r(t)</comment>
+<comment>The remainder r is zero or has degree less than three.</comment>
+</scene>
+<scene>
+<point>Substitute x for t.</point>
+<comment>p(x) = q(x)m(x) + r(x)</comment>
+<comment>Both p(x) and m(x) vanish.|So 0 = q(x) · 0 + r(x).</comment>
+<comment>That leaves r(x) = 0.</comment>
+</scene>
+<scene>
+<point>Could r be nonzero?</point>
+<comment>If so, we’d have a nonzero polynomial over ℚ of degree less than three with x as a root. That contradicts the minimality of m.</comment>
+<comment>So r is the zero polynomial.|Every such p is a multiple of m.</comment>
+</scene>
+<scene>
+<point>What if we choose another root?</point>
+<comment>Suppose y³ = 2. Then m(y) = 0.</comment>
+<comment>p(y) = q(y)m(y) = 0</comment>
+<comment>Every polynomial relation over ℚ satisfied by x also holds for y.</comment>
+</scene>
+</lesson>
+</script>
+<script>
+const $=s=>document.querySelector(s), box=$('#box'), main=$('main'), probe=$('#probe');
+function fit(){
+ const scale=Math.min(innerWidth/720,innerHeight/1280);
+ box.style.width=720*scale+'px';box.style.height=1280*scale+'px';
+ main.style.transform='scale('+scale+')';
+}
+fit();addEventListener('resize',fit);
+const lesson=new DOMParser().parseFromString($('#data').textContent,'application/xml').documentElement;
+$('header').textContent=lesson.getAttribute('title');
+const frames=[];
+for(const scene of lesson.children){
+ const title=scene.querySelector('point').textContent;
+ let used=0, cards=[];
+ function push(text){frames.push({title,cards:[...cards],delay:Math.max(2300,700+320*text.trim().split(/\s+/).length)})}
+ push(title);
+ for(const node of scene.querySelectorAll('comment')){
+  const text=node.textContent.replaceAll('|','\n');
+  probe.textContent=text;
+  const span=Math.ceil(probe.offsetHeight/138);
+  if(span>3)throw Error('Split long comment');
+  if(used+span>3){cards=[];used=0}
+  cards.push({text,span});used+=span;push(text);
+ }
+ frames.at(-1).delay+=950;
+}
+let i=0,playing=true,timer;
+function show(){
+ clearTimeout(timer);
+ const f=frames[i];
+ $('h1').textContent=f.title;
+ $('section').replaceChildren();
+ for(const card of f.cards){
+  const a=document.createElement('article'),p=document.createElement('p');
+  p.textContent=card.text;a.style.gridRow='span '+card.span;a.append(p);$('section').append(a);
+ }
+ const last=i===frames.length-1;
+ if(last)playing=false;
+ $('#back').disabled=i===0;$('#next').disabled=last;
+ $('#play').textContent=last?'Replay':playing?'Pause':'Play';
+ $('#arm').style.animationPlayState=playing?'running':'paused';
+ $('footer').textContent='Step '+(i+1)+' of '+frames.length;
+ if(playing)timer=setTimeout(()=>{i++;show()},f.delay);
+}
+$('#play').onclick=()=>{if(i===frames.length-1)i=0;playing=!playing;show()};
+$('#back').onclick=()=>{i--;playing=false;show()};
+$('#next').onclick=()=>{i++;playing=false;show()};
+show();
+</script></html>
