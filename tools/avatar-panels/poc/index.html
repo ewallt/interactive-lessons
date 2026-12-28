@@ -8,10 +8,10 @@ h1{height:212px;margin:4px 0 16px;display:grid;align-items:center;font-size:46px
 section{display:grid;grid-template-rows:repeat(3,193px);gap:14px}
 article{background:#102c4c;text-align:left;border-radius:20px;padding:0 30px;box-shadow:inset 5px 0 #80e3de;display:grid;align-items:center}
 p{margin:0;white-space:pre-line;font-size:35px;line-height:46px;overflow-wrap:anywhere}
-svg{width:228px;margin:20px auto 0;display:block;overflow:visible}
-#arm{transform-origin:90px 70px;animation:nod 3s ease-in-out infinite alternate}
-@keyframes nod{to{transform:rotate(10deg)}}
-nav{display:flex;justify-content:center;gap:18px;margin-top:14px}button{font:600 29px system-ui;color:#fffbef;background:#163758;border:0;border-radius:40px;padding:18px 34px;min-width:160px;cursor:pointer;touch-action:manipulation}
+svg{flex:none;width:184px;margin:0;display:block;overflow:visible}
+#arm{transform-origin:90px 70px;transform:rotate(-5deg);animation:nod 3s ease-in-out infinite alternate}
+@keyframes nod{to{transform:rotate(2deg)}}
+nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:55px}button{font:600 29px system-ui;color:#fffbef;background:#163758;border:0;border-radius:40px;padding:21px 0;width:142px;flex:none;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.45}#play{color:#081b35;background:#80e3de}
 footer{margin-top:17px;color:#b7cada;font-size:23px}
 #probe{width:580px;visibility:hidden;position:absolute}
@@ -19,7 +19,7 @@ footer{margin-top:17px;color:#b7cada;font-size:23px}
 </style>
 <div style="position:relative;overflow:hidden" id="box"><main>
 <header></header><h1></h1><section aria-live="polite"></section>
-<svg xmlns="http://www.w3.org/2000/svg" id="prof" aria-hidden="true" viewBox="0 0 240 170">
+<nav><svg xmlns="http://www.w3.org/2000/svg" id="prof" aria-hidden="true" viewBox="0 0 240 170">
 <ellipse cx="76" cy="162" rx="59" ry="5" fill="#020e22"/>
 <g stroke="#edc57d" stroke-width="2" fill="#122f50">
 <path d="M58 107L51 153H67L76 119L85 153H101L91 106Z"/>
@@ -42,7 +42,7 @@ footer{margin-top:17px;color:#b7cada;font-size:23px}
 <circle cx="213" cy="12" r="4" fill="#ffedb1"/><circle cx="213" cy="12" r="9" opacity=".2" fill="#ffda75" stroke="none"/>
 <circle cx="131" cy="71" r="7" fill="#efb783"/></g></g></svg>
 
-<nav><button id="back">Back</button><button id="play">Pause</button><button id="next">Next</button></nav>
+<button id="back">Back</button><button id="play">Pause</button><button id="next">Next</button></nav>
 <footer></footer><p id="probe"></p></main></div>
 <script id="data" type="application/xml"><lesson title="GALOIS THEORY    /    LESSON 1">
 <scene>
