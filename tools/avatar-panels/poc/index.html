@@ -33,13 +33,44 @@ footer{margin-top:17px;color:#b7cada;font-size:23px}
 .whiteboard #prof>ellipse{fill:#cad7e0}
 .whiteboard #arm circle[cx="213"]{fill:#ce4638}
 .whiteboard #arm path[stroke-width="3"]{stroke:#16499b}
+details{position:absolute;right:12px;top:13px;z-index:5;color:#e1f4ff}
+summary{cursor:pointer;display:grid;place-items:center;width:92px;height:92px;margin-left:auto;list-style:none;border-radius:50%}
+summary::-webkit-details-marker{display:none}
+summary svg{width:44px;height:44px}
+details[open] summary,summary:hover{background:#83b2ce26}
+fieldset{margin:0 15px 0 0;padding:18px;background:#102c4c;border:2px solid #527796;border-radius:22px;box-shadow:0 14px 45px #05152844;text-align:left;width:340px}
+fieldset strong{display:block;padding:8px 17px 16px;font-size:26px;color:#80e3de}
+fieldset label{display:flex;align-items:center;gap:18px;padding:20px 16px;font-size:31px;cursor:pointer;border-radius:14px}
+fieldset label:has(:checked){background:#70adc92b}
+fieldset input{width:31px;height:31px;accent-color:#0f9e93}
+.whiteboard details{color:#163758}
+.whiteboard fieldset{background:white;border-color:#abc7d8}
+.whiteboard fieldset strong{color:#09665e}
 </style>
 <script>
-if(new URLSearchParams(location.search).get('theme')==='whiteboard')
- document.documentElement.classList.add('whiteboard');
+const palette=['classic','whiteboard','system'];
+const preferenceKey='avatarPanels.theme';
+const scheme=matchMedia('(prefers-color-scheme: dark)');
+let theme=new URLSearchParams(location.search).get('theme');
+if(!palette.includes(theme)){
+ try{theme=localStorage.getItem(preferenceKey)}catch{}
+ if(!palette.includes(theme))theme='classic';
+}
+function paint(){
+ document.documentElement.classList.toggle('whiteboard',theme==='whiteboard'||(theme==='system'&&!scheme.matches));
+}
+paint();
+scheme.addEventListener('change',paint);
 </script>
 <div style="position:relative;overflow:hidden" id="box"><main>
-<header></header><h1></h1><section aria-live="polite"></section>
+<header></header>
+<details id="settings">
+<summary aria-label="Settings" title="Settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path stroke-width="3.2" d="M12 1v4m0 14v4M1 12h4m14 0h4M4.2 4.2 7 7m10 10 2.8 2.8M4.2 19.8 7 17M17 7l2.8-2.8"/><circle cx="12" cy="12" r="3.7"/></svg></summary>
+<fieldset aria-label="Theme"><strong>Theme</strong>
+<label><input type="radio" name="theme" value="classic">Classic</label>
+<label><input type="radio" name="theme" value="whiteboard">Whiteboard</label>
+<label><input type="radio" name="theme" value="system">System</label>
+</fieldset></details><h1></h1><section aria-live="polite"></section>
 <nav><svg xmlns="http://www.w3.org/2000/svg" id="prof" aria-hidden="true" viewBox="0 0 240 170">
 <ellipse cx="76" cy="162" rx="59" ry="5" fill="#020e22"/>
 <g stroke="#edc57d" stroke-width="2" fill="#122f50">
@@ -104,6 +135,24 @@ if(new URLSearchParams(location.search).get('theme')==='whiteboard')
 </script>
 <script>
 const $=s=>document.querySelector(s), box=$('#box'), main=$('main'), probe=$('#probe');
+const menu=$('#settings');
+for(const radio of menu.querySelectorAll('input')){
+ radio.checked=radio.value===theme;
+ radio.onclick=()=>{
+  theme=radio.value;
+  paint();
+  menu.open=false;
+  menu.querySelector('summary').focus({preventScroll:true});
+  try{localStorage.setItem(preferenceKey,theme)}catch{}
+  const url=new URL(location.href);
+  if(url.searchParams.has('theme')){
+   url.searchParams.delete('theme');
+   history.replaceState(null,'',url);
+  }
+ };
+}
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
 function fit(){
  const scale=Math.min(innerWidth/720,innerHeight/1280);
  box.style.width=720*scale+'px';box.style.height=1280*scale+'px';
