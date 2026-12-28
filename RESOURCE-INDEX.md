@@ -7,6 +7,7 @@ Open only the entry relevant to the task. Follow its local guide for details.
 - [Job Status](JOB-STATUS.md) · Current and completed jobs.
 - [Roadmap](docs/roadmap.md) · Experiments and ideas for later.
 - [Build and Publish Protocol](docs/workflows/build-and-publish.md) · AI instructions for placement, building, testing, documentation and deployment.
+- [EC Animated Presentation](https://docs.google.com/document/d/1cHLefPaju4cUEsoRHXuwuvFSoB4WXDOKsPI60IkX1hg/edit) · Pattern 12A · Inline timed reveals · Library: ec_avatar.py and EC-Avatar-Findings.md (navy and gold).
 - [EC avatar investigation](tools/avatar-panels/EC-INVESTIGATION.md) · iPhone preview trials, delivery and cost tests.
 - [Avatar Panels](tools/avatar-panels/README.md) · [Player](https://ewallt.github.io/interactive-lessons/tools/avatar-panels/poc/) · Point and comments · Add one XML file per lesson.
 - [In-Chat Animated Presentation Engine](docs/workflows/in-chat-video.md) · “In chat video” · [Renderer](tools/in-chat-video/render.py) · JSON scenes to portrait MP4 · Library delivery.
