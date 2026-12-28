@@ -1,6 +1,6 @@
-# In-Chat Video
+# In-Chat Animated Presentation Engine
 
-When Tom asks for an “in-chat video” or “in chat video” of something, produce a short MP4 in the current conversation. Use whatever subject, notation, audience and purpose the request establishes. This is a media format and carries no teaching or conversation protocol. Explicit preferences override these defaults.
+When Tom asks for the In-Chat Animated Presentation Engine, an “in-chat video” or “in chat video” of something, produce a short MP4 in the current conversation. Use whatever subject, notation, audience and purpose the request establishes. This is a media format and carries no teaching or conversation protocol. Explicit preferences override these defaults.
 
 ## Design for the phone
 

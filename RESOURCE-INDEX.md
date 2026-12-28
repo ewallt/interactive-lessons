@@ -7,7 +7,7 @@ Open only the entry relevant to the task. Follow its local guide for details.
 - [Job Status](JOB-STATUS.md) · Current and completed jobs.
 - [Roadmap](docs/roadmap.md) · Experiments and ideas for later.
 - [Build and Publish Protocol](docs/workflows/build-and-publish.md) · AI instructions for placement, building, testing, documentation and deployment.
-- [In-Chat Video](docs/workflows/in-chat-video.md) · Short portrait MP4s with music, delivered through ChatGPT Library.
+- [In-Chat Animated Presentation Engine](docs/workflows/in-chat-video.md) · “In chat video” · Short portrait MP4s with music, delivered through ChatGPT Library.
 - [Animated presentation engine](courses/abel-ruffini/narrated-proof/README.md) · Silent proof player and optional narration template.
 - [Play Abel–Ruffini](https://ewallt.github.io/interactive-lessons/courses/abel-ruffini/narrated-proof/) · 34 silent scenes · [12-step source](courses/abel-ruffini/narrated-proof/proof.xml) and proof notes.
 - [Abel–Ruffini study map](courses/abel-ruffini/spec.md) · 14 steps, dependencies and review.
