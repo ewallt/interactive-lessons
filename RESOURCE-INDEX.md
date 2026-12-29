@@ -7,6 +7,7 @@ Open only the entry relevant to the task. Follow its local guide for details.
 - [Job Status](JOB-STATUS.md) · Current and completed jobs.
 - [Roadmap](docs/roadmap.md) · Experiments and ideas for later.
 - [Build and Publish Protocol](docs/workflows/build-and-publish.md) · AI instructions for placement, building, testing, documentation and deployment.
+- [Enhanced Chat portable specification 0.2](docs/enhanced-chat/0.2/README.md) · All eleven patterns · [Shared trial](docs/enhanced-chat/0.2/Trial.md) · [Previous edition](docs/enhanced-chat/0.1/README.md)
 - [Enhanced Chat plugin specification](docs/workflows/enhanced-chat-plugin.md) · Private EC v1.0.0 created Dec 29, 2026 · Enablement and fresh-chat iPhone playback unverified.
   - All 11 catalog references checked in package. Styled Response loads 10 + delivery/shared/themes. Timed playback uses 12A + delivery + bundled compiler. Runtime loading unverified.
   - Headless Chromium touch emulation at 320/360/390/900 px passed playback controls, comment accumulation and clearing, and no-script fallback. Pending live checks include the other ten displays, Psalm 103, format switching and Adaptive Teaching.
