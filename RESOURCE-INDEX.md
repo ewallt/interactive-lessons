@@ -7,7 +7,9 @@ Open only the entry relevant to the task. Follow its local guide for details.
 - [Job Status](JOB-STATUS.md) · Current and completed jobs.
 - [Roadmap](docs/roadmap.md) · Experiments and ideas for later.
 - [Build and Publish Protocol](docs/workflows/build-and-publish.md) · AI instructions for placement, building, testing, documentation and deployment.
-- [Enhanced Chat plugin specification](docs/workflows/enhanced-chat-plugin.md) · Proposed private EC plugin · Pattern selection, inline playback and acceptance tests
+- [Enhanced Chat plugin specification](docs/workflows/enhanced-chat-plugin.md) · Private EC v1.0.0 created Dec 29, 2026 · Enablement and fresh-chat iPhone playback unverified.
+  - All 11 catalog references checked in package. Styled Response loads 10 + delivery/shared/themes. Timed playback uses 12A + delivery + bundled compiler. Runtime loading unverified.
+  - Headless Chromium touch emulation at 320/360/390/900 px passed playback controls, comment accumulation and clearing, and no-script fallback. Pending live checks include the other ten displays, Psalm 103, format switching and Adaptive Teaching.
 - [EC Animated Presentation](https://docs.google.com/document/d/1cHLefPaju4cUEsoRHXuwuvFSoB4WXDOKsPI60IkX1hg/edit) · Pattern 12A · Inline timed reveals · Library: ec_avatar.py and EC-Avatar-Findings.md (navy and gold).
 - [EC avatar investigation](tools/avatar-panels/EC-INVESTIGATION.md) · iPhone preview trials, delivery and cost tests.
 - [Avatar Panels](tools/avatar-panels/README.md) · [Player](https://ewallt.github.io/interactive-lessons/tools/avatar-panels/poc/) · Point and comments · Add one XML file per lesson.
