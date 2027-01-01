@@ -1,4 +1,8 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Meaning of the Cross</title><style>body{margin:0 auto;max-width:490px;background:#fcf7e9}*{box-sizing:border-box}img[hidden]{display:none!important}</style><body><div id="waggoner-portrait">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Meaning of the Cross</title><style>body{margin:0 auto;max-width:490px;background:#fcf7e9}*{box-sizing:border-box}img[hidden]{display:none!important}</style><style>
+#waggoner-portrait article.flow{display:block;font:400 var(--heading)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.034em;text-wrap:pretty;color:#153649}
+#waggoner-portrait article.flow h2,#waggoner-portrait article.flow p{display:inline;font:inherit;letter-spacing:inherit;color:inherit;margin:0}
+#waggoner-portrait article.flow:not(.dash) h2::after{content:" "}
+</style><body><div id="waggoner-portrait">
 <style>
 #waggoner-portrait{container-type:inline-size;color:#163748;background:#fcf7e9;position:relative;isolation:isolate;user-select:none}
 #waggoner-portrait header{font: bold 5cqw Georgia,serif;padding:5cqw 6cqw;display:flex;align-items:center;justify-content:space-between}
@@ -27,6 +31,26 @@ starts.forEach((first,i)=>{
   for(let k=0;k<size;k++)groups.push(id);
  }
 });
+// Measure support in its usual style before joining short text to the headline.
+const pairs=Array.from(track.querySelectorAll('article > p'),p=>({
+ p, slide:p.parentElement, h:p.previousElementSibling
+}));
+function fitLines(){
+ for(const {slide} of pairs)slide.classList.remove('flow');
+ const candidates=pairs.filter(({p})=>p.getBoundingClientRect().height < 1.5*parseFloat(getComputedStyle(p).lineHeight))
+  .map(({slide,h})=>({slide,size:getComputedStyle(h).fontSize,dash:h.textContent.endsWith('—')}));
+ const limit=Math.min(track.clientHeight,window.innerHeight-track.offsetTop);
+ for(const {slide,size,dash} of candidates){
+  slide.style.setProperty('--heading',size);
+  slide.classList.toggle('dash',dash);
+  slide.classList.add('flow');
+ }
+ const overflow=candidates.filter(({slide})=>slide.scrollHeight>limit+1 || slide.scrollWidth>slide.clientWidth+1);
+ for(const {slide} of overflow)slide.classList.remove('flow');
+}
+fitLines();
+window.addEventListener('resize',fitLines);
+if(document.fonts)document.fonts.ready.then(fitLines);
 const current=()=>Math.max(0,Math.min(total-1,Math.round(track.scrollLeft/track.clientWidth)));
 let last=-1,painting;
 function update(){
