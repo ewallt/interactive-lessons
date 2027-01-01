@@ -12,6 +12,10 @@ Use a cream background (#FCF7E9), dark serif headlines (#153649), italic ochre e
 
 Preserve wording, punctuation, attribution, marked omissions and source references. Keep editorial headings out of the reading text. Give each slide one intelligible thought. Aim for 25–30 words, splitting a longer thought at a natural pause before shrinking type. Repeat a sentence reference across slides when needed. Read adjacent slides together to check pronouns, quoted objections and their answers.
 
+### Display convention
+
+Keep original case and omission markers in the source XML. At build time, capitalize the first letter of each slide after opening punctuation. Hide leading and trailing omission markers, including those just before closing quotes. Keep the quotes and other punctuation. Use a plain ellipsis for internal cuts, as in “God so loved the world… but have everlasting life.” Both readers apply this rule in `display.py`.
+
 ## Two kinds of visual change
 
 - **Periodic refresh.** Change scenery roughly every four or five slides while preserving atmosphere. A warm olive grove can give way to a sunlit vineyard. An almost mirrored copy offers little variety.
