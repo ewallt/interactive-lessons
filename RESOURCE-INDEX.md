@@ -4,6 +4,8 @@ Open only the entry relevant to the task. Follow its local guide for details.
 
 ## GitHub
 
+- [Illustrated readings](illustrated-readings/README.md) · Editorial guide, source, artwork, build and status.
+
 - [Job Status](JOB-STATUS.md) · Current and completed jobs.
 - [Roadmap](docs/roadmap.md) · Experiments and ideas for later.
 - [Build and Publish Protocol](docs/workflows/build-and-publish.md) · AI instructions for placement, building, testing, documentation and deployment.

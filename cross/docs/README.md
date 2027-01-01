@@ -1,5 +1,7 @@
 # Illustrated reader · The Meaning of the Cross
 
+For current production use the [illustrated readings kit](../../illustrated-readings/README.md). This page describes the original Cross build.
+
 [Open the 130-slide presentation](https://ewallt.github.io/interactive-lessons/cross/presentation/) · E. J. Waggoner
 
 1. Read the [design reference](Cross-Presentation-Spec.md) for editorial rules, visual rhythm and the verified painting sequence.
