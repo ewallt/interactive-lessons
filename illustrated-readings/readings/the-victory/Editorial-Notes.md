@@ -28,15 +28,43 @@ What did Jesus turn down, and what did He risk? The two views of glory frame the
 
 Begin on the mountain after the temple temptation. DA 129.4 is abridged to retain Adam’s delegated authority and Christ’s existing kingship. The political expectations and application to worldly success give way to the immediate conflict. The practical counsel in DA 130.4 is omitted to move directly to the fallen, exhausted Jesus. Both paragraphs on p. 131 are complete.
 
-A leading […] marks a gap since the preceding selection or the start of the chapter. A trailing […] marks an omitted ending. Source ellipses belong to the author. All XML emphasis is editorial. Original italics occur outside the selected passages, if present. Supplied phrases follow.
+A leading […] marks a gap since the preceding selection or the start of the chapter. A trailing […] marks an omitted ending. Source ellipses belong to the author. All XML emphasis is editorial. Original italics occur outside the selected passages, if present. Supplied phrases follow, by slide number. Headline and support divisions and emphasis were revised January 1, 2027. Wording, slide breaks, sections and references did not change.
 
-- The traces of evil were hidden.
-- separation from His Father’s love
-- the rightful King
-- He would not be bought
-- Divinity flashed through suffering humanity.
-- Jesus left all this for us
-- the risk of failure and eternal loss
+- 1 · his true character
+- 3 · a mighty angel
+- 4 · the kingdoms of the world
+- 6 · loveliness and prosperity
+- 7 · All this power
+- 8 · worship me
+- 9 · only through suffering
+- 10 · separation from His Father’s love
+- 11 · the power he had usurped
+- 12 · acknowledging the supremacy of Satan
+- 13 · yield the victory
+- 14 · exalt himself
+- 15 · the triumph of rebellion
+- 16 · wrested from Adam
+- 17 · subject to Christ
+- 18 · the rightful King
+- 20 · subject to Satan
+- 21 · Get thee behind Me, Satan
+- 22 · Him only
+- 23 · buy His homage
+- 24 · He would not be bought
+- 25 · proof
+- 26 · Divinity flashed
+- 27 · forced to withdraw
+- 28 · as complete
+- 29 · Jesus fell exhausted
+- 30 · a way of escape for us
+- 32 · like one dying
+- 33 · all heaven triumphed
+- 34 · His great heart goes out
+- 35 · our fallen race redeemed
+- 36 · the cost of our redemption
+- 37 · Jesus left all this for us
+- 38 · the risk of failure and eternal loss
+- 40 · Worthy is the Lamb
 
 ## Verification
 

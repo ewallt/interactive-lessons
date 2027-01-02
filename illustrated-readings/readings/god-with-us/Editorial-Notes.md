@@ -28,17 +28,43 @@ What would make a world afraid of God love Him again? Follow the movement from t
 
 The opening states the mission directly. The extended prayer, cosmic perspective, creation account and angelic ministry give way to the ocean illustration. After DA 22.1 the selection moves from the need for revelation to the contrast in choices, passing over the chronology of the plan. The sanctuary images and the later treatment of obedience, substitution and restoration are outside this reading.
 
-A leading […] marks a gap since the preceding selection or the start of the chapter. A trailing […] marks an omitted ending. Source ellipses belong to the author. All XML emphasis is editorial. Original italics occur outside the selected passages, if present. Supplied phrases follow.
+A leading […] marks a gap since the preceding selection or the start of the chapter. A trailing […] marks an omitted ending. Source ellipses belong to the author. All XML emphasis is editorial. Original italics occur outside the selected passages, if present. Supplied phrases follow, by slide number. Headline and support divisions and emphasis were revised January 1, 2027. Wording, slide breaks, sections and references did not change.
 
-- the light of God’s love
-- God’s thought made audible
-- takes to give
-- the glory of our God to give
-- Sin originated in self-seeking.
-- misapprehension of God
-- Only by love is love awakened.
-- emptied Himself
-- the friend of sinners
+- 1 · one with the Father
+- 2 · the outshining of His glory
+- 4 · the light of God’s love
+- 5 · God’s thought made audible
+- 6 · the selfish heart of man
+- 8 · takes to give
+- 10 · the glory of our God to give
+- 11 · nothing of Myself
+- 12 · not Mine own glory
+- 13 · the law of life
+- 14 · took to give
+- 15 · the Father’s life flows out
+- 16 · it returns
+- 17 · the circuit of beneficence
+- 18 · self-seeking
+- 19 · first in heaven
+- 20 · to himself
+- 21 · he misrepresented God
+- 23 · severe and unforgiving
+- 24 · the night of woe
+- 25 · misapprehension of God
+- 26 · brought back to God
+- 27 · not be done by force
+- 28 · cannot be commanded
+- 29 · Only by love
+- 30 · to love Him
+- 31 · only one Being
+- 33 · with healing in His wings
+- 34 · I will exalt my throne
+- 36 · emptied Himself
+- 37 · voluntary
+- 39 · He chose
+- 41 · acquainted with our trials
+- 42 · the friend of sinners
+- 43 · God with us
 
 ## Verification
 

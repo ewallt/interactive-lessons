@@ -39,20 +39,55 @@ What was finished at Calvary, and why did the controversy continue? Keep both si
 
 The condensed opening goes to the question of the witnesses. The history of Lucifer’s rank and the succession of assaults on Christ yield to the scene at the cross. Retain the prayer, the danger of yielding and the answer about sympathy. After DA 761.3 pass over the extended treatment of law, justice, mercy and human legislation to the worldwide choice in DA 763.3. Retain the declaration that the rebels will be cut off before the explanation of its meaning. Omit the extended prophetic citations. The last four paragraphs are complete.
 
-A leading […] marks a gap since the preceding selection or the start of the chapter. A trailing […] marks an omitted ending. Source ellipses belong to the author. All XML emphasis is editorial. Original italics occur outside the selected passages, if present. Supplied phrases follow.
+A leading […] marks a gap since the preceding selection or the start of the chapter. A trailing […] marks an omitted ending. Source ellipses belong to the author. All XML emphasis is editorial. Original italics occur outside the selected passages, if present. Supplied phrases follow, by slide number. Headline and support divisions and emphasis were revised January 1, 2027. Wording, slide breaks, sections and references did not change.
 
-- It was for them as well as for us
-- Rebellion was not to be overcome by force.
-- truth and love
-- time must be given
-- Father, forgive them
-- He had revealed himself as a murderer.
-- Yet Satan was not then destroyed.
-- He must choose
-- not an act of arbitrary power
-- the results of their own choice
-- the inevitable result of sin
-- the character of God is revealed
+- 1 · It is finished
+- 2 · a deep significance
+- 3 · for them as well as for us
+- 4 · Not until the death of Christ
+- 5 · clothed himself with deception
+- 8 · not to be overcome by force
+- 9 · goodness, mercy, and love
+- 10 · the presentation of these principles
+- 11 · truth and love
+- 12 · an eternal basis of security
+- 13 · time must be given
+- 14 · superior
+- 15 · seen by the heavenly universe
+- 16 · the plan of redemption
+- 17 · beheld it all
+- 18 · Christ hanging upon the cross
+- 19 · Father, forgive them
+- 20 · formed in the image of God
+- 22 · one sin
+- 23 · held fast His faith
+- 24 · his disguise was torn away
+- 25 · a murderer
+- 26 · The last link of sympathy
+- 27 · not then destroyed
+- 28 · for the sake of man
+- 29 · He must choose
+- 30 · Obedience or disobedience
+- 32 · deliver His people
+- 33 · not an act of arbitrary power
+- 34 · the fountain of life
+- 35 · alienated from the life of God
+- 36 · existence for a time
+- 37 · their own choice
+- 38 · out of harmony with God
+- 39 · a consuming fire
+- 42 · the inevitable result of sin
+- 43 · doubt of God’s goodness
+- 44 · not so
+- 45 · the character of God is revealed
+- 46 · perfect and immutable
+- 47 · vindicate God’s love
+- 48 · delight to do His will
+- 49 · the angels rejoice
+- 50 · forever made certain
+- 51 · eternally secure
+- 52 · fully comprehended
+- 53 · It is finished
 
 ## Verification
 
