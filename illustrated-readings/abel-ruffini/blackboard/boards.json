@@ -1,0 +1,3658 @@
+{
+  "title": "Abel–Ruffini",
+  "browserTitle": "Abel–Ruffini · The blackboard proof",
+  "key": "blackboard-ar-73",
+  "underline": [
+    24,
+    129,
+    121
+  ],
+  "parts": [
+    {
+      "name": "The question",
+      "boards": [
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 1,
+              "head": [
+                "Why does a formula for the roots put a restriction on the ",
+                {
+                  "em": "permutations"
+                },
+                " of the roots?"
+              ]
+            },
+            {
+              "id": 2,
+              "head": [
+                "A formula tells us what to compute."
+              ],
+              "support": [
+                "A permutation tells us what can change while every algebraic relation over the coefficient field remains true."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 3,
+              "head": [
+                "The bridge is a single radical."
+              ],
+              "support": [
+                "If two quantities have the same nonzero fifth power, their ratio is a fifth root of unity."
+              ]
+            },
+            {
+              "id": 4,
+              "head": [
+                "So a fifth root can move only by a ",
+                {
+                  "em": "multiplier"
+                },
+                "."
+              ],
+              "support": [
+                "What happens when we compose two such moves?"
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 5,
+              "head": [
+                "If both moves fix the multipliers, composition just multiplies them."
+              ],
+              "support": [
+                "And multiplication commutes."
+              ]
+            },
+            {
+              "id": 6,
+              "head": [
+                "That observation will carry most of the proof."
+              ],
+              "support": [
+                "We have to arrange things so that it applies at every level, even after we bring in all the conjugates."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The polynomial and its group",
+      "boards": [
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 7,
+              "head": [
+                "Let ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                " be a field of characteristic zero."
+              ],
+              "support": [
+                "Keep ",
+                {
+                  "raw": "ℚ",
+                  "tex": "\\mathbb{Q}"
+                },
+                " in mind. For the general quintic we’ll use a field of rational functions."
+              ]
+            },
+            {
+              "id": 8,
+              "head": [
+                "Let ",
+                {
+                  "raw": "f",
+                  "tex": "f"
+                },
+                " be a separable polynomial over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "."
+              ],
+              "support": [
+                "Write ",
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                " for its splitting field, the field generated over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                " by all its roots."
+              ]
+            },
+            {
+              "id": 9,
+              "head": [
+                {
+                  "raw": "G = Gal(K/F)",
+                  "tex": "G = \\operatorname{Gal}(K/F)",
+                  "display": true
+                }
+              ],
+              "support": [
+                "An element of ",
+                {
+                  "raw": "G",
+                  "tex": "G"
+                },
+                " is an automorphism of ",
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                " fixing every element of ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 10,
+              "head": [
+                "Where can an automorphism send a root?"
+              ],
+              "support": [
+                "Applying it to the equation ",
+                {
+                  "raw": "f(r) = 0",
+                  "tex": "f(r) = 0"
+                },
+                " leaves the coefficients fixed. So the image of ",
+                {
+                  "raw": "r",
+                  "tex": "r"
+                },
+                " is another root."
+              ]
+            },
+            {
+              "id": 11,
+              "head": [
+                "Knowing the images of all the roots determines the automorphism."
+              ],
+              "support": [
+                "Those roots, together with ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                ", generate ",
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                ". Thus the permutation action is faithful."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 12,
+              "head": [
+                "For a quintic we have ",
+                {
+                  "raw": "G ≤ S₅",
+                  "tex": "G ≤ S_{5}"
+                },
+                "."
+              ],
+              "support": [
+                "Equality requires proof. A permutation may violate a relation among the roots."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 13,
+              "head": [
+                "Our first goal is an implication."
+              ],
+              "support": [
+                "If the roots can be expressed by radicals over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                ", then ",
+                {
+                  "raw": "G",
+                  "tex": "G"
+                },
+                " is solvable."
+              ]
+            },
+            {
+              "id": 14,
+              "head": [
+                "Our second goal is to find the group of the ",
+                {
+                  "em": "general"
+                },
+                " quintic."
+              ],
+              "support": [
+                "We’ll prove that every permutation is possible there, and that ",
+                {
+                  "raw": "S₅",
+                  "tex": "S_{5}"
+                },
+                " is not solvable."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reading a field tower from the top",
+      "boards": [
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 15,
+              "head": [
+                "Pause over three fields."
+              ],
+              "support": [
+                {
+                  "raw": "F ⊆ M ⊆ L",
+                  "tex": "F ⊆ M ⊆ L"
+                },
+                ". Assume ",
+                {
+                  "raw": "L/F",
+                  "tex": "L/F"
+                },
+                " and ",
+                {
+                  "raw": "M/F",
+                  "tex": "M/F"
+                },
+                " are finite Galois extensions."
+              ]
+            },
+            {
+              "id": 16,
+              "head": [
+                "Keep ",
+                {
+                  "raw": "L",
+                  "tex": "L"
+                },
+                " fixed at the top."
+              ],
+              "support": [
+                "As the field we insist on fixing grows, the group of allowable automorphisms shrinks."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 17,
+              "head": [
+                {
+                  "raw": "G₀ = Gal(L/F)",
+                  "tex": "G_{0} = \\operatorname{Gal}(L/F)"
+                },
+                " and ",
+                {
+                  "raw": "H = Gal(L/M)",
+                  "tex": "H = \\operatorname{Gal}(L/M)"
+                }
+              ],
+              "support": [
+                "Both groups act on ",
+                {
+                  "raw": "L",
+                  "tex": "L"
+                },
+                ". Members of ",
+                {
+                  "raw": "H",
+                  "tex": "H"
+                },
+                " have the additional obligation to fix ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                " pointwise."
+              ]
+            },
+            {
+              "id": 18,
+              "head": [
+                {
+                  "raw": "J = Gal(M/F)",
+                  "tex": "J = \\operatorname{Gal}(M/F)",
+                  "display": true
+                }
+              ],
+              "support": [
+                "This group acts on ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                " itself. How does it arise from the two groups acting on ",
+                {
+                  "raw": "L",
+                  "tex": "L"
+                },
+                "?"
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 19,
+              "head": [
+                "Restrict each automorphism to ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                "."
+              ],
+              "support": [
+                "Define ",
+                {
+                  "raw": "ρ",
+                  "tex": "ρ"
+                },
+                " from ",
+                {
+                  "raw": "G₀",
+                  "tex": "G_{0}"
+                },
+                " to ",
+                {
+                  "raw": "J",
+                  "tex": "J"
+                },
+                " by ",
+                {
+                  "raw": "ρ(σ) = σ",
+                  "tex": "ρ(σ) = σ"
+                },
+                " restricted to ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 20,
+              "head": [
+                "Why does the image stay in ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                "?"
+              ],
+              "support": [
+                "Normality of ",
+                {
+                  "raw": "M/F",
+                  "tex": "M/F"
+                },
+                " ensures that every ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "-conjugate of every element of ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                " lies in ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 21,
+              "head": [
+                "Why is ",
+                {
+                  "raw": "ρ",
+                  "tex": "ρ"
+                },
+                " onto?"
+              ],
+              "support": [
+                "By the field embedding extension theorem, an ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "-automorphism of ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                " extends to an embedding of ",
+                {
+                  "raw": "L",
+                  "tex": "L"
+                },
+                " into an algebraic closure."
+              ]
+            },
+            {
+              "id": 22,
+              "head": [
+                "Normality of ",
+                {
+                  "raw": "L/F",
+                  "tex": "L/F"
+                },
+                " brings the image back to ",
+                {
+                  "raw": "L",
+                  "tex": "L"
+                },
+                "."
+              ],
+              "support": [
+                "The extended embedding is therefore an automorphism of ",
+                {
+                  "raw": "L",
+                  "tex": "L"
+                },
+                ". Every member of ",
+                {
+                  "raw": "J",
+                  "tex": "J"
+                },
+                " has a lift."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 23,
+              "head": [
+                "Which moves become invisible on ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                "?"
+              ],
+              "support": [
+                "Exactly those fixing ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                " pointwise. Thus ",
+                {
+                  "raw": "ker ρ = H",
+                  "tex": "\\ker  ρ = H"
+                },
+                ", and ",
+                {
+                  "raw": "H",
+                  "tex": "H"
+                },
+                " is normal in ",
+                {
+                  "raw": "G₀",
+                  "tex": "G_{0}"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 24,
+              "head": [
+                {
+                  "raw": "G₀/H ≅ J",
+                  "tex": "G_{0}/H ≅ J",
+                  "display": true
+                }
+              ],
+              "support": [
+                "Two moves on ",
+                {
+                  "raw": "L",
+                  "tex": "L"
+                },
+                " give the same move on ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                " precisely when they belong to the same coset of ",
+                {
+                  "raw": "H",
+                  "tex": "H"
+                },
+                "."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Six moves seen as two",
+      "boards": [
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 25,
+              "head": [
+                "Take the splitting field of ",
+                {
+                  "raw": "T³ − 2",
+                  "tex": "T^{3} − 2"
+                },
+                " over ",
+                {
+                  "raw": "ℚ",
+                  "tex": "\\mathbb{Q}"
+                },
+                "."
+              ],
+              "support": [
+                "Let ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                " be the real cube root of 2 and ",
+                {
+                  "raw": "ω",
+                  "tex": "ω"
+                },
+                " a primitive cube root of unity."
+              ]
+            },
+            {
+              "id": 26,
+              "head": [
+                {
+                  "raw": "L = ℚ(a, ω)",
+                  "tex": "L = \\mathbb{Q}(a, ω)"
+                },
+                " and ",
+                {
+                  "raw": "M = ℚ(ω)",
+                  "tex": "M = \\mathbb{Q}(ω)"
+                }
+              ],
+              "support": [
+                "The three roots are ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                ", ",
+                {
+                  "raw": "ωa",
+                  "tex": "ωa"
+                },
+                " and ",
+                {
+                  "raw": "ω²a",
+                  "tex": "ω^{2}a"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 27,
+              "head": [
+                "The degree of ",
+                {
+                  "raw": "L",
+                  "tex": "L"
+                },
+                " over ",
+                {
+                  "raw": "ℚ",
+                  "tex": "\\mathbb{Q}"
+                },
+                " is six."
+              ],
+              "support": [
+                "Eisenstein at 2 gives degree three for ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                ". Adjoining the nonreal ",
+                {
+                  "raw": "ω",
+                  "tex": "ω"
+                },
+                " to the real field ",
+                {
+                  "raw": "ℚ(a)",
+                  "tex": "\\mathbb{Q}(a)"
+                },
+                " doubles it."
+              ]
+            },
+            {
+              "id": 28,
+              "head": [
+                "Six distinct permutations of three roots exhaust ",
+                {
+                  "raw": "S₃",
+                  "tex": "S_{3}"
+                },
+                "."
+              ],
+              "support": [
+                "Here ",
+                {
+                  "raw": "G₀ ≅ S₃",
+                  "tex": "G_{0} ≅ S_{3}"
+                },
+                ". The quadratic field ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                " has ",
+                {
+                  "raw": "J ≅ C₂",
+                  "tex": "J ≅ C_{2}"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 29,
+              "head": [
+                "Fix ",
+                {
+                  "raw": "ω",
+                  "tex": "ω"
+                },
+                " and choose the image of ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                "."
+              ],
+              "support": [
+                "There are three choices, since ",
+                {
+                  "raw": "[L : M] = 3",
+                  "tex": "[L : M] = 3"
+                },
+                " and ",
+                {
+                  "raw": "L/M",
+                  "tex": "L/M"
+                },
+                " is Galois. They rotate the three roots."
+              ]
+            },
+            {
+              "id": 30,
+              "head": [
+                {
+                  "raw": "H ≅ C₃",
+                  "tex": "H ≅ C_{3}",
+                  "display": true
+                }
+              ],
+              "support": [
+                "Each rotation looks like the identity when we restrict it to ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 31,
+              "head": [
+                "Complex conjugation swaps ",
+                {
+                  "raw": "ω",
+                  "tex": "ω"
+                },
+                " and ",
+                {
+                  "raw": "ω²",
+                  "tex": "ω^{2}"
+                },
+                "."
+              ],
+              "support": [
+                "It fixes ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                " and interchanges the other two roots. Compose it with any rotation and its action on ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                " stays the same."
+              ]
+            },
+            {
+              "id": 32,
+              "head": [
+                {
+                  "raw": "S₃/C₃ ≅ C₂",
+                  "tex": "S_{3}/C_{3} ≅ C_{2}",
+                  "display": true
+                }
+              ],
+              "support": [
+                "The six moves fall into two sets of three. On ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                " we see only which set a move belongs to."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 33,
+              "head": [
+                "Could we instead take ",
+                {
+                  "raw": "M = ℚ(a)",
+                  "tex": "M = \\mathbb{Q}(a)"
+                },
+                "?"
+              ],
+              "support": [
+                "A rotation sends ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                " outside the real field. Restriction then fails to give an automorphism of ",
+                {
+                  "raw": "M",
+                  "tex": "M"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 34,
+              "head": [
+                "This is why normality matters."
+              ],
+              "support": [
+                "We’ll need restriction repeatedly, and fields obtained by taking radicals need not be normal."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The hypothetical formula",
+      "boards": [
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 35,
+              "head": [
+                "Suppose all the roots of ",
+                {
+                  "raw": "f",
+                  "tex": "f"
+                },
+                " are expressible by radicals."
+              ],
+              "support": [
+                "List the radicals in the order in which they are needed. Combine the lists if different roots use different formulas."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 36,
+              "head": [
+                "Call the successive fields ",
+                {
+                  "raw": "R₀",
+                  "tex": "R_{0}"
+                },
+                ", ",
+                {
+                  "raw": "R₁",
+                  "tex": "R_{1}"
+                },
+                ", …, ",
+                {
+                  "raw": "Rₘ",
+                  "tex": "R_{m}"
+                },
+                "."
+              ],
+              "support": [
+                "Start with ",
+                {
+                  "raw": "R₀ = F",
+                  "tex": "R_{0} = F"
+                },
+                ". At each step adjoin one radical. Field arithmetic takes place within the current field."
+              ]
+            },
+            {
+              "id": 37,
+              "head": [
+                "At step ",
+                {
+                  "raw": "i",
+                  "tex": "i"
+                },
+                " write ",
+                {
+                  "raw": "Rᵢ = Rᵢ₋₁(αᵢ)",
+                  "tex": "R_{i} = R_{i-1}(α_{i})"
+                },
+                "."
+              ],
+              "support": [
+                "For some positive integer ",
+                {
+                  "raw": "nᵢ",
+                  "tex": "n_{i}"
+                },
+                " the power ",
+                {
+                  "raw": "αᵢ",
+                  "tex": "α_{i}"
+                },
+                " raised to ",
+                {
+                  "raw": "nᵢ",
+                  "tex": "n_{i}"
+                },
+                " belongs to ",
+                {
+                  "raw": "Rᵢ₋₁",
+                  "tex": "R_{i-1}"
+                },
+                ". Skip trivial steps, including a root of zero."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 38,
+              "head": [
+                {
+                  "raw": "K ⊆ Rₘ",
+                  "tex": "K ⊆ R_{m}",
+                  "display": true
+                }
+              ],
+              "support": [
+                "The field containing everything used in the calculation contains every root, hence the splitting field."
+              ]
+            },
+            {
+              "id": 39,
+              "head": [
+                "Why keep two letters?"
+              ],
+              "support": [
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                " contains exactly what the roots generate. The formula may use auxiliary quantities outside ",
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 40,
+              "head": [
+                "There are two obstacles."
+              ],
+              "support": [
+                "An automorphism might move the roots of unity. And a radical field might omit some conjugates."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fixing the multipliers",
+      "boards": [
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 41,
+              "head": [
+                "Let ",
+                {
+                  "raw": "N",
+                  "tex": "N"
+                },
+                " be the least common multiple of all the radical exponents."
+              ],
+              "support": [
+                "Use ",
+                {
+                  "raw": "N = 1",
+                  "tex": "N = 1"
+                },
+                " if no radicals are needed. Choose a primitive Nth root of unity ",
+                {
+                  "raw": "ζ",
+                  "tex": "ζ"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 42,
+              "head": [
+                "Set ",
+                {
+                  "raw": "L₀ = F(ζ)",
+                  "tex": "L_{0} = F(ζ)"
+                },
+                "."
+              ],
+              "support": [
+                "Every root of unity required at any later step is a power of ",
+                {
+                  "raw": "ζ",
+                  "tex": "ζ"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 43,
+              "head": [
+                "Why can we afford this extra step?"
+              ],
+              "support": [
+                {
+                  "raw": "L₀",
+                  "tex": "L_{0}"
+                },
+                " is the splitting field of ",
+                {
+                  "raw": "Tᴺ − 1",
+                  "tex": "T^{N} − 1"
+                },
+                " over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                ". Its Galois group is abelian."
+              ]
+            },
+            {
+              "id": 44,
+              "head": [
+                "Every automorphism sends ",
+                {
+                  "raw": "ζ",
+                  "tex": "ζ"
+                },
+                " to a primitive power of ",
+                {
+                  "raw": "ζ",
+                  "tex": "ζ"
+                },
+                "."
+              ],
+              "support": [
+                "If the exponents for two moves are ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                " and ",
+                {
+                  "raw": "b",
+                  "tex": "b"
+                },
+                ", their composite has exponent ",
+                {
+                  "raw": "ab",
+                  "tex": "ab"
+                },
+                " modulo ",
+                {
+                  "raw": "N",
+                  "tex": "N"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 45,
+              "head": [
+                "Since ",
+                {
+                  "raw": "ab = ba",
+                  "tex": "ab = ba"
+                },
+                ", the composites agree on ",
+                {
+                  "raw": "ζ",
+                  "tex": "ζ"
+                },
+                "."
+              ],
+              "support": [
+                "They also agree on ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                ". That determines them everywhere on ",
+                {
+                  "raw": "L₀",
+                  "tex": "L_{0}"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 46,
+              "head": [
+                "Now consider one radical over a field ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                " containing all nth roots of unity."
+              ],
+              "support": [
+                "Suppose ",
+                {
+                  "raw": "αⁿ = c",
+                  "tex": "α^{n} = c"
+                },
+                ", where ",
+                {
+                  "raw": "c",
+                  "tex": "c"
+                },
+                " is nonzero and belongs to ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 47,
+              "head": [
+                "Every conjugate of ",
+                {
+                  "raw": "α",
+                  "tex": "α"
+                },
+                " over ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                " is of the form ",
+                {
+                  "raw": "uα",
+                  "tex": "uα"
+                },
+                "."
+              ],
+              "support": [
+                "Here ",
+                {
+                  "raw": "uⁿ = 1",
+                  "tex": "u^{n} = 1"
+                },
+                ". In fact all roots of ",
+                {
+                  "raw": "Tⁿ − c",
+                  "tex": "T^{n} − c"
+                },
+                " already belong to ",
+                {
+                  "raw": "B(α)",
+                  "tex": "B(α)"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 48,
+              "head": [
+                "For ",
+                {
+                  "raw": "σ",
+                  "tex": "σ"
+                },
+                " fixing ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                ", write ",
+                {
+                  "raw": "σ(α) = uα",
+                  "tex": "σ(α) = uα"
+                },
+                "."
+              ],
+              "support": [
+                "For ",
+                {
+                  "raw": "τ",
+                  "tex": "τ"
+                },
+                " fixing ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                ", write ",
+                {
+                  "raw": "τ(α) = vα",
+                  "tex": "τ(α) = vα"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 49,
+              "head": [
+                "Then ",
+                {
+                  "raw": "στ(α) = σ(vα) = vuα",
+                  "tex": "στ(α) = σ(vα) = vuα"
+                },
+                "."
+              ],
+              "support": [
+                "The crucial equality is ",
+                {
+                  "raw": "σ(v) = v",
+                  "tex": "σ(v) = v"
+                },
+                ". That is what adjoining the roots of unity bought us."
+              ]
+            },
+            {
+              "id": 50,
+              "head": [
+                "Similarly ",
+                {
+                  "raw": "τσ(α) = uvα",
+                  "tex": "τσ(α) = uvα"
+                },
+                "."
+              ],
+              "support": [
+                "The composites agree on ",
+                {
+                  "raw": "α",
+                  "tex": "α"
+                },
+                " and on ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                ". So ",
+                {
+                  "raw": "Gal(B(α)/B)",
+                  "tex": "\\operatorname{Gal}(B(α)/B)"
+                },
+                " is abelian."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 51,
+              "head": [
+                "Why didn’t this make ",
+                {
+                  "raw": "S₃",
+                  "tex": "S_{3}"
+                },
+                " abelian?"
+              ],
+              "support": [
+                "In our cubic example conjugation sends ",
+                {
+                  "raw": "ω",
+                  "tex": "ω"
+                },
+                " to ",
+                {
+                  "raw": "ω²",
+                  "tex": "ω^{2}"
+                },
+                ". It is excluded only after we insist on fixing ",
+                {
+                  "raw": "ℚ(ω)",
+                  "tex": "\\mathbb{Q}(ω)"
+                },
+                "."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bringing in the conjugates",
+      "boards": [
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 52,
+              "head": [
+                "A step can be Galois over the preceding field and still fail to be normal over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "."
+              ],
+              "support": [
+                "We want every level to be normal over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                ". We must check the cost of doing that."
+              ]
+            },
+            {
+              "id": 53,
+              "head": [
+                "For example, take the positive fourth root of 2 over ",
+                {
+                  "raw": "ℚ",
+                  "tex": "\\mathbb{Q}"
+                },
+                "."
+              ],
+              "support": [
+                "Two square-root steps suffice. Even so, the resulting real field omits the imaginary fourth roots."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 54,
+              "head": [
+                "Work in one algebraic closure of ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "."
+              ],
+              "support": [
+                "Let ",
+                {
+                  "raw": "Lᵢ",
+                  "tex": "L_{i}"
+                },
+                " be the normal closure over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                " of the field generated by ",
+                {
+                  "raw": "L₀",
+                  "tex": "L_{0}"
+                },
+                " and ",
+                {
+                  "raw": "Rᵢ",
+                  "tex": "R_{i}"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 55,
+              "head": [
+                "Thus ",
+                {
+                  "raw": "Lᵢ",
+                  "tex": "L_{i}"
+                },
+                " contains every ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "-conjugate of every radical used through step ",
+                {
+                  "raw": "i",
+                  "tex": "i"
+                },
+                "."
+              ],
+              "support": [
+                "The closures are nested. Each ",
+                {
+                  "raw": "Lᵢ/F",
+                  "tex": "L_{i}/F"
+                },
+                " is finite Galois since we are in characteristic zero."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 56,
+              "head": [
+                "What must we add to ",
+                {
+                  "raw": "Lᵢ₋₁",
+                  "tex": "L_{i-1}"
+                },
+                " to obtain ",
+                {
+                  "raw": "Lᵢ",
+                  "tex": "L_{i}"
+                },
+                "?"
+              ],
+              "support": [
+                "Just the ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "-conjugates of ",
+                {
+                  "raw": "αᵢ",
+                  "tex": "α_{i}"
+                },
+                ". All conjugates from the earlier steps are already present."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 57,
+              "head": [
+                "Why is that list sufficient?"
+              ],
+              "support": [
+                "Adjoin all those conjugates. Any ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "-embedding preserves the preceding normal field and permutes the list, so the new field is normal over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 58,
+              "head": [
+                "Why is the list necessary?"
+              ],
+              "support": [
+                "Every normal extension of ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                " containing ",
+                {
+                  "raw": "αᵢ",
+                  "tex": "α_{i}"
+                },
+                " must contain all its conjugates. So we have exactly ",
+                {
+                  "raw": "Lᵢ",
+                  "tex": "L_{i}"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 59,
+              "head": [
+                "Fix a step. Write ",
+                {
+                  "raw": "B = Lᵢ₋₁",
+                  "tex": "B = L_{i-1}"
+                },
+                " and ",
+                {
+                  "raw": "n = nᵢ",
+                  "tex": "n = n_{i}"
+                },
+                "."
+              ],
+              "support": [
+                "Write ",
+                {
+                  "raw": "α = αᵢ",
+                  "tex": "α = α_{i}"
+                },
+                " and ",
+                {
+                  "raw": "c = αⁿ",
+                  "tex": "c = α^{n}"
+                },
+                ". Recall that ",
+                {
+                  "raw": "c",
+                  "tex": "c"
+                },
+                " belongs to ",
+                {
+                  "raw": "Rᵢ₋₁",
+                  "tex": "R_{i-1}"
+                },
+                ", hence to ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 60,
+              "head": [
+                "Take any ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "-conjugate ",
+                {
+                  "raw": "β",
+                  "tex": "β"
+                },
+                " of ",
+                {
+                  "raw": "α",
+                  "tex": "α"
+                },
+                "."
+              ],
+              "support": [
+                "Choose an ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "-automorphism ",
+                {
+                  "raw": "γ",
+                  "tex": "γ"
+                },
+                " of the algebraic closure with ",
+                {
+                  "raw": "γ(α) = β",
+                  "tex": "γ(α) = β"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 61,
+              "head": [
+                "Then ",
+                {
+                  "raw": "βⁿ = γ(c) ∈ B",
+                  "tex": "β^{n} = γ(c) ∈ B"
+                },
+                "."
+              ],
+              "support": [
+                "Here ",
+                {
+                  "raw": "γ",
+                  "tex": "γ"
+                },
+                " need not fix ",
+                {
+                  "raw": "c",
+                  "tex": "c"
+                },
+                ". What matters is that ",
+                {
+                  "raw": "γ",
+                  "tex": "γ"
+                },
+                " carries ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                " onto ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                ", by normality over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 62,
+              "head": [
+                "That is the key to the whole construction."
+              ],
+              "support": [
+                "The different conjugates may have different nth powers. Every one of those powers is already downstairs."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 63,
+              "head": [
+                "Let ",
+                {
+                  "raw": "σ",
+                  "tex": "σ"
+                },
+                " and ",
+                {
+                  "raw": "τ",
+                  "tex": "τ"
+                },
+                " belong to ",
+                {
+                  "raw": "Gal(Lᵢ/B)",
+                  "tex": "\\operatorname{Gal}(L_{i}/B)"
+                },
+                "."
+              ],
+              "support": [
+                "For each generator ",
+                {
+                  "raw": "β",
+                  "tex": "β"
+                },
+                ", write ",
+                {
+                  "raw": "σ(β) = uβ",
+                  "tex": "σ(β) = uβ"
+                },
+                " and ",
+                {
+                  "raw": "τ(β) = vβ",
+                  "tex": "τ(β) = vβ"
+                },
+                ". The multipliers may depend on ",
+                {
+                  "raw": "β",
+                  "tex": "β"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 64,
+              "head": [
+                "Both multipliers belong to ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                "."
+              ],
+              "support": [
+                "As before, ",
+                {
+                  "raw": "στ(β) = vuβ",
+                  "tex": "στ(β) = vuβ"
+                },
+                " and ",
+                {
+                  "raw": "τσ(β) = uvβ",
+                  "tex": "τσ(β) = uvβ"
+                },
+                ". This works separately for every generator."
+              ]
+            },
+            {
+              "id": 65,
+              "head": [
+                "The two composites agree on a generating set."
+              ],
+              "support": [
+                "They commute on all of ",
+                {
+                  "raw": "Lᵢ",
+                  "tex": "L_{i}"
+                },
+                ". The enlarged step is still abelian."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Turning the tower upside down",
+      "boards": [
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 66,
+              "head": [
+                "Let ",
+                {
+                  "raw": "L = Lₘ",
+                  "tex": "L = L_{m}"
+                },
+                ", the largest field in our new tower."
+              ],
+              "support": [
+                "We have ",
+                {
+                  "raw": "F ⊆ L₀ ⊆ ⋯ ⊆ L",
+                  "tex": "F ⊆ L_{0} ⊆ ⋯ ⊆ L"
+                },
+                ", and ",
+                {
+                  "raw": "K ⊆ L",
+                  "tex": "K ⊆ L"
+                },
+                ". We need no particular position for ",
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                " among the intermediate levels."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 67,
+              "head": [
+                "Write ",
+                {
+                  "raw": "Γ = Gal(L/F)",
+                  "tex": "Γ = \\operatorname{Gal}(L/F)"
+                },
+                "."
+              ],
+              "support": [
+                "For each ",
+                {
+                  "raw": "i",
+                  "tex": "i"
+                },
+                " set ",
+                {
+                  "raw": "Hᵢ = Gal(L/Lᵢ)",
+                  "tex": "H_{i} = \\operatorname{Gal}(L/L_{i})"
+                },
+                ". So ",
+                {
+                  "raw": "Hᵢ",
+                  "tex": "H_{i}"
+                },
+                " consists of the moves upstairs that are invisible on ",
+                {
+                  "raw": "Lᵢ",
+                  "tex": "L_{i}"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 68,
+              "head": [
+                "The fields go up. The groups go down."
+              ],
+              "support": [
+                {
+                  "raw": "Γ ⊇ H₀ ⊇ H₁ ⊇ ⋯ ⊇ Hₘ = {1}.",
+                  "tex": "Γ ⊇ H_{0} ⊇ H_{1} ⊇ ⋯ ⊇ H_{m} = \\{1\\}.",
+                  "display": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 69,
+              "head": [
+                "First restrict ",
+                {
+                  "raw": "Γ",
+                  "tex": "Γ"
+                },
+                " to ",
+                {
+                  "raw": "L₀",
+                  "tex": "L_{0}"
+                },
+                "."
+              ],
+              "support": [
+                "The kernel is ",
+                {
+                  "raw": "H₀",
+                  "tex": "H_{0}"
+                },
+                ". Hence ",
+                {
+                  "raw": "Γ/H₀ ≅ Gal(L₀/F)",
+                  "tex": "Γ/H_{0} ≅ \\operatorname{Gal}(L_{0}/F)"
+                },
+                ", the abelian group from the roots of unity."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 70,
+              "head": [
+                "Now fix a step and restrict ",
+                {
+                  "raw": "Hᵢ₋₁",
+                  "tex": "H_{i-1}"
+                },
+                " to ",
+                {
+                  "raw": "Lᵢ",
+                  "tex": "L_{i}"
+                },
+                "."
+              ],
+              "support": [
+                "Members of ",
+                {
+                  "raw": "Hᵢ₋₁",
+                  "tex": "H_{i-1}"
+                },
+                " act on ",
+                {
+                  "raw": "L",
+                  "tex": "L"
+                },
+                " and fix ",
+                {
+                  "raw": "Lᵢ₋₁",
+                  "tex": "L_{i-1}"
+                },
+                ". Their restrictions act on ",
+                {
+                  "raw": "Lᵢ",
+                  "tex": "L_{i}"
+                },
+                " and still fix ",
+                {
+                  "raw": "Lᵢ₋₁",
+                  "tex": "L_{i-1}"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 71,
+              "head": [
+                "This is our three-field argument again."
+              ],
+              "support": [
+                "Use ",
+                {
+                  "raw": "Lᵢ₋₁",
+                  "tex": "L_{i-1}"
+                },
+                " as the base, ",
+                {
+                  "raw": "Lᵢ",
+                  "tex": "L_{i}"
+                },
+                " as the middle and ",
+                {
+                  "raw": "L",
+                  "tex": "L"
+                },
+                " as the top. Restriction is onto and the kernel is ",
+                {
+                  "raw": "Hᵢ",
+                  "tex": "H_{i}"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 72,
+              "head": [
+                {
+                  "raw": "Hᵢ₋₁/Hᵢ ≅ Gal(Lᵢ/Lᵢ₋₁)",
+                  "tex": "H_{i-1}/H_{i} ≅ \\operatorname{Gal}(L_{i}/L_{i-1})",
+                  "display": true
+                }
+              ],
+              "support": [
+                "The group on the right is abelian by the calculation with the conjugates."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 73,
+              "head": [
+                "Each group in the descending chain is normal in the preceding group, with abelian quotient."
+              ],
+              "support": [
+                "The chain ends at the identity. This is the definition of a ",
+                {
+                  "em": "solvable group"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 74,
+              "head": [
+                "We have proved that ",
+                {
+                  "raw": "Γ",
+                  "tex": "Γ"
+                },
+                " is solvable."
+              ],
+              "support": [
+                "The group we set out to study was ",
+                {
+                  "raw": "G = Gal(K/F)",
+                  "tex": "G = \\operatorname{Gal}(K/F)"
+                },
+                ". How do we get back to it?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Returning to the roots",
+      "boards": [
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 75,
+              "head": [
+                "Restrict ",
+                {
+                  "raw": "Γ",
+                  "tex": "Γ"
+                },
+                " to ",
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                "."
+              ],
+              "support": [
+                "Since ",
+                {
+                  "raw": "K/F",
+                  "tex": "K/F"
+                },
+                " is Galois, this gives a surjective homomorphism ",
+                {
+                  "raw": "π",
+                  "tex": "π"
+                },
+                " from ",
+                {
+                  "raw": "Γ",
+                  "tex": "Γ"
+                },
+                " onto ",
+                {
+                  "raw": "G",
+                  "tex": "G"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 76,
+              "head": [
+                "The kernel is ",
+                {
+                  "raw": "Gal(L/K)",
+                  "tex": "\\operatorname{Gal}(L/K)"
+                },
+                "."
+              ],
+              "support": [
+                "These moves can change auxiliary quantities while leaving every root of ",
+                {
+                  "raw": "f",
+                  "tex": "f"
+                },
+                " untouched."
+              ]
+            },
+            {
+              "id": 77,
+              "head": [
+                {
+                  "raw": "G ≅ Γ/Gal(L/K)",
+                  "tex": "G ≅ Γ/\\operatorname{Gal}(L/K)",
+                  "display": true
+                }
+              ],
+              "support": [
+                "Why must this quotient inherit solvability?"
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 78,
+              "head": [
+                "Apply ",
+                {
+                  "raw": "π",
+                  "tex": "π"
+                },
+                " to the entire descending chain."
+              ],
+              "support": [
+                "Its first term becomes ",
+                {
+                  "raw": "G",
+                  "tex": "G"
+                },
+                ". Its last term is still the identity."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 79,
+              "head": [
+                "Take adjacent groups ",
+                {
+                  "raw": "A",
+                  "tex": "A"
+                },
+                " and ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                " in the chain, with ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                " normal in ",
+                {
+                  "raw": "A",
+                  "tex": "A"
+                },
+                "."
+              ],
+              "support": [
+                "Conjugating ",
+                {
+                  "raw": "π(B)",
+                  "tex": "π(B)"
+                },
+                " by ",
+                {
+                  "raw": "π(a)",
+                  "tex": "π(a)"
+                },
+                " for ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                " in ",
+                {
+                  "raw": "A",
+                  "tex": "A"
+                },
+                " keeps it in ",
+                {
+                  "raw": "π(B)",
+                  "tex": "π(B)"
+                },
+                ", since conjugation already did so upstairs."
+              ]
+            },
+            {
+              "id": 80,
+              "head": [
+                "Why is ",
+                {
+                  "raw": "π(A)/π(B)",
+                  "tex": "π(A)/π(B)"
+                },
+                " abelian?"
+              ],
+              "support": [
+                "For any ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                " and ",
+                {
+                  "raw": "b",
+                  "tex": "b"
+                },
+                " in ",
+                {
+                  "raw": "A",
+                  "tex": "A"
+                },
+                ", the cosets ",
+                {
+                  "raw": "aB",
+                  "tex": "aB"
+                },
+                " and ",
+                {
+                  "raw": "bB",
+                  "tex": "bB"
+                },
+                " commute. So ",
+                {
+                  "raw": "ab",
+                  "tex": "ab"
+                },
+                " and ",
+                {
+                  "raw": "ba",
+                  "tex": "ba"
+                },
+                " differ by a member of ",
+                {
+                  "raw": "B",
+                  "tex": "B"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 81,
+              "head": [
+                "Their images therefore differ by a member of ",
+                {
+                  "raw": "π(B)",
+                  "tex": "π(B)"
+                },
+                "."
+              ],
+              "support": [
+                "Every pair of cosets downstairs commutes too."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 82,
+              "head": [
+                "We have reached the implication we wanted."
+              ],
+              "support": [
+                "A polynomial solvable by radicals has a solvable Galois group."
+              ]
+            },
+            {
+              "id": 83,
+              "head": [
+                "Read it backward by ",
+                {
+                  "em": "contraposition"
+                },
+                "."
+              ],
+              "support": [
+                "If the Galois group is not solvable, no radical formula can give all the roots."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "What blocks solvability?",
+      "boards": [
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 84,
+              "head": [
+                "For a group ",
+                {
+                  "raw": "P",
+                  "tex": "P"
+                },
+                " write ",
+                {
+                  "raw": "P′",
+                  "tex": "P'"
+                },
+                " for its commutator subgroup."
+              ],
+              "support": [
+                "It is generated by the elements ",
+                {
+                  "raw": "aba⁻¹b⁻¹",
+                  "tex": "aba^{-1}b^{-1}"
+                },
+                " as ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                " and ",
+                {
+                  "raw": "b",
+                  "tex": "b"
+                },
+                " range over ",
+                {
+                  "raw": "P",
+                  "tex": "P"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 85,
+              "head": [
+                "Which elements must vanish to make a quotient abelian?"
+              ],
+              "support": [
+                "Every commutator must map to the identity. Killing all of them is also sufficient."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 86,
+              "head": [
+                "If ",
+                {
+                  "raw": "Q",
+                  "tex": "Q"
+                },
+                " is normal in ",
+                {
+                  "raw": "P",
+                  "tex": "P"
+                },
+                ", then ",
+                {
+                  "raw": "P/Q",
+                  "tex": "P/Q"
+                },
+                " is abelian exactly when ",
+                {
+                  "raw": "P′ ⊆ Q",
+                  "tex": "P' ⊆ Q"
+                },
+                "."
+              ],
+              "support": [
+                "Also ",
+                {
+                  "raw": "P′",
+                  "tex": "P'"
+                },
+                " is normal, since conjugating a commutator gives another commutator."
+              ]
+            },
+            {
+              "id": 87,
+              "head": [
+                "So the fastest possible descent starts with ",
+                {
+                  "raw": "P′",
+                  "tex": "P'"
+                },
+                "."
+              ],
+              "support": [
+                "Repeat the operation on ",
+                {
+                  "raw": "P′",
+                  "tex": "P'"
+                },
+                " itself. This produces the derived series."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 88,
+              "head": [
+                "Why can no other chain outrun it?"
+              ],
+              "support": [
+                "Every commutator in a subgroup is also a commutator in the larger group. If ",
+                {
+                  "raw": "A ⊆ B",
+                  "tex": "A ⊆ B"
+                },
+                " then ",
+                {
+                  "raw": "A′ ⊆ B′",
+                  "tex": "A' ⊆ B'"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 89,
+              "head": [
+                "After one step every chain with abelian quotients still contains ",
+                {
+                  "raw": "P′",
+                  "tex": "P'"
+                },
+                "."
+              ],
+              "support": [
+                "Inductively, after two it still contains ",
+                {
+                  "raw": "P″",
+                  "tex": "P''"
+                },
+                ", and likewise at each subsequent step."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 90,
+              "head": [
+                "Thus ",
+                {
+                  "raw": "P",
+                  "tex": "P"
+                },
+                " is solvable exactly when its derived series reaches ",
+                {
+                  "raw": "{1}",
+                  "tex": "\\{1\\}"
+                },
+                "."
+              ],
+              "support": [
+                "If it reaches a nontrivial group equal to its own commutator subgroup, it stays there forever."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 91,
+              "head": [
+                "For ",
+                {
+                  "raw": "S₃",
+                  "tex": "S_{3}"
+                },
+                " the descent is short."
+              ],
+              "support": [
+                "The sign map gives ",
+                {
+                  "raw": "S₃′ ⊆ A₃",
+                  "tex": "S_{3}' ⊆ A_{3}"
+                },
+                ". Since ",
+                {
+                  "raw": "S₃",
+                  "tex": "S_{3}"
+                },
+                " is nonabelian, ",
+                {
+                  "raw": "S₃′",
+                  "tex": "S_{3}'"
+                },
+                " is nontrivial. The order of ",
+                {
+                  "raw": "A₃",
+                  "tex": "A_{3}"
+                },
+                " is prime, so ",
+                {
+                  "raw": "S₃′ = A₃",
+                  "tex": "S_{3}' = A_{3}"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 92,
+              "head": [
+                "Then ",
+                {
+                  "raw": "A₃′ = {1}",
+                  "tex": "A_{3}' = \\{1\\}"
+                },
+                ", since ",
+                {
+                  "raw": "A₃",
+                  "tex": "A_{3}"
+                },
+                " is cyclic."
+              ],
+              "support": [
+                "What changes when we move from three letters to five?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The first step from S₅",
+      "boards": [
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 93,
+              "head": [
+                "The sign map still gives an abelian quotient of order two."
+              ],
+              "support": [
+                "Its kernel is ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                ", the even permutations. Thus ",
+                {
+                  "raw": "S₅′ ⊆ A₅",
+                  "tex": "S_{5}' ⊆ A_{5}"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 94,
+              "head": [
+                "For the reverse inclusion, take two transpositions sharing a letter."
+              ],
+              "support": [
+                "With ",
+                {
+                  "raw": "a = (12)",
+                  "tex": "a = (12)"
+                },
+                " and ",
+                {
+                  "raw": "b = (23)",
+                  "tex": "b = (23)"
+                },
+                ", the commutator is ",
+                {
+                  "raw": "abab = (123)² = (132)",
+                  "tex": "abab = (123)^{2} = (132)"
+                },
+                ". Compose right to left."
+              ]
+            },
+            {
+              "id": 95,
+              "head": [
+                "Relabeling gives every 3-cycle."
+              ],
+              "support": [
+                "It remains to see that the 3-cycles generate all even permutations."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 96,
+              "head": [
+                "An even permutation is a product of an even number of transpositions."
+              ],
+              "support": [
+                "Group them into pairs. Equal transpositions cancel. A pair sharing one letter gives a 3-cycle."
+              ]
+            },
+            {
+              "id": 97,
+              "head": [
+                "What about a disjoint pair?"
+              ],
+              "support": [
+                "For example, ",
+                {
+                  "raw": "(12)(34) = (132)(134)",
+                  "tex": "(12)(34) = (132)(134)"
+                },
+                ". Relabeling handles any disjoint pair."
+              ]
+            },
+            {
+              "id": 98,
+              "head": [
+                "Therefore ",
+                {
+                  "raw": "S₅′ = A₅",
+                  "tex": "S_{5}' = A_{5}"
+                },
+                "."
+              ],
+              "support": [
+                "The same argument gives ",
+                {
+                  "raw": "Sₙ′ = Aₙ",
+                  "tex": "S_{n}' = A_{n}"
+                },
+                " for every ",
+                {
+                  "raw": "n ≥ 3",
+                  "tex": "n ≥ 3"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 99,
+              "head": [
+                "Now we need ",
+                {
+                  "raw": "A₅′",
+                  "tex": "A_{5}'"
+                },
+                "."
+              ],
+              "support": [
+                "It is normal in ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                ". If ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                " is simple and nonabelian, what choices are left?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Why A₅ is simple",
+      "boards": [
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 100,
+              "head": [
+                "A simple group has no normal subgroups other than itself and the identity subgroup."
+              ],
+              "support": [
+                "We’ll see why the arithmetic of ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                " leaves no room for another one."
+              ]
+            },
+            {
+              "id": 101,
+              "head": [
+                "The order of ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                " is ",
+                {
+                  "raw": "5!/2 = 60",
+                  "tex": "\\frac{5!}{2} = 60"
+                },
+                "."
+              ],
+              "support": [
+                "Every normal subgroup is a union of conjugacy classes containing the identity. Its order must also divide 60."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 102,
+              "head": [
+                "First count the even permutations by cycle type."
+              ],
+              "support": [
+                "Besides the identity, the possibilities are 3-cycles, pairs of disjoint transpositions and 5-cycles."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 103,
+              "head": [
+                "There are 20 three-cycles."
+              ],
+              "support": [
+                "Choose three of five letters in ten ways, then choose one of the two orientations."
+              ]
+            },
+            {
+              "id": 104,
+              "head": [
+                "There are 15 double transpositions."
+              ],
+              "support": [
+                "Choose the fixed letter in five ways. The other four can be paired in three ways."
+              ]
+            },
+            {
+              "id": 105,
+              "head": [
+                "There are 24 five-cycles."
+              ],
+              "support": [
+                "Fix the first letter in the written cycle and arrange the other four in any order."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 106,
+              "head": [
+                {
+                  "raw": "1 + 20 + 15 + 24 = 60",
+                  "tex": "1 + 20 + 15 + 24 = 60",
+                  "display": true
+                }
+              ],
+              "support": [
+                "These are counts by type. Conjugation inside ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                " allows only even relabelings, so a type might split."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 107,
+              "head": [
+                "How large is the class of an element ",
+                {
+                  "raw": "g",
+                  "tex": "g"
+                },
+                "?"
+              ],
+              "support": [
+                "Under conjugation the stabilizer is its centralizer, the elements commuting with ",
+                {
+                  "raw": "g",
+                  "tex": "g"
+                },
+                ". Orbit–stabilizer gives 60 divided by the centralizer’s order in ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 108,
+              "head": [
+                "Consider ",
+                {
+                  "raw": "(123)",
+                  "tex": "(123)"
+                },
+                "."
+              ],
+              "support": [
+                "A commuting permutation preserves its three-letter orbit. There it is a power of ",
+                {
+                  "raw": "(123)",
+                  "tex": "(123)"
+                },
+                ", determined by the image of 1."
+              ]
+            },
+            {
+              "id": 109,
+              "head": [
+                "On the remaining letters it can only fix both or interchange them."
+              ],
+              "support": [
+                "Interchanging them is odd. So the centralizer in ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                " has order three, giving a class of 20."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 110,
+              "head": [
+                "Next consider ",
+                {
+                  "raw": "(12)(34)",
+                  "tex": "(12)(34)"
+                },
+                "."
+              ],
+              "support": [
+                "A commuting permutation fixes 5, can interchange the two pairs and can flip each pair independently."
+              ]
+            },
+            {
+              "id": 111,
+              "head": [
+                "That gives eight choices in ",
+                {
+                  "raw": "S₅",
+                  "tex": "S_{5}"
+                },
+                "."
+              ],
+              "support": [
+                "Exactly half are even, since multiplying by the commuting odd permutation ",
+                {
+                  "raw": "(12)",
+                  "tex": "(12)"
+                },
+                " pairs even choices with odd ones."
+              ]
+            },
+            {
+              "id": 112,
+              "head": [
+                "The centralizer in ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                " has order four."
+              ],
+              "support": [
+                "The class therefore contains all 15 double transpositions."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 113,
+              "head": [
+                "Finally consider ",
+                {
+                  "raw": "(12345)",
+                  "tex": "(12345)"
+                },
+                "."
+              ],
+              "support": [
+                "Once a commuting permutation sends 1 somewhere, commuting with the cycle forces the images of all remaining letters."
+              ]
+            },
+            {
+              "id": 114,
+              "head": [
+                "Only the five powers of the cycle commute with it."
+              ],
+              "support": [
+                "All five are even. The class has size ",
+                {
+                  "raw": "60/5 = 12",
+                  "tex": "6\\frac{0}{5} = 12"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 115,
+              "head": [
+                "The same calculation works for every 5-cycle."
+              ],
+              "support": [
+                "So the 24 five-cycles form ",
+                {
+                  "em": "two"
+                },
+                " classes of 12."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 116,
+              "head": [
+                "The class sizes are 1, 20, 15, 12, 12."
+              ],
+              "support": [
+                "Start with 1 and add any selection of the other four sizes."
+              ]
+            },
+            {
+              "id": 117,
+              "head": [
+                "Which totals lie strictly between 1 and 60?"
+              ],
+              "support": [
+                "13, 16, 21, 25, 28, 33, 36, 40, 45 and 48."
+              ]
+            },
+            {
+              "id": 118,
+              "head": [
+                "None divides 60."
+              ],
+              "support": [
+                "Lagrange’s theorem rules out every one. Thus ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                " is simple."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 119,
+              "head": [
+                "It is also nonabelian."
+              ],
+              "support": [
+                "For example, ",
+                {
+                  "raw": "(123)",
+                  "tex": "(123)"
+                },
+                " and ",
+                {
+                  "raw": "(345)",
+                  "tex": "(345)"
+                },
+                " send 3 to different places when composed in opposite orders."
+              ]
+            },
+            {
+              "id": 120,
+              "head": [
+                "So ",
+                {
+                  "raw": "A₅′",
+                  "tex": "A_{5}'"
+                },
+                " cannot be trivial."
+              ],
+              "support": [
+                "Since ",
+                {
+                  "raw": "A₅′",
+                  "tex": "A_{5}'"
+                },
+                " is normal in ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                ", simplicity forces ",
+                {
+                  "raw": "A₅′ = A₅",
+                  "tex": "A_{5}' = A_{5}"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 121,
+              "head": [
+                {
+                  "raw": "S₅ ⊋ A₅ = A₅′ = ⋯",
+                  "tex": "S_{5} \\supsetneq  A_{5} = A_{5}' = ⋯",
+                  "display": true
+                }
+              ],
+              "support": [
+                "The descent stops making progress. ",
+                {
+                  "raw": "S₅",
+                  "tex": "S_{5}"
+                },
+                " is not solvable."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Why the general quintic has group S₅",
+      "boards": [
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 122,
+              "head": [
+                "One question remains."
+              ],
+              "support": [
+                "Why should the general quintic allow all 120 permutations of its roots?"
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 123,
+              "head": [
+                "Build it from the roots outward."
+              ],
+              "support": [
+                "Take ",
+                {
+                  "raw": "x₁",
+                  "tex": "x_{1}"
+                },
+                ", ",
+                {
+                  "raw": "x₂",
+                  "tex": "x_{2}"
+                },
+                ", ",
+                {
+                  "raw": "x₃",
+                  "tex": "x_{3}"
+                },
+                ", ",
+                {
+                  "raw": "x₄",
+                  "tex": "x_{4}"
+                },
+                ", ",
+                {
+                  "raw": "x₅",
+                  "tex": "x_{5}"
+                },
+                " algebraically independent over ",
+                {
+                  "raw": "ℚ",
+                  "tex": "\\mathbb{Q}"
+                },
+                ". Let ",
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                " be the rational function field they generate."
+              ]
+            },
+            {
+              "id": 124,
+              "head": [
+                "Algebraic independence means no nonzero polynomial over ",
+                {
+                  "raw": "ℚ",
+                  "tex": "\\mathbb{Q}"
+                },
+                " vanishes on this tuple."
+              ],
+              "support": [
+                "Consequently every permutation of the five variables defines an automorphism of ",
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                ". The inverse permutation undoes it."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 125,
+              "head": [
+                "Let ",
+                {
+                  "raw": "eⱼ",
+                  "tex": "e_{j}"
+                },
+                " be the sum of all products of ",
+                {
+                  "raw": "j",
+                  "tex": "j"
+                },
+                " distinct variables."
+              ],
+              "support": [
+                "Thus ",
+                {
+                  "raw": "e₁",
+                  "tex": "e_{1}"
+                },
+                " is their sum, ",
+                {
+                  "raw": "e₂",
+                  "tex": "e_{2}"
+                },
+                " the sum of their ten pairwise products, and ",
+                {
+                  "raw": "e₅",
+                  "tex": "e_{5}"
+                },
+                " their product."
+              ]
+            },
+            {
+              "id": 126,
+              "head": [
+                "Put ",
+                {
+                  "raw": "F = ℚ(e₁, e₂, e₃, e₄, e₅)",
+                  "tex": "F = \\mathbb{Q}(e_{1}, e_{2}, e_{3}, e_{4}, e_{5})"
+                },
+                "."
+              ],
+              "support": [
+                "Every permutation fixes every ",
+                {
+                  "raw": "eⱼ",
+                  "tex": "e_{j}"
+                },
+                " and therefore fixes ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                " pointwise."
+              ]
+            },
+            {
+              "id": 127,
+              "head": [
+                "Form the monic polynomial with these five roots."
+              ],
+              "support": [
+                "Multiplying the factors ",
+                {
+                  "raw": "T − xᵢ",
+                  "tex": "T − x_{i}"
+                },
+                " gives ",
+                {
+                  "raw": "T⁵ − e₁T⁴ + e₂T³",
+                  "tex": "T^{5} − e_{1}T^{4} + e_{2}T^{3}"
+                },
+                " ",
+                {
+                  "raw": "− e₃T² + e₄T − e₅",
+                  "tex": "− e_{3}T^{2} + e_{4}T − e_{5}"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 128,
+              "head": [
+                "The splitting field over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                " is exactly ",
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                "."
+              ],
+              "support": [
+                "Every permutation gives an ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "-automorphism. Conversely every ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "-automorphism permutes the roots and is determined by that permutation."
+              ]
+            },
+            {
+              "id": 129,
+              "head": [
+                {
+                  "raw": "Gal(K/F) ≅ S₅",
+                  "tex": "\\operatorname{Gal}(K/F) ≅ S_{5}",
+                  "display": true
+                }
+              ],
+              "support": [
+                "We have the right group. Have we quietly imposed some relation on the coefficients?"
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 130,
+              "head": [
+                "We need five independent coefficients."
+              ],
+              "support": [
+                "Otherwise we might have proved a theorem about a special family."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 131,
+              "head": [
+                "Here is a direct check using leading terms."
+              ],
+              "support": [
+                "Order monomials lexicographically, comparing the exponent of ",
+                {
+                  "raw": "x₁",
+                  "tex": "x_{1}"
+                },
+                " first, then ",
+                {
+                  "raw": "x₂",
+                  "tex": "x_{2}"
+                },
+                ", and so on. The larger first difference wins."
+              ]
+            },
+            {
+              "id": 132,
+              "head": [
+                "The leading monomial of ",
+                {
+                  "raw": "eⱼ",
+                  "tex": "e_{j}"
+                },
+                " is the product of the first ",
+                {
+                  "raw": "j",
+                  "tex": "j"
+                },
+                " variables."
+              ],
+              "support": [
+                "For example, ",
+                {
+                  "raw": "e₂",
+                  "tex": "e_{2}"
+                },
+                " starts with ",
+                {
+                  "raw": "x₁x₂",
+                  "tex": "x_{1}x_{2}"
+                },
+                " and ",
+                {
+                  "raw": "e₃",
+                  "tex": "e_{3}"
+                },
+                " starts with ",
+                {
+                  "raw": "x₁x₂x₃",
+                  "tex": "x_{1}x_{2}x_{3}"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "",
+          "blocks": [
+            {
+              "id": 133,
+              "head": [
+                "Take a product of powers of the five ",
+                {
+                  "raw": "e",
+                  "tex": "e"
+                },
+                "’s."
+              ],
+              "support": [
+                "Call the five exponents ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                ", ",
+                {
+                  "raw": "b",
+                  "tex": "b"
+                },
+                ", ",
+                {
+                  "raw": "c",
+                  "tex": "c"
+                },
+                ", ",
+                {
+                  "raw": "d",
+                  "tex": "d"
+                },
+                ", ",
+                {
+                  "raw": "e",
+                  "tex": "e"
+                },
+                " in order. Leading monomials multiply in lexicographic order."
+              ]
+            },
+            {
+              "id": 134,
+              "head": [
+                "The exponents in the leading monomial are"
+              ],
+              "support": [
+                {
+                  "raw": "a + b + c + d + e",
+                  "tex": "a + b + c + d + e"
+                },
+                ", then ",
+                {
+                  "raw": "b + c + d + e",
+                  "tex": "b + c + d + e"
+                },
+                ", then ",
+                {
+                  "raw": "c + d + e",
+                  "tex": "c + d + e"
+                },
+                ", then ",
+                {
+                  "raw": "d + e",
+                  "tex": "d + e"
+                },
+                ", then ",
+                {
+                  "raw": "e",
+                  "tex": "e"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "airy",
+          "blocks": [
+            {
+              "id": 135,
+              "head": [
+                "Can two different products have the same leading monomial?"
+              ],
+              "support": [
+                "No. Successive differences recover ",
+                {
+                  "raw": "a",
+                  "tex": "a"
+                },
+                ", ",
+                {
+                  "raw": "b",
+                  "tex": "b"
+                },
+                ", ",
+                {
+                  "raw": "c",
+                  "tex": "c"
+                },
+                " and ",
+                {
+                  "raw": "d",
+                  "tex": "d"
+                },
+                ". The last exponent gives ",
+                {
+                  "raw": "e",
+                  "tex": "e"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 136,
+              "head": [
+                "In any nonzero polynomial in the ",
+                {
+                  "raw": "e",
+                  "tex": "e"
+                },
+                "’s, take the largest of those leading monomials."
+              ],
+              "support": [
+                "No smaller term can cancel it. So the polynomial cannot vanish."
+              ]
+            },
+            {
+              "id": 137,
+              "head": [
+                "The five elementary symmetric functions are algebraically independent."
+              ],
+              "support": [
+                "Changing alternating signs preserves independence. Our polynomial really is the general monic quintic."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Abel–Ruffini",
+      "boards": [
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 138,
+              "head": [
+                "A radical formula for the general quintic would place its roots in a radical tower over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "."
+              ],
+              "support": [
+                "That would force ",
+                {
+                  "raw": "Gal(K/F)",
+                  "tex": "\\operatorname{Gal}(K/F)"
+                },
+                " to be solvable."
+              ]
+            },
+            {
+              "id": 139,
+              "head": [
+                "But ",
+                {
+                  "raw": "Gal(K/F)",
+                  "tex": "\\operatorname{Gal}(K/F)"
+                },
+                " is ",
+                {
+                  "raw": "S₅",
+                  "tex": "S_{5}"
+                },
+                "."
+              ],
+              "support": [
+                "Its derived series reaches ",
+                {
+                  "raw": "A₅",
+                  "tex": "A_{5}"
+                },
+                " and stays there."
+              ]
+            },
+            {
+              "id": 140,
+              "head": [
+                "So the general quintic has ",
+                {
+                  "em": "no solution by radicals"
+                },
+                "."
+              ],
+              "support": [
+                "Dividing by the leading coefficient reduces a quintic to monic form."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 141,
+              "head": [
+                "What if we asked for only one root?"
+              ],
+              "support": [
+                "In the general quintic all five roots are conjugate. Each permutation of ",
+                {
+                  "raw": "K",
+                  "tex": "K"
+                },
+                " extends to the algebraic closure over ",
+                {
+                  "raw": "F",
+                  "tex": "F"
+                },
+                "."
+              ]
+            },
+            {
+              "id": 142,
+              "head": [
+                "Apply those extensions to a radical expression for one root."
+              ],
+              "support": [
+                "They preserve the field operations and power equations. We would get radical expressions for all five roots, which we have ruled out."
+              ]
+            }
+          ]
+        },
+        {
+          "density": "dense",
+          "blocks": [
+            {
+              "id": 143,
+              "head": [
+                "Individual quintics can still be solvable by radicals."
+              ],
+              "support": [
+                "For ",
+                {
+                  "raw": "T⁵ − 2",
+                  "tex": "T^{5} − 2"
+                },
+                ", one fifth root of 2 and the fifth roots of unity give all five roots."
+              ]
+            },
+            {
+              "id": 144,
+              "head": [
+                "What made the general case different?"
+              ],
+              "support": [
+                "Taking radicals forces the symmetries to break down in abelian stages. The even permutations of five independent roots resist every further such reduction."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

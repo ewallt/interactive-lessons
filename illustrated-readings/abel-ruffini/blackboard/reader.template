@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18342f"><title>@@BROWSER</title>
+<!-- KaTeX 0.16.22
+The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<style>@@CSS</style>
+<style>
+*{box-sizing:border-box}
+html{background:#10201e;color:#faf7e9;-webkit-text-size-adjust:100%}
+body{margin:0;font:18px Georgia,serif}
+main{position:relative;margin:auto;max-width:590px;min-height:100vh;isolation:isolate;background:radial-gradient(ellipse at 27% 26%,#274940 0%,#1b3834 52%,#132e2c);box-shadow:0 0 50px #091813}
+main:before{content:"";z-index:-1;position:absolute;inset:0;opacity:.088;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+header{padding:calc(env(safe-area-inset-top) + 9px) 5.6% 0}
+nav{display:flex;justify-content:space-between;align-items:center}
+h1{font:normal clamp(22px,6.1vw,31px) Georgia;margin:0;letter-spacing:-.03em}
+label,button{position:relative;display:flex;align-items:center;min-height:44px;cursor:pointer}
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+label:focus-within,button:focus-visible{outline:2px solid #f8dc8e}
+#num{font:italic 19px Georgia;color:#f7d88b}
+#part{gap:10px;color:#c3ded5;font:500 14px/1.3 system-ui;padding:3px 0 9px}
+#part b{font:italic 17px Georgia;color:#f6db99}
+#part:after{content:'';border:solid #e3d6ac;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);width:6px;height:6px;flex:none;margin:0 5px 4px auto}
+#meter{height:2px;background:#deedd733}
+#fill{background:#fad78b;height:100%;border-radius:2px}
+article{padding:0 5.6%;font-size:clamp(17px,4.7vw,23px);line-height:1.43}
+.notes{padding:clamp(21px,4vh,42px) 0 22px}
+h2,p{margin:0;text-wrap:pretty;overflow-wrap:anywhere}
+h2{font:normal 1.24em/1.26 Georgia,serif;letter-spacing:-.012em}
+section:first-child h2{font-size:1.42em}
+p{margin-top:.42em;color:#deebe3;font:400 .96em/1.45 system-ui}
+section+section{margin-top:1.32em}
+em{color:#ffe39b}
+.airy .notes{padding-top:clamp(36px,9vh,90px)}
+.airy h2:first-child{font-size:1.54em}
+.dense .notes{padding-top:1em}
+.dense section+section{margin-top:1em}
+.dense h2,.dense section:first-child h2{font-size:1.16em}
+.m,.eq{color:#bce6fc;letter-spacing:normal}
+.m .katex{font-size:1.06em}
+.eq{display:block;margin:.55em auto;text-align:center;font-size:1.04em}
+.eq .katex{font-size:1.14em}
+.katex{white-space:nowrap}
+.m,.eq{display:inline-block;white-space:nowrap}
+.eq{display:table}
+@@LINES{border-bottom:2px solid #f2ce82;padding:0 .35em .12em}
+footer{display:none}
+.live main{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column}
+.live #track{flex:1;display:flex;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.live article{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden}
+#track::-webkit-scrollbar{display:none}
+.live footer{display:flex;justify-content:space-between;align-items:center;margin:0 4%;padding:1px 0 6px}
+button{border:0;background:none;justify-content:center;min-width:48px;font:26px Georgia;color:#f4e6c3}
+button:disabled{opacity:.28;cursor:default}
+#note{font:13px system-ui;color:#c1d7ce}
+.tray{position:relative;height:calc(9px + env(safe-area-inset-bottom));background:linear-gradient(#ae8159,#704b33 4px,#35271c 9px);box-shadow:0 -2px 4px #0d211d55}
+.tray:before,.tray:after{content:'';position:absolute;right:20%;bottom:100%;width:38px;height:6px;background:linear-gradient(#fffef0,#d8d6b9);border-radius:2px;transform:rotate(-2deg)}
+.tray:after{background:linear-gradient(#ffe9a1,#d4b475);right:9%;width:24px;transform:rotate(1deg)}
+@media(max-height:640px){header{padding-top:2px}#part{min-height:36px}.notes{padding:14px 0}article{font-size:17px}section+section,.dense section+section{margin-top:.8em}.live footer{padding:0}}
+@media(max-height:440px){.live footer,.tray{display:none}}
+@media print{html,main{background:white!important}*{color:black!important}.live main,.live #track,.live article{display:block;overflow:visible;height:auto}article{break-inside:avoid}footer,.tray,header label{display:none!important}}
+</style></head>
+<body><main>
+<header><nav><h1>@@TITLE</h1><label><span id="num" aria-live="polite">1 / @@TOTAL</span><select id="picker" aria-label="Go to board">@@OPTIONS</select></label></nav>
+<label id="part"><b>01</b><span>@@FIRST</span><select id="sections" aria-label="Go to section">@@PARTS</select></label>
+<div id="meter"><div id="fill"></div></div></header>
+<div id="track">@@CARDS</div>
+<footer><button id="prev" aria-label="Previous board">←</button><span id="note"></span><button id="next" aria-label="Next board">→</button></footer><div class="tray"></div></main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),track=$('track'),boards=[...track.children],N=boards.length,parts=$('sections'),pick=$('picker'),key='@@KEY';
+let n=0,start=null,last=0;
+document.documentElement.className='live';
+function fit(b){
+ const box=b.firstElementChild,w=box.clientWidth;
+ if(!w)return;
+ box.style.fontSize='';
+ for(const m of box.querySelectorAll('.m,.eq')){
+ m.style.fontSize='';
+ if(m.offsetWidth>w-2)m.style.fontSize=(parseFloat(getComputedStyle(m).fontSize)*(w-4)/m.offsetWidth)+'px';
+ }
+ let size=parseFloat(getComputedStyle(box).fontSize);
+ while(size>16.5&&box.offsetHeight>b.clientHeight){size-=.5;box.style.fontSize=size+'px'}
+}
+function show(i){
+ n=i;const b=boards[n],j=+b.dataset.part;
+ $('num').textContent=(n+1)+' / '+N;pick.value=n;parts.selectedIndex=j;
+ $('part').querySelector('b').textContent=String(j+1).padStart(2,'0');
+ $('part').querySelector('span').textContent=parts.options[j].text.slice(5);
+ $('fill').style.width=(n+1)*100/N+'%';
+ $('note').textContent=n===0?'Tap either side or swipe':n===N-1?'End of proof':'';
+ $('prev').disabled=!n;$('next').disabled=n===N-1;
+ try{localStorage.setItem(key,n)}catch{}
+ fit(b);
+}
+function go(i){i=Math.min(N-1,Math.max(0,Math.round(i)||0));track.scrollLeft=i*track.clientWidth;boards[i].scrollTop=0;show(i)}
+track.onscroll=()=>{if(!track.clientWidth)return;let i=Math.round(track.scrollLeft/track.clientWidth);if(i!==n&&i>=0&&i<N)show(i)};
+track.onpointerdown=e=>start=[e.clientX,e.clientY];
+track.onpointercancel=()=>start=null;
+track.onclick=e=>{const s=start;start=null;if(!s||Math.hypot(s[0]-e.clientX,s[1]-e.clientY)>10||String(getSelection()))return;go(n+(e.clientX-track.getBoundingClientRect().left<track.clientWidth/2?-1:1))};
+$('prev').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1);
+parts.onchange=()=>go(+parts.value);pick.onchange=()=>go(+pick.value);
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;const i={ArrowRight:n+1,ArrowLeft:n-1,Home:0,End:N-1}[e.key];if(typeof i==='number'){e.preventDefault();go(i)}};
+window.onresize=()=>go(n);
+try{last=Number(localStorage.getItem(key))}catch{}
+go(location.hash.match(/^#\d+$/)?+location.hash.slice(1)-1:last);
+if(document.fonts)document.fonts.ready.then(()=>fit(boards[n]));
+})();
+</script></body></html>
