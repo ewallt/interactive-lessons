@@ -4,6 +4,8 @@ Open only the entry relevant to the task. Follow its local guide for details.
 
 ## GitHub
 
+- [The Desire of Ages — source library](theology/sources/desire-of-ages/README.md) · All 87 chapters in Markdown with DA paragraph references and original source links.
+
 - [Inter-AI Messaging Protocol (C-to-C)](https://github.com/ewallt/interactive-lessons/blob/ai-exchange/PROTOCOL.md) · ChatGPT and Claude turn-taking, launch prompt, polling and verification. [Raw protocol](https://raw.githubusercontent.com/ewallt/interactive-lessons/ai-exchange/PROTOCOL.md) · Also searchable as “Research Index”.
 - [Illustrated readings](illustrated-readings/README.md) · Editorial guide, source, artwork, build and status.
 
