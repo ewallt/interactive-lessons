@@ -21,6 +21,7 @@ Open only the entry relevant to the task. Follow its local guide for details.
 - [Avatar Panels](tools/avatar-panels/README.md) · [Player](https://ewallt.github.io/interactive-lessons/tools/avatar-panels/poc/) · Point and comments · Add one XML file per lesson.
 - [In-Chat Animated Presentation Engine](docs/workflows/in-chat-video.md) · “In chat video” · [Renderer](tools/in-chat-video/render.py) · JSON scenes to portrait MP4 · Library delivery.
 - [Animated presentation engine](courses/abel-ruffini/narrated-proof/README.md) · Silent proof player and optional narration template.
+- [Abel–Ruffini illustrated reading](https://ewallt.github.io/interactive-lessons/illustrated-readings/abel-ruffini/) · 144 slides · [Source](illustrated-readings/abel-ruffini/README.md)
 - [Play Abel–Ruffini](https://ewallt.github.io/interactive-lessons/courses/abel-ruffini/narrated-proof/) · 34 silent scenes · [12-step source](courses/abel-ruffini/narrated-proof/proof.xml) and proof notes.
 - [Abel–Ruffini study map](courses/abel-ruffini/spec.md) · 14 steps, dependencies and review.
 - [Interactive lessons](README.md) · Framework, examples and authoring guides.

@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<presentation title="Abel–Ruffini" author="ChatGPT" publication="Galois theory" date="2027" edition="The general quintic" source="Abel-Ruffini.md" suppliedEmphasis="all">
+  <section id="run1">
+    <slide id="slide001" refs="AR.1.1"><headline>Why does a formula for the roots put a restriction on the <em>permutations</em> of the roots?</headline></slide>
+    <slide id="slide002" refs="AR.1.2"><headline>A formula tells us what to compute.</headline><support>A permutation tells us what can change while every algebraic relation over the coefficient field remains true.</support></slide>
+    <slide id="slide003" refs="AR.1.3"><headline>The bridge is a single radical.</headline><support>If two quantities have the same nonzero fifth power, their ratio is a fifth root of unity.</support></slide>
+    <slide id="slide004" refs="AR.1.4"><headline>So a fifth root can move only by a <em>multiplier</em>.</headline><support>What happens when we compose two such moves?</support></slide>
+    <slide id="slide005" refs="AR.1.5"><headline>If both moves fix the multipliers, composition just multiplies them.</headline><support>And multiplication commutes.</support></slide>
+    <slide id="slide006" refs="AR.1.6"><headline>That observation will carry most of the proof.</headline><support>We have to arrange things so that it applies at every level, even after we bring in all the conjugates.</support></slide>
+  </section>
+  <section id="run2">
+    <slide id="slide007" refs="AR.2.1"><headline>Let F be a field of characteristic zero.</headline><support>Keep ℚ in mind. For the general quintic we’ll use a field of rational functions.</support></slide>
+    <slide id="slide008" refs="AR.2.2"><headline>Let f be a separable polynomial over F.</headline><support>Write K for its splitting field, the field generated over F by all its roots.</support></slide>
+    <slide id="slide009" refs="AR.2.3"><headline>G = Gal(K/F)</headline><support>An element of G is an automorphism of K fixing every element of F.</support></slide>
+    <slide id="slide010" refs="AR.2.4"><headline>Where can an automorphism send a root?</headline><support>Applying it to the equation f(r) = 0 leaves the coefficients fixed. So the image of r is another root.</support></slide>
+    <slide id="slide011" refs="AR.2.5"><headline>Knowing the images of all the roots determines the automorphism.</headline><support>Those roots, together with F, generate K. Thus the permutation action is faithful.</support></slide>
+    <slide id="slide012" refs="AR.2.6"><headline>For a quintic we have G ≤ S₅.</headline><support>Equality requires proof. A permutation may violate a relation among the roots.</support></slide>
+    <slide id="slide013" refs="AR.2.7"><headline>Our first goal is an implication.</headline><support>If the roots can be expressed by radicals over F, then G is solvable.</support></slide>
+    <slide id="slide014" refs="AR.2.8"><headline>Our second goal is to find the group of the <em>general</em> quintic.</headline><support>We’ll prove that every permutation is possible there, and that S₅ is not solvable.</support></slide>
+  </section>
+  <section id="run3">
+    <slide id="slide015" refs="AR.3.1"><headline>Pause over three fields.</headline><support>F ⊆ M ⊆ L. Assume L/F and M/F are finite Galois extensions.</support></slide>
+    <slide id="slide016" refs="AR.3.2"><headline>Keep L fixed at the top.</headline><support>As the field we insist on fixing grows, the group of allowable automorphisms shrinks.</support></slide>
+    <slide id="slide017" refs="AR.3.3"><headline>G₀ = Gal(L/F) and H = Gal(L/M)</headline><support>Both groups act on L. Members of H have the additional obligation to fix M pointwise.</support></slide>
+    <slide id="slide018" refs="AR.3.4"><headline>J = Gal(M/F)</headline><support>This group acts on M itself. How does it arise from the two groups acting on L?</support></slide>
+    <slide id="slide019" refs="AR.3.5"><headline>Restrict each automorphism to M.</headline><support>Define ρ from G₀ to J by ρ(σ) = σ restricted to M.</support></slide>
+    <slide id="slide020" refs="AR.3.6"><headline>Why does the image stay in M?</headline><support>Normality of M/F ensures that every F-conjugate of every element of M lies in M.</support></slide>
+    <slide id="slide021" refs="AR.3.7"><headline>Why is ρ onto?</headline><support>By the field embedding extension theorem, an F-automorphism of M extends to an embedding of L into an algebraic closure.</support></slide>
+    <slide id="slide022" refs="AR.3.8"><headline>Normality of L/F brings the image back to L.</headline><support>The extended embedding is therefore an automorphism of L. Every member of J has a lift.</support></slide>
+    <slide id="slide023" refs="AR.3.9"><headline>Which moves become invisible on M?</headline><support>Exactly those fixing M pointwise. Thus ker ρ = H, and H is normal in G₀.</support></slide>
+    <slide id="slide024" refs="AR.3.10"><headline>G₀/H ≅ J</headline><support>Two moves on L give the same move on M precisely when they belong to the same coset of H.</support></slide>
+  </section>
+  <section id="run4">
+    <slide id="slide025" refs="AR.4.1"><headline>Take the splitting field of T³ − 2 over ℚ.</headline><support>Let a be the real cube root of 2 and ω a primitive cube root of unity.</support></slide>
+    <slide id="slide026" refs="AR.4.2"><headline>L = ℚ(a, ω) and M = ℚ(ω)</headline><support>The three roots are a, ωa and ω²a.</support></slide>
+    <slide id="slide027" refs="AR.4.3"><headline>The degree of L over ℚ is six.</headline><support>Eisenstein at 2 gives degree three for a. Adjoining the nonreal ω to the real field ℚ(a) doubles it.</support></slide>
+    <slide id="slide028" refs="AR.4.4"><headline>Six distinct permutations of three roots exhaust S₃.</headline><support>Here G₀ ≅ S₃. The quadratic field M has J ≅ C₂.</support></slide>
+    <slide id="slide029" refs="AR.4.5"><headline>Fix ω and choose the image of a.</headline><support>There are three choices, since [L : M] = 3 and L/M is Galois. They rotate the three roots.</support></slide>
+    <slide id="slide030" refs="AR.4.6"><headline>H ≅ C₃</headline><support>Each rotation looks like the identity when we restrict it to M.</support></slide>
+    <slide id="slide031" refs="AR.4.7"><headline>Complex conjugation swaps ω and ω².</headline><support>It fixes a and interchanges the other two roots. Compose it with any rotation and its action on M stays the same.</support></slide>
+    <slide id="slide032" refs="AR.4.8"><headline>S₃/C₃ ≅ C₂</headline><support>The six moves fall into two sets of three. On M we see only which set a move belongs to.</support></slide>
+    <slide id="slide033" refs="AR.4.9"><headline>Could we instead take M = ℚ(a)?</headline><support>A rotation sends a outside the real field. Restriction then fails to give an automorphism of M.</support></slide>
+    <slide id="slide034" refs="AR.4.10"><headline>This is why normality matters.</headline><support>We’ll need restriction repeatedly, and fields obtained by taking radicals need not be normal.</support></slide>
+  </section>
+  <section id="run5">
+    <slide id="slide035" refs="AR.5.1"><headline>Suppose all the roots of f are expressible by radicals.</headline><support>List the radicals in the order in which they are needed. Combine the lists if different roots use different formulas.</support></slide>
+    <slide id="slide036" refs="AR.5.2"><headline>Call the successive fields R₀, R₁, …, Rₘ.</headline><support>Start with R₀ = F. At each step adjoin one radical. Field arithmetic takes place within the current field.</support></slide>
+    <slide id="slide037" refs="AR.5.3"><headline>At step i write Rᵢ = Rᵢ₋₁(αᵢ).</headline><support>For some positive integer nᵢ the power αᵢ raised to nᵢ belongs to Rᵢ₋₁. Skip trivial steps, including a root of zero.</support></slide>
+    <slide id="slide038" refs="AR.5.4"><headline>K ⊆ Rₘ</headline><support>The field containing everything used in the calculation contains every root, hence the splitting field.</support></slide>
+    <slide id="slide039" refs="AR.5.5"><headline>Why keep two letters?</headline><support>K contains exactly what the roots generate. The formula may use auxiliary quantities outside K.</support></slide>
+    <slide id="slide040" refs="AR.5.6"><headline>There are two obstacles.</headline><support>An automorphism might move the roots of unity. And a radical field might omit some conjugates.</support></slide>
+  </section>
+  <section id="run6">
+    <slide id="slide041" refs="AR.6.1"><headline>Let N be the least common multiple of all the radical exponents.</headline><support>Use N = 1 if no radicals are needed. Choose a primitive Nth root of unity ζ.</support></slide>
+    <slide id="slide042" refs="AR.6.2"><headline>Set L₀ = F(ζ).</headline><support>Every root of unity required at any later step is a power of ζ.</support></slide>
+    <slide id="slide043" refs="AR.6.3"><headline>Why can we afford this extra step?</headline><support>L₀ is the splitting field of Tᴺ − 1 over F. Its Galois group is abelian.</support></slide>
+    <slide id="slide044" refs="AR.6.4"><headline>Every automorphism sends ζ to a primitive power of ζ.</headline><support>If the exponents for two moves are a and b, their composite has exponent ab modulo N.</support></slide>
+    <slide id="slide045" refs="AR.6.5"><headline>Since ab = ba, the composites agree on ζ.</headline><support>They also agree on F. That determines them everywhere on L₀.</support></slide>
+    <slide id="slide046" refs="AR.6.6"><headline>Now consider one radical over a field B containing all nth roots of unity.</headline><support>Suppose αⁿ = c, where c is nonzero and belongs to B.</support></slide>
+    <slide id="slide047" refs="AR.6.7"><headline>Every conjugate of α over B is of the form uα.</headline><support>Here uⁿ = 1. In fact all roots of Tⁿ − c already belong to B(α).</support></slide>
+    <slide id="slide048" refs="AR.6.8"><headline>For σ fixing B, write σ(α) = uα.</headline><support>For τ fixing B, write τ(α) = vα.</support></slide>
+    <slide id="slide049" refs="AR.6.9"><headline>Then στ(α) = σ(vα) = vuα.</headline><support>The crucial equality is σ(v) = v. That is what adjoining the roots of unity bought us.</support></slide>
+    <slide id="slide050" refs="AR.6.10"><headline>Similarly τσ(α) = uvα.</headline><support>The composites agree on α and on B. So Gal(B(α)/B) is abelian.</support></slide>
+    <slide id="slide051" refs="AR.6.11"><headline>Why didn’t this make S₃ abelian?</headline><support>In our cubic example conjugation sends ω to ω². It is excluded only after we insist on fixing ℚ(ω).</support></slide>
+  </section>
+  <section id="run7">
+    <slide id="slide052" refs="AR.7.1"><headline>A step can be Galois over the preceding field and still fail to be normal over F.</headline><support>We want every level to be normal over F. We must check the cost of doing that.</support></slide>
+    <slide id="slide053" refs="AR.7.2"><headline>For example, take the positive fourth root of 2 over ℚ.</headline><support>Two square-root steps suffice. Even so, the resulting real field omits the imaginary fourth roots.</support></slide>
+    <slide id="slide054" refs="AR.7.3"><headline>Work in one algebraic closure of F.</headline><support>Let Lᵢ be the normal closure over F of the field generated by L₀ and Rᵢ.</support></slide>
+    <slide id="slide055" refs="AR.7.4"><headline>Thus Lᵢ contains every F-conjugate of every radical used through step i.</headline><support>The closures are nested. Each Lᵢ/F is finite Galois since we are in characteristic zero.</support></slide>
+    <slide id="slide056" refs="AR.7.5"><headline>What must we add to Lᵢ₋₁ to obtain Lᵢ?</headline><support>Just the F-conjugates of αᵢ. All conjugates from the earlier steps are already present.</support></slide>
+    <slide id="slide057" refs="AR.7.6"><headline>Why is that list sufficient?</headline><support>Adjoin all those conjugates. Any F-embedding preserves the preceding normal field and permutes the list, so the new field is normal over F.</support></slide>
+    <slide id="slide058" refs="AR.7.7"><headline>Why is the list necessary?</headline><support>Every normal extension of F containing αᵢ must contain all its conjugates. So we have exactly Lᵢ.</support></slide>
+    <slide id="slide059" refs="AR.7.8"><headline>Fix a step. Write B = Lᵢ₋₁ and n = nᵢ.</headline><support>Write α = αᵢ and c = αⁿ. Recall that c belongs to Rᵢ₋₁, hence to B.</support></slide>
+    <slide id="slide060" refs="AR.7.9"><headline>Take any F-conjugate β of α.</headline><support>Choose an F-automorphism γ of the algebraic closure with γ(α) = β.</support></slide>
+    <slide id="slide061" refs="AR.7.10"><headline>Then βⁿ = γ(c) ∈ B.</headline><support>Here γ need not fix c. What matters is that γ carries B onto B, by normality over F.</support></slide>
+    <slide id="slide062" refs="AR.7.11"><headline>That is the key to the whole construction.</headline><support>The different conjugates may have different nth powers. Every one of those powers is already downstairs.</support></slide>
+    <slide id="slide063" refs="AR.7.12"><headline>Let σ and τ belong to Gal(Lᵢ/B).</headline><support>For each generator β, write σ(β) = uβ and τ(β) = vβ. The multipliers may depend on β.</support></slide>
+    <slide id="slide064" refs="AR.7.13"><headline>Both multipliers belong to B.</headline><support>As before, στ(β) = vuβ and τσ(β) = uvβ. This works separately for every generator.</support></slide>
+    <slide id="slide065" refs="AR.7.14"><headline>The two composites agree on a generating set.</headline><support>They commute on all of Lᵢ. The enlarged step is still abelian.</support></slide>
+  </section>
+  <section id="run8">
+    <slide id="slide066" refs="AR.8.1"><headline>Let L = Lₘ, the largest field in our new tower.</headline><support>We have F ⊆ L₀ ⊆ ⋯ ⊆ L, and K ⊆ L. We need no particular position for K among the intermediate levels.</support></slide>
+    <slide id="slide067" refs="AR.8.2"><headline>Write Γ = Gal(L/F).</headline><support>For each i set Hᵢ = Gal(L/Lᵢ). So Hᵢ consists of the moves upstairs that are invisible on Lᵢ.</support></slide>
+    <slide id="slide068" refs="AR.8.3"><headline>The fields go up. The groups go down.</headline><support>Γ ⊇ H₀ ⊇ H₁ ⊇ ⋯ ⊇ Hₘ = {1}.</support></slide>
+    <slide id="slide069" refs="AR.8.4"><headline>First restrict Γ to L₀.</headline><support>The kernel is H₀. Hence Γ/H₀ ≅ Gal(L₀/F), the abelian group from the roots of unity.</support></slide>
+    <slide id="slide070" refs="AR.8.5"><headline>Now fix a step and restrict Hᵢ₋₁ to Lᵢ.</headline><support>Members of Hᵢ₋₁ act on L and fix Lᵢ₋₁. Their restrictions act on Lᵢ and still fix Lᵢ₋₁.</support></slide>
+    <slide id="slide071" refs="AR.8.6"><headline>This is our three-field argument again.</headline><support>Use Lᵢ₋₁ as the base, Lᵢ as the middle and L as the top. Restriction is onto and the kernel is Hᵢ.</support></slide>
+    <slide id="slide072" refs="AR.8.7"><headline>Hᵢ₋₁/Hᵢ ≅ Gal(Lᵢ/Lᵢ₋₁)</headline><support>The group on the right is abelian by the calculation with the conjugates.</support></slide>
+    <slide id="slide073" refs="AR.8.8"><headline>Each group in the descending chain is normal in the preceding group, with abelian quotient.</headline><support>The chain ends at the identity. This is the definition of a <em>solvable group</em>.</support></slide>
+    <slide id="slide074" refs="AR.8.9"><headline>We have proved that Γ is solvable.</headline><support>The group we set out to study was G = Gal(K/F). How do we get back to it?</support></slide>
+  </section>
+  <section id="run9">
+    <slide id="slide075" refs="AR.9.1"><headline>Restrict Γ to K.</headline><support>Since K/F is Galois, this gives a surjective homomorphism π from Γ onto G.</support></slide>
+    <slide id="slide076" refs="AR.9.2"><headline>The kernel is Gal(L/K).</headline><support>These moves can change auxiliary quantities while leaving every root of f untouched.</support></slide>
+    <slide id="slide077" refs="AR.9.3"><headline>G ≅ Γ/Gal(L/K)</headline><support>Why must this quotient inherit solvability?</support></slide>
+    <slide id="slide078" refs="AR.9.4"><headline>Apply π to the entire descending chain.</headline><support>Its first term becomes G. Its last term is still the identity.</support></slide>
+    <slide id="slide079" refs="AR.9.5"><headline>Take adjacent groups A and B in the chain, with B normal in A.</headline><support>Conjugating π(B) by π(a) for a in A keeps it in π(B), since conjugation already did so upstairs.</support></slide>
+    <slide id="slide080" refs="AR.9.6"><headline>Why is π(A)/π(B) abelian?</headline><support>For any a and b in A, the cosets aB and bB commute. So ab and ba differ by a member of B.</support></slide>
+    <slide id="slide081" refs="AR.9.7"><headline>Their images therefore differ by a member of π(B).</headline><support>Every pair of cosets downstairs commutes too.</support></slide>
+    <slide id="slide082" refs="AR.9.8"><headline>We have reached the implication we wanted.</headline><support>A polynomial solvable by radicals has a solvable Galois group.</support></slide>
+    <slide id="slide083" refs="AR.9.9"><headline>Read it backward by <em>contraposition</em>.</headline><support>If the Galois group is not solvable, no radical formula can give all the roots.</support></slide>
+  </section>
+  <section id="run10">
+    <slide id="slide084" refs="AR.10.1"><headline>For a group P write P′ for its commutator subgroup.</headline><support>It is generated by the elements aba⁻¹b⁻¹ as a and b range over P.</support></slide>
+    <slide id="slide085" refs="AR.10.2"><headline>Which elements must vanish to make a quotient abelian?</headline><support>Every commutator must map to the identity. Killing all of them is also sufficient.</support></slide>
+    <slide id="slide086" refs="AR.10.3"><headline>If Q is normal in P, then P/Q is abelian exactly when P′ ⊆ Q.</headline><support>Also P′ is normal, since conjugating a commutator gives another commutator.</support></slide>
+    <slide id="slide087" refs="AR.10.4"><headline>So the fastest possible descent starts with P′.</headline><support>Repeat the operation on P′ itself. This produces the derived series.</support></slide>
+    <slide id="slide088" refs="AR.10.5"><headline>Why can no other chain outrun it?</headline><support>Every commutator in a subgroup is also a commutator in the larger group. If A ⊆ B then A′ ⊆ B′.</support></slide>
+    <slide id="slide089" refs="AR.10.6"><headline>After one step every chain with abelian quotients still contains P′.</headline><support>Inductively, after two it still contains P″, and likewise at each subsequent step.</support></slide>
+    <slide id="slide090" refs="AR.10.7"><headline>Thus P is solvable exactly when its derived series reaches {1}.</headline><support>If it reaches a nontrivial group equal to its own commutator subgroup, it stays there forever.</support></slide>
+    <slide id="slide091" refs="AR.10.8"><headline>For S₃ the descent is short.</headline><support>The sign map gives S₃′ ⊆ A₃. Since S₃ is nonabelian, S₃′ is nontrivial. The order of A₃ is prime, so S₃′ = A₃.</support></slide>
+    <slide id="slide092" refs="AR.10.9"><headline>Then A₃′ = {1}, since A₃ is cyclic.</headline><support>What changes when we move from three letters to five?</support></slide>
+  </section>
+  <section id="run11">
+    <slide id="slide093" refs="AR.11.1"><headline>The sign map still gives an abelian quotient of order two.</headline><support>Its kernel is A₅, the even permutations. Thus S₅′ ⊆ A₅.</support></slide>
+    <slide id="slide094" refs="AR.11.2"><headline>For the reverse inclusion, take two transpositions sharing a letter.</headline><support>With a = (12) and b = (23), the commutator is abab = (123)² = (132). Compose right to left.</support></slide>
+    <slide id="slide095" refs="AR.11.3"><headline>Relabeling gives every 3-cycle.</headline><support>It remains to see that the 3-cycles generate all even permutations.</support></slide>
+    <slide id="slide096" refs="AR.11.4"><headline>An even permutation is a product of an even number of transpositions.</headline><support>Group them into pairs. Equal transpositions cancel. A pair sharing one letter gives a 3-cycle.</support></slide>
+    <slide id="slide097" refs="AR.11.5"><headline>What about a disjoint pair?</headline><support>For example, (12)(34) = (132)(134). Relabeling handles any disjoint pair.</support></slide>
+    <slide id="slide098" refs="AR.11.6"><headline>Therefore S₅′ = A₅.</headline><support>The same argument gives Sₙ′ = Aₙ for every n ≥ 3.</support></slide>
+    <slide id="slide099" refs="AR.11.7"><headline>Now we need A₅′.</headline><support>It is normal in A₅. If A₅ is simple and nonabelian, what choices are left?</support></slide>
+  </section>
+  <section id="run12">
+    <slide id="slide100" refs="AR.12.1"><headline>A simple group has no normal subgroups other than itself and the identity subgroup.</headline><support>We’ll see why the arithmetic of A₅ leaves no room for another one.</support></slide>
+    <slide id="slide101" refs="AR.12.2"><headline>The order of A₅ is 5!/2 = 60.</headline><support>Every normal subgroup is a union of conjugacy classes containing the identity. Its order must also divide 60.</support></slide>
+    <slide id="slide102" refs="AR.12.3"><headline>First count the even permutations by cycle type.</headline><support>Besides the identity, the possibilities are 3-cycles, pairs of disjoint transpositions and 5-cycles.</support></slide>
+    <slide id="slide103" refs="AR.12.4"><headline>There are 20 three-cycles.</headline><support>Choose three of five letters in ten ways, then choose one of the two orientations.</support></slide>
+    <slide id="slide104" refs="AR.12.5"><headline>There are 15 double transpositions.</headline><support>Choose the fixed letter in five ways. The other four can be paired in three ways.</support></slide>
+    <slide id="slide105" refs="AR.12.6"><headline>There are 24 five-cycles.</headline><support>Fix the first letter in the written cycle and arrange the other four in any order.</support></slide>
+    <slide id="slide106" refs="AR.12.7"><headline>1 + 20 + 15 + 24 = 60</headline><support>These are counts by type. Conjugation inside A₅ allows only even relabelings, so a type might split.</support></slide>
+    <slide id="slide107" refs="AR.12.8"><headline>How large is the class of an element g?</headline><support>Under conjugation the stabilizer is its centralizer, the elements commuting with g. Orbit–stabilizer gives 60 divided by the centralizer’s order in A₅.</support></slide>
+    <slide id="slide108" refs="AR.12.9"><headline>Consider (123).</headline><support>A commuting permutation preserves its three-letter orbit. There it is a power of (123), determined by the image of 1.</support></slide>
+    <slide id="slide109" refs="AR.12.10"><headline>On the remaining letters it can only fix both or interchange them.</headline><support>Interchanging them is odd. So the centralizer in A₅ has order three, giving a class of 20.</support></slide>
+    <slide id="slide110" refs="AR.12.11"><headline>Next consider (12)(34).</headline><support>A commuting permutation fixes 5, can interchange the two pairs and can flip each pair independently.</support></slide>
+    <slide id="slide111" refs="AR.12.12"><headline>That gives eight choices in S₅.</headline><support>Exactly half are even, since multiplying by the commuting odd permutation (12) pairs even choices with odd ones.</support></slide>
+    <slide id="slide112" refs="AR.12.13"><headline>The centralizer in A₅ has order four.</headline><support>The class therefore contains all 15 double transpositions.</support></slide>
+    <slide id="slide113" refs="AR.12.14"><headline>Finally consider (12345).</headline><support>Once a commuting permutation sends 1 somewhere, commuting with the cycle forces the images of all remaining letters.</support></slide>
+    <slide id="slide114" refs="AR.12.15"><headline>Only the five powers of the cycle commute with it.</headline><support>All five are even. The class has size 60/5 = 12.</support></slide>
+    <slide id="slide115" refs="AR.12.16"><headline>The same calculation works for every 5-cycle.</headline><support>So the 24 five-cycles form <em>two</em> classes of 12.</support></slide>
+    <slide id="slide116" refs="AR.12.17"><headline>The class sizes are 1, 20, 15, 12, 12.</headline><support>Start with 1 and add any selection of the other four sizes.</support></slide>
+    <slide id="slide117" refs="AR.12.18"><headline>Which totals lie strictly between 1 and 60?</headline><support>13, 16, 21, 25, 28, 33, 36, 40, 45 and 48.</support></slide>
+    <slide id="slide118" refs="AR.12.19"><headline>None divides 60.</headline><support>Lagrange’s theorem rules out every one. Thus A₅ is simple.</support></slide>
+    <slide id="slide119" refs="AR.12.20"><headline>It is also nonabelian.</headline><support>For example, (123) and (345) send 3 to different places when composed in opposite orders.</support></slide>
+    <slide id="slide120" refs="AR.12.21"><headline>So A₅′ cannot be trivial.</headline><support>Since A₅′ is normal in A₅, simplicity forces A₅′ = A₅.</support></slide>
+    <slide id="slide121" refs="AR.12.22"><headline>S₅ ⊋ A₅ = A₅′ = ⋯</headline><support>The descent stops making progress. S₅ is not solvable.</support></slide>
+  </section>
+  <section id="run13">
+    <slide id="slide122" refs="AR.13.1"><headline>One question remains.</headline><support>Why should the general quintic allow all 120 permutations of its roots?</support></slide>
+    <slide id="slide123" refs="AR.13.2"><headline>Build it from the roots outward.</headline><support>Take x₁, x₂, x₃, x₄, x₅ algebraically independent over ℚ. Let K be the rational function field they generate.</support></slide>
+    <slide id="slide124" refs="AR.13.3"><headline>Algebraic independence means no nonzero polynomial over ℚ vanishes on this tuple.</headline><support>Consequently every permutation of the five variables defines an automorphism of K. The inverse permutation undoes it.</support></slide>
+    <slide id="slide125" refs="AR.13.4"><headline>Let eⱼ be the sum of all products of j distinct variables.</headline><support>Thus e₁ is their sum, e₂ the sum of their ten pairwise products, and e₅ their product.</support></slide>
+    <slide id="slide126" refs="AR.13.5"><headline>Put F = ℚ(e₁, e₂, e₃, e₄, e₅).</headline><support>Every permutation fixes every eⱼ and therefore fixes F pointwise.</support></slide>
+    <slide id="slide127" refs="AR.13.6"><headline>Form the monic polynomial with these five roots.</headline><support>Multiplying the factors T − xᵢ gives T⁵ − e₁T⁴ + e₂T³ − e₃T² + e₄T − e₅.</support></slide>
+    <slide id="slide128" refs="AR.13.7"><headline>The splitting field over F is exactly K.</headline><support>Every permutation gives an F-automorphism. Conversely every F-automorphism permutes the roots and is determined by that permutation.</support></slide>
+    <slide id="slide129" refs="AR.13.8"><headline>Gal(K/F) ≅ S₅</headline><support>We have the right group. Have we quietly imposed some relation on the coefficients?</support></slide>
+    <slide id="slide130" refs="AR.13.9"><headline>We need five independent coefficients.</headline><support>Otherwise we might have proved a theorem about a special family.</support></slide>
+    <slide id="slide131" refs="AR.13.10"><headline>Here is a direct check using leading terms.</headline><support>Order monomials lexicographically, comparing the exponent of x₁ first, then x₂, and so on. The larger first difference wins.</support></slide>
+    <slide id="slide132" refs="AR.13.11"><headline>The leading monomial of eⱼ is the product of the first j variables.</headline><support>For example, e₂ starts with x₁x₂ and e₃ starts with x₁x₂x₃.</support></slide>
+    <slide id="slide133" refs="AR.13.12"><headline>Take a product of powers of the five e’s.</headline><support>Call the five exponents a, b, c, d, e in order. Leading monomials multiply in lexicographic order.</support></slide>
+    <slide id="slide134" refs="AR.13.13"><headline>The exponents in the leading monomial are</headline><support>a + b + c + d + e, then b + c + d + e, then c + d + e, then d + e, then e.</support></slide>
+    <slide id="slide135" refs="AR.13.14"><headline>Can two different products have the same leading monomial?</headline><support>No. Successive differences recover a, b, c and d. The last exponent gives e.</support></slide>
+    <slide id="slide136" refs="AR.13.15"><headline>In any nonzero polynomial in the e’s, take the largest of those leading monomials.</headline><support>No smaller term can cancel it. So the polynomial cannot vanish.</support></slide>
+    <slide id="slide137" refs="AR.13.16"><headline>The five elementary symmetric functions are algebraically independent.</headline><support>Changing alternating signs preserves independence. Our polynomial really is the general monic quintic.</support></slide>
+  </section>
+  <section id="run14">
+    <slide id="slide138" refs="AR.14.1"><headline>A radical formula for the general quintic would place its roots in a radical tower over F.</headline><support>That would force Gal(K/F) to be solvable.</support></slide>
+    <slide id="slide139" refs="AR.14.2"><headline>But Gal(K/F) is S₅.</headline><support>Its derived series reaches A₅ and stays there.</support></slide>
+    <slide id="slide140" refs="AR.14.3"><headline>So the general quintic has <em>no solution by radicals</em>.</headline><support>Dividing by the leading coefficient reduces a quintic to monic form.</support></slide>
+    <slide id="slide141" refs="AR.14.4"><headline>What if we asked for only one root?</headline><support>In the general quintic all five roots are conjugate. Each permutation of K extends to the algebraic closure over F.</support></slide>
+    <slide id="slide142" refs="AR.14.5"><headline>Apply those extensions to a radical expression for one root.</headline><support>They preserve the field operations and power equations. We would get radical expressions for all five roots, which we have ruled out.</support></slide>
+    <slide id="slide143" refs="AR.14.6"><headline>Individual quintics can still be solvable by radicals.</headline><support>For T⁵ − 2, one fifth root of 2 and the fifth roots of unity give all five roots.</support></slide>
+    <slide id="slide144" refs="AR.14.7"><headline>What made the general case different?</headline><support>Taking radicals forces the symmetries to break down in abelian stages. The even permutations of five independent roots resist every further such reduction.</support></slide>
+  </section>
+</presentation>
